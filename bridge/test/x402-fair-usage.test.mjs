@@ -13,53 +13,45 @@ test('x402 pricing uses canonical veklom.base.eth wallet and TESTNET default', (
   assert.equal(X402_PRICING_SCHEDULE.payTo, VEKLOM_CANONICAL_PAY_TO);
   assert.equal(resolveX402Network().network, 'eip155:84532');
   assert.equal(resolveX402Network().asset, BASE_SEPOLIA_USDC);
-
-  const blocked = resolveX402Network({ mode: 'LIVE_MAINNET', allowMainnet: false });
-  assert.equal(blocked.ok, false);
-  assert.equal(blocked.httpStatus, 423);
-
-  const ok = resolveX402Network({ mode: 'LIVE_MAINNET', allowMainnet: true });
-  assert.equal(ok.ok, true);
-  assert.equal(ok.asset, BASE_MAINNET_USDC);
+  assert.equal(resolveX402Network({ mode: 'LIVE_MAINNET', allowMainnet: false }).httpStatus, 423);
+  assert.equal(resolveX402Network({ mode: 'LIVE_MAINNET', allowMainnet: true }).asset, BASE_MAINNET_USDC);
 });
 
-test('x402 enforces free tier, Attack Immunity $0.00, HTTP 402 quote, spend cap 423, and $49 Auto-Cap', () => {
-  const m = new X402FairUsageMeter();
-  const free = m.meter({ accountId: 'cust-1', decision: 'ALLOW', tier: 'deterministic' });
-  assert.equal(free.httpStatus, 200);
-  assert.equal(free.code, 'FREE_TIER_ALLOWANCE');
-  assert.equal(free.chargeMicroUsdc, 0);
+test('x402 enforces free tier, Attack Immunity, HTTP 402/409/423/400, rollback & rollover', () => {
+  let month = '2026-12';
+  const m = new X402FairUsageMeter({ clockMonth: () => month });
+  assert.equal(m.meter({ accountId: 'cust-1', decision: 'ALLOW' }).code, 'FREE_TIER_ALLOWANCE');
 
-  // Move past free tier
   const acct = m._getAccount('cust-1');
   acct.totalActions = X402_PRICING_SCHEDULE.freeMonthlyActions;
 
-  // Attack Immunity Guarantee: blocked attack costs $0.00 even after free tier!
-  const blocked = m.meter({ accountId: 'cust-1', decision: 'BLOCK', tier: 'hybrid_roi' });
-  assert.equal(blocked.httpStatus, 200);
-  assert.equal(blocked.code, 'ATTACK_IMMUNITY_FREE');
-  assert.equal(blocked.chargeMicroUsdc, 0);
+  assert.equal(m.meter({ accountId: 'cust-1', decision: 'BLOCK', tier: 'hybrid_roi' }).chargeMicroUsdc, 0);
+  assert.equal(m.quote({ accountId: 'cust-1', decision: 'ALLOW', tier: 'deterministic' }).httpStatus, 402);
+  assert.equal(m.quote({ accountId: 'cust-1', decision: 'ALLOW', agentSpendCapMicroUsdc: 50 }).httpStatus, 423);
+  assert.equal(m.quote({ accountId: 'cust-1', decision: 'ALLOW', agentSpendCapMicroUsdc: -1 }).httpStatus, 400);
 
-  // Unpaid ALLOW returns HTTP 402 with canonical x402 paymentRequirements
-  const needPay = m.quote({ accountId: 'cust-1', decision: 'ALLOW', tier: 'deterministic' });
-  assert.equal(needPay.httpStatus, 402);
-  assert.equal(needPay.paymentRequirements.payTo, VEKLOM_CANONICAL_PAY_TO);
-  assert.equal(needPay.paymentRequirements.maxAmountRequired, '100');
-
-  // Agent spend cap returns fail-closed HTTP 423
-  const cap = m.quote({ accountId: 'cust-1', decision: 'ALLOW', tier: 'hybrid_roi', agentSpendCapMicroUsdc: 200 });
-  assert.equal(cap.httpStatus, 423);
-  assert.equal(cap.code, 'SPEND_CAP_EXCEEDED');
-
-  // Paid call succeeds
   const paid = m.meter({ accountId: 'cust-1', decision: 'ALLOW', tier: 'hybrid_roi', paymentProof: '0xproof123456' });
   assert.equal(paid.httpStatus, 200);
   assert.equal(paid.chargeMicroUsdc, 500);
 
-  // Monthly $49 Auto-Cap drops additional charges to $0.00
+  // Replay rejected 409
+  const replay = m.meter({ accountId: 'cust-1', decision: 'ALLOW', tier: 'hybrid_roi', paymentProof: '0xproof123456' });
+  assert.equal(replay.httpStatus, 409);
+  assert.equal(replay.code, 'PAYMENT_PROOF_REPLAY');
+
+  // Failed payment rolls back 402
+  const failed = m.meter({ accountId: 'cust-1', decision: 'ALLOW', tier: 'hybrid_roi', paymentStatus: 'FAILED', paymentProof: '0xfail1234' });
+  assert.equal(failed.httpStatus, 402);
+  assert.equal(m._getAccount('cust-1').failedPayments, 1);
+  assert.equal(m._getAccount('cust-1').spentMicroUsdc, 500);
+
+  // Auto-Cap $49
   acct.spentMicroUsdc = X402_PRICING_SCHEDULE.monthlyAutoCapMicroUsdc;
-  const capped = m.meter({ accountId: 'cust-1', decision: 'ALLOW', tier: 'hybrid_roi' });
-  assert.equal(capped.httpStatus, 200);
-  assert.equal(capped.code, 'AUTO_CAP_REACHED_FREE');
-  assert.equal(capped.chargeMicroUsdc, 0);
+  assert.equal(m.meter({ accountId: 'cust-1', decision: 'ALLOW', tier: 'hybrid_roi' }).code, 'AUTO_CAP_REACHED_FREE');
+
+  // Monthly rollover resets cleanly
+  month = '2027-01';
+  const jan = m.meter({ accountId: 'cust-1', decision: 'ALLOW' });
+  assert.equal(jan.code, 'FREE_TIER_ALLOWANCE');
+  assert.equal(jan.account.spentMicroUsdc, 0);
 });

@@ -1,15 +1,6 @@
 /**
- * VEKLOM x402 Fair-Usage Pricing & Metering Engine (veklom-browser-agent)
+ * VEKLOM x402 Fair-Usage Pricing & Hardened Metering Engine (veklom-browser-agent)
  * Canonical wallet: 0x3a74772e925b54F7dAD7FD95c9Ba30825033f970 (veklom.base.eth)
- *
- * Fair-Usage Guarantees:
- *   - 10,000 free governed actions/month per account ($0.00)
- *   - Deterministic cartridge action (RCPT-1316..1319 + 1425): $0.0001 (100 micro-USDC)
- *   - Hybrid CDP + ROI escalation (RCPT-1427): $0.0005 (500 micro-USDC)
- *   - Attack Immunity Guarantee: blocked/stale/failed/E-Stop calls ALWAYS cost $0.00
- *   - Auto-Cap Bill-Shock Protection: monthly metered spend caps at $49.00 (49,000,000 micro-USDC)
- *   - Fail-closed network guard: defaults to Base Sepolia TESTNET (eip155:84532);
- *     LIVE_MAINNET (eip155:8453) requires explicit allowMainnet: true.
  */
 
 export const VEKLOM_CANONICAL_PAY_TO = '0x3a74772e925b54F7dAD7FD95c9Ba30825033f970';
@@ -23,7 +14,7 @@ export const X402_PRICING_SCHEDULE = Object.freeze({
   freeMonthlyActions: 10_000,
   deterministicActionMicroUsdc: 100, // $0.0001
   hybridRoiActionMicroUsdc: 500,     // $0.0005
-  monthlyAutoCapMicroUsdc: 49_000_000, // $49.00
+  monthlyAutoCapMicroUsdc: 49_000_000, // $49.00 combined Auto-Cap
   attackImmunityGuarantee: true,
   billShockProtection: true,
   networks: {
@@ -31,6 +22,13 @@ export const X402_PRICING_SCHEDULE = Object.freeze({
     LIVE_MAINNET: { network: 'eip155:8453', asset: BASE_MAINNET_USDC, label: 'Base Mainnet USDC' },
   },
 });
+
+const MONTH_KEY_RE = /^\d{4}-(0[1-9]|1[0-2])$/;
+const isNonNegFinite = (v) => typeof v === 'number' && Number.isFinite(v) && v >= 0;
+const isValidProof = (p) => {
+  const s = String(p || '').trim();
+  return s.length >= 8 && (s.startsWith('0x') || s.startsWith('x402_'));
+};
 
 export function resolveX402Network({ mode = 'TESTNET', allowMainnet = false } = {}) {
   const normalized = String(mode || 'TESTNET').toUpperCase();
@@ -44,16 +42,19 @@ export function resolveX402Network({ mode = 'TESTNET', allowMainnet = false } = 
 }
 
 export class X402FairUsageMeter {
-  constructor() {
+  constructor(opts = {}) {
     this.accounts = new Map();
+    this.settledProofs = new Set();
+    this.clockMonth = typeof opts.clockMonth === 'function' ? opts.clockMonth : () => new Date().toISOString().slice(0, 7);
   }
 
   _getAccount(accountId) {
     const id = String(accountId || 'default').slice(0, 64);
-    const month = new Date().toISOString().slice(0, 7);
+    const month = this.clockMonth();
+    if (!MONTH_KEY_RE.test(month)) throw new Error(`Invalid server month key: ${month}`);
     let acct = this.accounts.get(id);
     if (!acct || acct.month !== month) {
-      acct = { accountId: id, month, totalActions: 0, billedActions: 0, immuneBlockedActions: 0, spentMicroUsdc: 0 };
+      acct = { accountId: id, month, totalActions: 0, billedActions: 0, immuneBlockedActions: 0, failedPayments: 0, replayedProofs: 0, spentMicroUsdc: 0 };
       this.accounts.set(id, acct);
     }
     return acct;
@@ -64,12 +65,14 @@ export class X402FairUsageMeter {
     if (!net.ok) {
       return { allowed: false, httpStatus: 423, code: net.code, reason: net.reason, chargeMicroUsdc: 0, chargeUsd: '0.0000' };
     }
+    if (input.agentSpendCapMicroUsdc !== undefined && !isNonNegFinite(input.agentSpendCapMicroUsdc)) {
+      return { allowed: false, httpStatus: 400, code: 'INVALID_METER_INPUT', reason: 'Invalid agentSpendCapMicroUsdc.', chargeMicroUsdc: 0, chargeUsd: '0.0000' };
+    }
 
     const decision = String(input.decision || 'ALLOW').toUpperCase();
     const tier = String(input.tier || 'deterministic').toLowerCase();
     const acct = this._getAccount(input.accountId);
 
-    // Attack Immunity Guarantee: blocked/stale/failed/E-Stop ALWAYS cost $0.00
     if (decision !== 'ALLOW') {
       return {
         schema: X402_PRICING_SCHEDULE.schema,
@@ -90,24 +93,19 @@ export class X402FairUsageMeter {
       ? X402_PRICING_SCHEDULE.hybridRoiActionMicroUsdc
       : X402_PRICING_SCHEDULE.deterministicActionMicroUsdc;
 
-    // Hard per-agent ceiling check (fail-closed HTTP 423)
-    const ceiling = input.agentSpendCapMicroUsdc;
-    if (typeof ceiling === 'number' && Number.isFinite(ceiling) && ceiling >= 0) {
-      if (acct.spentMicroUsdc + unitCost > ceiling) {
-        return {
-          schema: X402_PRICING_SCHEDULE.schema,
-          allowed: false,
-          httpStatus: 423,
-          code: 'SPEND_CAP_EXCEEDED',
-          reason: `Agent spend ceiling (${ceiling} micro-USDC) would be exceeded.`,
-          chargeMicroUsdc: 0,
-          chargeUsd: '0.0000',
-          account: { ...acct },
-        };
-      }
+    if (input.agentSpendCapMicroUsdc !== undefined && acct.spentMicroUsdc + unitCost > input.agentSpendCapMicroUsdc) {
+      return {
+        schema: X402_PRICING_SCHEDULE.schema,
+        allowed: false,
+        httpStatus: 423,
+        code: 'SPEND_CAP_EXCEEDED',
+        reason: `Agent spend ceiling (${input.agentSpendCapMicroUsdc} micro-USDC) would be exceeded.`,
+        chargeMicroUsdc: 0,
+        chargeUsd: '0.0000',
+        account: { ...acct },
+      };
     }
 
-    // Sovereign Free Tier (10,000 actions/month)
     if (acct.totalActions < X402_PRICING_SCHEDULE.freeMonthlyActions) {
       return {
         schema: X402_PRICING_SCHEDULE.schema,
@@ -124,7 +122,6 @@ export class X402FairUsageMeter {
       };
     }
 
-    // Auto-Cap Bill-Shock Protection ($49.00/mo ceiling)
     if (acct.spentMicroUsdc >= X402_PRICING_SCHEDULE.monthlyAutoCapMicroUsdc) {
       return {
         schema: X402_PRICING_SCHEDULE.schema,
@@ -142,8 +139,21 @@ export class X402FairUsageMeter {
     }
 
     const cappedCost = Math.min(unitCost, X402_PRICING_SCHEDULE.monthlyAutoCapMicroUsdc - acct.spentMicroUsdc);
-    const hasProof = typeof input.paymentProof === 'string' && input.paymentProof.trim().length >= 8;
-    if (!hasProof) {
+    if (String(input.paymentStatus || '').toUpperCase() === 'FAILED') {
+      return {
+        schema: X402_PRICING_SCHEDULE.schema,
+        allowed: false,
+        httpStatus: 402,
+        code: 'PAYMENT_FAILED',
+        reason: 'Payment failed; rolled back with zero ledger mutation.',
+        chargeMicroUsdc: cappedCost,
+        chargeUsd: (cappedCost / 1_000_000).toFixed(4),
+        account: { ...acct },
+      };
+    }
+
+    const proof = typeof input.paymentProof === 'string' ? input.paymentProof.trim() : '';
+    if (!proof || !isValidProof(proof)) {
       return {
         schema: X402_PRICING_SCHEDULE.schema,
         allowed: false,
@@ -159,6 +169,19 @@ export class X402FairUsageMeter {
           maxAmountRequired: String(cappedCost),
           description: `VEKLOM governed ${tier} action (Attack Immunity + $49 Auto-Cap active)`,
         },
+        account: { ...acct },
+      };
+    }
+
+    if (this.settledProofs.has(proof)) {
+      return {
+        schema: X402_PRICING_SCHEDULE.schema,
+        allowed: false,
+        httpStatus: 409,
+        code: 'PAYMENT_PROOF_REPLAY',
+        reason: 'paymentProof has already been settled.',
+        chargeMicroUsdc: 0,
+        chargeUsd: '0.0000',
         account: { ...acct },
       };
     }
@@ -179,19 +202,21 @@ export class X402FairUsageMeter {
 
   meter(input = {}) {
     const q = this.quote(input);
-    if (!q.allowed) return q;
     const acct = this._getAccount(input.accountId);
+    if (!q.allowed) {
+      if (q.code === 'PAYMENT_FAILED') acct.failedPayments += 1;
+      if (q.code === 'PAYMENT_PROOF_REPLAY') acct.replayedProofs += 1;
+      return { ...q, account: { ...acct } };
+    }
     acct.totalActions += 1;
     if (String(input.decision || 'ALLOW').toUpperCase() !== 'ALLOW') {
       acct.immuneBlockedActions += 1;
     } else if (q.chargeMicroUsdc > 0) {
+      const proof = typeof input.paymentProof === 'string' ? input.paymentProof.trim() : '';
+      if (proof) this.settledProofs.add(proof);
       acct.billedActions += 1;
       acct.spentMicroUsdc += q.chargeMicroUsdc;
     }
-    return {
-      ...q,
-      account: { ...acct },
-      meteredAtUtc: new Date().toISOString(),
-    };
+    return { ...q, account: { ...acct }, meteredAtUtc: new Date().toISOString() };
   }
 }

@@ -1,8 +1,7 @@
-﻿# VEKLOM Native-State Overlay — Reproducible Verification Script (Windows PowerShell 5.1)
+﻿# VEKLOM Native-State Overlay — Reproducible Verification Script (Windows PowerShell 5.1+)
 $ErrorActionPreference = 'Stop'
 $reproDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $overlayRoot = Split-Path -Parent $reproDir
-$repoRoot = Split-Path -Parent $overlayRoot
 
 Write-Host '=== 1. Node TS SDK + AI Provider Adapters ===' -ForegroundColor Cyan
 node --test "$overlayRoot\sdk\ts\veklomNativeState.test.mjs" "$overlayRoot\providers\adapters.test.mjs"
@@ -19,7 +18,11 @@ try {
   if ($LASTEXITCODE -ne 0) { throw "Go SDK tests failed ($LASTEXITCODE)" }
 } finally { Pop-Location }
 
-Write-Host '=== 4. SHA256SUMS.txt Verification ===' -ForegroundColor Cyan
+Write-Host '=== 4. Bit-for-Bit Deterministic Package Rebuild Check ===' -ForegroundColor Cyan
+python (Join-Path $reproDir 'build_repro_packages.py') --verify
+if ($LASTEXITCODE -ne 0) { throw "Bit-for-bit package verification failed ($LASTEXITCODE)" }
+
+Write-Host '=== 5. SHA256SUMS.txt Verification ===' -ForegroundColor Cyan
 $sumsFile = Join-Path $reproDir 'SHA256SUMS.txt'
 if (Test-Path $sumsFile) {
   $bad = 0

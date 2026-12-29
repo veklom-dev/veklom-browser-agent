@@ -9,5 +9,9 @@ let package = Package(
     ],
     targets: [
         .target(name: "VeklomNativeState"),
+        .testTarget(
+            name: "VeklomNativeStateTests",
+            dependencies: ["VeklomNativeState"]
+        ),
     ]
 )
