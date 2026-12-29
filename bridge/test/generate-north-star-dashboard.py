@@ -26,15 +26,15 @@ ext_not_installed = sum(1 for r in csv_rows if r["Gate_Status"] == "EXTERNAL_ENV
 pass_rows = sum(1 for r in csv_rows if r["Gate_Status"] == "PASS")
 
 CROSS_REPOS = [
-    ("veklom-browser-agent", "INTERTWINED (local)", "main", "127/127 PASS + 16/16 3-way + 5/5 Tier-1", "bridge/src/pcc-cartridge-router.mjs, cdp-delta-observer.mjs", "VERIFIED"),
+    ("veklom-browser-agent", "INTERTWINED (local)", "e7c66e7", "130/130 PASS + 16/16 3-way + 5/5 Tier-1", "bridge/src/pcc-cartridge-router.mjs, x402-fair-usage.mjs, stigmergic-retirement.mjs", "VERIFIED"),
     ("veklom-terminal", "INTERTWINED (local; remote 404)", "2e1291d", "52/52 PASS, tsc 0", "src/core/native-state-governance.ts", "VERIFIED"),
-    ("agent-in-a-box", "INTERTWINED + PUSHED", "f2593cf", "12/12 PASS, tsc 0", "lib/nativeStateGovernanceLoop.ts + POST /api/unified/native-state/verify", "VERIFIED"),
-    ("skies-by-veklom", "INTERTWINED + PUSHED", "3f3fac9", "3/3 PASS, tsc 0", "src/engine/nativeStateActionGate.ts (composes RCPT-1314..1319)", "VERIFIED"),
-    ("veklom-activecore", "INTERTWINED + PUSHED", "06c6c18", "3/3 PASS, tsc 0", "src/server/nativeStateAgentGate.ts", "VERIFIED"),
-    ("veklom-agent-runtime", "INTERTWINED + PUSHED", "94dd485", "2/2 PASS, tsc 0", "src/nativeStateAuthorityGate.ts + POST /api/autonomy/native-state/verify", "VERIFIED"),
-    ("modular-command-factory", "INTERTWINED + PUSHED", "ab7113b", "45/45 PASS", "src/nativeStateGovernance.mjs + MCP rcpt1425_verify_binding", "VERIFIED"),
-    ("vgpu-fabric-os", "INTERTWINED + PUSHED", "4bd5008", "17/17 PASS, tsc 0", "src/engine/nativeStateCappoBridge.ts (64B AREF slot)", "VERIFIED"),
-    ("vekbot", "INTERTWINED + PUSHED", "0825c64", "2/2 PASS, tsc 0", "src/core/nativeStateLeaseGuard.ts (pre-debit ERC-7579)", "VERIFIED"),
+    ("agent-in-a-box", "INTERTWINED + PUSHED (v5.4.0)", "f640362", "17/17 PASS, tsc 0 (MSIX job failing)", "lib/nativeStateGovernanceLoop.ts, lib/semmelweisIsoEngine.ts, /iso-demo", "VERIFIED"),
+    ("skies-by-veklom", "INTERTWINED + PUSHED (v1.2.0)", "afaf2a9", "4/4 PASS, tsc 0 (Redis CI P99 open)", "src/engine/nativeStateActionGate.ts (composes RCPT-1314..1319)", "VERIFIED"),
+    ("veklom-activecore", "INTERTWINED + PUSHED (v3.1.0)", "06c6c18", "3/3 PASS, tsc 0, CI green", "src/server/nativeStateAgentGate.ts", "VERIFIED"),
+    ("veklom-agent-runtime", "INTERTWINED + PUSHED (v1.3.0)", "eac42aa", "6/6 PASS, tsc 0 (Linux/Win green; macOS queued)", "src/nativeStateAuthorityGate.ts, src/x402FairUsage.ts, src/isoProofreadingStigmergy.ts", "VERIFIED"),
+    ("modular-command-factory", "INTERTWINED + PUSHED (v3.2.0)", "015c44e", "47/47 PASS", "src/nativeStateGovernance.mjs + MCP x402/ISO-06/07 tools", "VERIFIED"),
+    ("vgpu-fabric-os", "INTERTWINED + PUSHED (v1.2.0)", "c128b42", "18/18 PASS, tsc 0", "src/engine/nativeStateCappoBridge.ts (64B AREF slot)", "VERIFIED"),
+    ("vekbot", "INTERTWINED + PUSHED (v1.1.0)", "0825c64", "2/2 PASS, tsc 0", "src/core/nativeStateLeaseGuard.ts (pre-debit ERC-7579)", "VERIFIED"),
     ("veklomd (Rust)", "MAPPED HOOK", "2620401", "Existing CI green", "src/cappo.rs evaluate_math03_gate / src/mcp.rs", "PRESENT"),
     ("-RaftSlab", "MAPPED HOOK", "c7a834e", "HOLD (schema)", "src/engine/governor.ts evaluateGovernor", "PRESENT"),
     ("veklom-sovereign-perimeter", "MAPPED HOOK", "5020caf", "CONDITIONAL_PASS", "Perimeter ingress boundary", "PRESENT"),
@@ -139,9 +139,9 @@ doc = f"""<!doctype html>
 <body>
   <header>
     <div>
-      <h1>VEKLOM North-Star Offline Native-State Governance</h1>
+      <h1>VEKLOM Engineering Evidence Baseline — Offline Native-State Governance</h1>
       <div class="sub">
-        Veklom Inc. (CBCA #1846466-9) &middot; Schema <code>veklom.native_state_governance.v1</code> &middot;
+        Veklom Inc. (CBCA #1846466-9) &middot; Not an Independent Third-Party Certification &middot; Schema <code>veklom.native_state_governance.v1</code> &middot;
         Host: {html.escape(proof["host"]["platform"])} ({proof["host"]["cpus"]} logical CPUs, {proof["host"]["ram_gb"]} GB RAM) &middot;
         Model: <code>{html.escape(proof["host"]["model"])}</code>
       </div>
@@ -150,10 +150,10 @@ doc = f"""<!doctype html>
   </header>
 
   <div class="kpis">
-    <div class="card"><div class="label">Speedup (B vs A E2E)</div><div class="val ok">{proof["speedup_B_vs_A_e2e"]}&times;</div><div class="meta">{agg_b["avg_l_e2e_ms"]} ms vs {agg_a["avg_l_e2e_ms"]} ms</div></div>
+    <div class="card"><div class="label">MiniWoB++ Eval (B vs A)</div><div class="val ok">{proof["speedup_B_vs_A_e2e"]}&times;</div><div class="meta">{agg_b["avg_l_e2e_ms"]} ms vs {agg_a["avg_l_e2e_ms"]} ms (16 offline tasks)</div></div>
     <div class="card"><div class="label">Approach B Completion</div><div class="val ok">{agg_b["completed"]}/{agg_b["tasks"]} ({agg_b["cr_pct"]}%)</div><div class="meta">vs Approach A {agg_a["completed"]}/{agg_a["tasks"]} ({agg_a["cr_pct"]}%)</div></div>
-    <div class="card"><div class="label">Approach C Completion</div><div class="val ok">{agg_c["completed"]}/{agg_c["tasks"]} ({agg_c["cr_pct"]}%)</div><div class="meta">{proof["speedup_C_vs_A_e2e"]}&times; faster (CDP_CLIPPED_ROI)</div></div>
-    <div class="card"><div class="label">Adversarial Blocking (R_stale)</div><div class="val ok">{agg_b["r_stale_pct"]}%</div><div class="meta">{agg_b["stale_blocked"]}/{agg_b["stale_tests"]} live injections blocked</div></div>
+    <div class="card"><div class="label">Approach C Completion</div><div class="val ok">{agg_c["completed"]}/{agg_c["tasks"]} ({agg_c["cr_pct"]}%)</div><div class="meta">{proof["speedup_C_vs_A_e2e"]}&times; in this eval (CDP_CLIPPED_ROI)</div></div>
+    <div class="card"><div class="label">Tested UI-Substitution (4 vectors)</div><div class="val ok">{agg_b["r_stale_pct"]}%</div><div class="meta">{agg_b["stale_blocked"]}/{agg_b["stale_tests"]} probes blocked (not universal)</div></div>
     <div class="card"><div class="label">Tier-1 MiniWoB++ v5</div><div class="val ok">5/5 (100.0%)</div><div class="meta">0 LLM calls &middot; 22.25 s (was 4/5 / 82.14 s)</div></div>
     <div class="card"><div class="label">Cross-Repo Alignment</div><div class="val">9 / 14</div><div class="meta">9 intertwined (7 pushed) + 5 mapped</div></div>
   </div>
@@ -168,7 +168,7 @@ doc = f"""<!doctype html>
         <tr><td><strong>C — Hybrid CDP Delta + CDP_CLIPPED_ROI</strong></td><td class="ok">{agg_c["completed"]}/{agg_c["tasks"]} ({agg_c["cr_pct"]}%)</td><td class="ok">{agg_c["avg_l_obs_ms"]} ms</td><td class="ok">{agg_c["avg_l_e2e_ms"]} ms</td><td class="ok">{agg_c["avg_cpu_pct"]}%</td><td class="ok">{agg_c["r_stale_pct"]}%</td><td class="ok">{agg_c["r_miss_pct"]}%</td><td>{badge("VERIFIED")}</td></tr>
       </tbody>
     </table>
-    <div class="note">Honest External Boundaries: WorkArena (T-01..T-17) &amp; WebArena (T-18..T-34) rows ({ext_not_installed}/150 CSV rows) are explicitly marked <code>EXTERNAL_ENV_NOT_INSTALLED</code>. DXGI/<code>dxcam</code> is not installed (<code>dxgi_dxcam_installed: false</code>); Approach C uses real <code>CDP_CLIPPED_ROI</code>. {pass_rows} MiniWoB++ B/C rows verified <code>PASS</code>.</div>
+    <div class="note"><strong>Engineering Evidence Baseline Scope:</strong> In VEKLOM's reported 16-task offline MiniWoB++ evaluation, deterministic CDP-based Approach B achieved {agg_b["avg_l_e2e_ms"]} ms vs {agg_a["avg_l_e2e_ms"]} ms for the specified AXTree/Ollama baseline ({proof["speedup_B_vs_A_e2e"]}&times; under those test conditions; not a general-purpose speed guarantee). Adversarial tests cover the 4 tested UI-substitution scenarios (DOM Node Spoofing, BID Hijacking, Shadow DOM Occlusion, Transparent Visual Overlay; 8/8 probes blocked) — not immunity against all possible UI attacks. WorkArena (T-01..T-17) &amp; WebArena (T-18..T-34) rows ({ext_not_installed}/150 CSV rows) are explicitly marked <code>EXTERNAL_ENV_NOT_INSTALLED</code>. DXGI/<code>dxcam</code> is not installed (<code>dxgi_dxcam_installed: false</code>); Approach C uses real <code>CDP_CLIPPED_ROI</code>. {pass_rows} MiniWoB++ B/C rows verified <code>PASS</code>.</div>
   </section>
 
   <section>
