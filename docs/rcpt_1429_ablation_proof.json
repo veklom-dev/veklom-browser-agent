@@ -1,0 +1,47 @@
+{
+  "schema": "veklom.rcpt_1429_ablation_proof.v1",
+  "timestamp": "2026-12-29T23:04:38.881Z",
+  "flat_lru": {
+    "recall": 0,
+    "latency_us": {
+      "n": 100,
+      "avg_us": 48.865,
+      "p50_us": 35.6,
+      "p95_us": 116.5,
+      "p99_us": 302
+    }
+  },
+  "protected_map_only": {
+    "recall": 100,
+    "latency_us": {
+      "n": 100,
+      "avg_us": 2.006,
+      "p50_us": 0.5,
+      "p95_us": 5.8,
+      "p99_us": 84.7
+    }
+  },
+  "protected_map_bloom": {
+    "recall": 100,
+    "latency_us": {
+      "n": 100,
+      "avg_us": 50.837,
+      "p50_us": 11.7,
+      "p95_us": 88.2,
+      "p99_us": 3051.3
+    }
+  },
+  "full_rcpt_1429": {
+    "recall": 100,
+    "latency_us": {
+      "n": 100,
+      "avg_us": 16.516,
+      "p50_us": 9.1,
+      "p95_us": 60,
+      "p99_us": 156.3
+    },
+    "clean_reload_ok": true,
+    "tamper_detected": true
+  },
+  "finding": "Protected Map alone provides 100/100 recall at lowest lookup latency; Bloom adds SHA-256 hash overhead on lookups; Merkle-DAG adds tamper-evidence (detected 1-record edit)."
+}

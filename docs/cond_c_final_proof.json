@@ -1,0 +1,137 @@
+{
+  "schema": "veklom.cond_c_final_proof.v1",
+  "seeds": [
+    101,
+    202,
+    303,
+    404
+  ],
+  "samples_per_seed": 50,
+  "total_samples": 200,
+  "passed": 4,
+  "total": 4,
+  "overall_wall_ms": {
+    "n": 200,
+    "avg_ms": 9.431,
+    "p50_ms": 8.968,
+    "p95_ms": 13.359,
+    "p99_ms": 20.427,
+    "min_ms": 5.761,
+    "max_ms": 22.234
+  },
+  "overall_js_ms": {
+    "n": 200,
+    "avg_ms": 0.16,
+    "p50_ms": 0.2,
+    "p95_ms": 0.3,
+    "p99_ms": 0.4,
+    "min_ms": 0,
+    "max_ms": 0.5
+  },
+  "runs": [
+    {
+      "seed": 101,
+      "target": "leo",
+      "bid": "13",
+      "authorized": true,
+      "pass": true,
+      "reward": 1.0,
+      "wall_ms": {
+        "n": 50,
+        "avg_ms": 10.267,
+        "p50_ms": 9.168,
+        "p95_ms": 20.167,
+        "p99_ms": 22.234,
+        "min_ms": 5.761,
+        "max_ms": 22.234
+      },
+      "js_ms": {
+        "n": 50,
+        "avg_ms": 0.132,
+        "p50_ms": 0.1,
+        "p95_ms": 0.2,
+        "p99_ms": 0.3,
+        "min_ms": 0,
+        "max_ms": 0.3
+      }
+    },
+    {
+      "seed": 202,
+      "target": "dignissim",
+      "bid": "13",
+      "authorized": true,
+      "pass": true,
+      "reward": 1.0,
+      "wall_ms": {
+        "n": 50,
+        "avg_ms": 8.552,
+        "p50_ms": 8.661,
+        "p95_ms": 10.968,
+        "p99_ms": 12.13,
+        "min_ms": 6.028,
+        "max_ms": 12.13
+      },
+      "js_ms": {
+        "n": 50,
+        "avg_ms": 0.142,
+        "p50_ms": 0.1,
+        "p95_ms": 0.3,
+        "p99_ms": 0.3,
+        "min_ms": 0,
+        "max_ms": 0.3
+      }
+    },
+    {
+      "seed": 303,
+      "target": "nunc",
+      "bid": "16",
+      "authorized": true,
+      "pass": true,
+      "reward": 1.0,
+      "wall_ms": {
+        "n": 50,
+        "avg_ms": 9.793,
+        "p50_ms": 9.902,
+        "p95_ms": 12.191,
+        "p99_ms": 12.909,
+        "min_ms": 6.598,
+        "max_ms": 12.909
+      },
+      "js_ms": {
+        "n": 50,
+        "avg_ms": 0.208,
+        "p50_ms": 0.2,
+        "p95_ms": 0.4,
+        "p99_ms": 0.5,
+        "min_ms": 0,
+        "max_ms": 0.5
+      }
+    },
+    {
+      "seed": 404,
+      "target": "massa",
+      "bid": "15",
+      "authorized": true,
+      "pass": true,
+      "reward": 1.0,
+      "wall_ms": {
+        "n": 50,
+        "avg_ms": 9.11,
+        "p50_ms": 8.911,
+        "p95_ms": 12.076,
+        "p99_ms": 16.529,
+        "min_ms": 6.382,
+        "max_ms": 16.529
+      },
+      "js_ms": {
+        "n": 50,
+        "avg_ms": 0.16,
+        "p50_ms": 0.2,
+        "p95_ms": 0.3,
+        "p99_ms": 0.4,
+        "min_ms": 0,
+        "max_ms": 0.4
+      }
+    }
+  ]
+}

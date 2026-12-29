@@ -34,7 +34,7 @@ TASKS = [
 MAX_STEPS = 6
 
 
-def extract_bid_elements(axtree: str, excluded_bids: set[str] | None = None) -> list[str]:
+def extract_bid_elements(axtree: str, excluded_bids: set[str] | None = None, dom_text: str = "") -> list[str]:
     excluded = excluded_bids or set()
     lines = []
     for raw in axtree.splitlines():
@@ -48,6 +48,21 @@ def extract_bid_elements(axtree: str, excluded_bids: set[str] | None = None) -> 
         if "RootWebArea" in s:
             continue
         lines.append(s[:120])
+    # Fuse DOM pseudo-link / interactive styling hints (e.g. class="alink", cursor: pointer)
+    if dom_text:
+        seen = {re.match(r"^\[(\d+)\]", l).group(1) for l in lines if re.match(r"^\[(\d+)\]", l)}
+        for raw in dom_text.splitlines():
+            s = raw.strip()
+            if not any(k in s for k in ('alink', 'cursor: pointer', 'onclick', '<a ', '<button', '<input')):
+                continue
+            bm = re.search(r'bid="(\d+)"', s)
+            if not bm:
+                continue
+            bid = bm.group(1)
+            if bid == "0" or bid in excluded or bid in seen:
+                continue
+            lines.append(f"[{bid}] DOM {s[:110]}")
+            seen.add(bid)
     return lines[:40]
 
 
@@ -57,8 +72,9 @@ def call_ollama(
     history: list[str],
     stuck_warning: str = "",
     excluded_bids: set[str] | None = None,
+    dom_text: str = "",
 ) -> str:
-    elements = extract_bid_elements(axtree, excluded_bids)
+    elements = extract_bid_elements(axtree, excluded_bids, dom_text)
     elem_block = "\n".join(elements) if elements else axtree[:2000]
     warn_line = f"\nWARNING: {stuck_warning}\n" if stuck_warning else ""
     excluded_line = (
@@ -214,19 +230,57 @@ def try_deterministic_cartridge(
     return None, None
 
 
-def run_task(task_name: str) -> dict:
+def iso06_kinetic_proofread(page, action: str) -> tuple[bool, str]:
+    """
+    ISO-06 kinetic proofreading gate: verify live target DOM element exists,
+    is rendered with non-zero bounding box, and carries interactive styling/semantics
+    (tagName, class='alink', role, onclick, or cursor: pointer) BEFORE dispatch.
+    """
+    m = re.fullmatch(r"click\(['\"](\d+)['\"]\)", action)
+    if not m or page is None:
+        return True, "SKIP_NON_CLICK"
+    bid = m.group(1)
+    try:
+        res = page.evaluate(
+            """(b) => {
+              const el = document.querySelector(`[bid="${b}"]`);
+              if (!el) return { ok: false, reason: 'DETACHED_OR_MISSING_BID' };
+              const r = el.getBoundingClientRect();
+              const cs = window.getComputedStyle(el);
+              const tag = (el.tagName || '').toLowerCase();
+              const cls = (el.className || '').toString().toLowerCase();
+              const interactive = (
+                ['a', 'button', 'input', 'textarea', 'select'].includes(tag) ||
+                cls.includes('alink') ||
+                el.hasAttribute('onclick') ||
+                el.getAttribute('role') === 'button' ||
+                el.getAttribute('role') === 'link' ||
+                cs.cursor === 'pointer'
+              );
+              const visible = r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && cs.display !== 'none';
+              return { ok: visible && interactive, visible, interactive, tag, reason: visible ? (interactive ? 'OK' : 'NOT_INTERACTIVE') : 'NOT_VISIBLE' };
+            }""",
+            bid,
+        )
+        return bool(res.get("ok")), str(res.get("reason", "UNKNOWN"))
+    except Exception as exc:
+        return True, f"CHECK_SKIPPED:{type(exc).__name__}"
+
+
+def run_task(task_name: str, seed: int | None = None) -> dict:
     env_id = f"browsergym/miniwob.{task_name}"
     t0 = time.time()
     env = gym.make(env_id, headless=True)
     history = []
     cartridges_used = []
+    iso06_checks = []
     llm_calls = 0
     excluded_bids: set[str] = set()
     reward = 0.0
     steps = 0
     error = None
     try:
-        obs, _ = env.reset()
+        obs, _ = env.reset(seed=seed) if seed is not None else env.reset()
         goal = str(obs.get("goal", ""))
         prev_ax = ""
         stuck_warning = ""
@@ -237,11 +291,20 @@ def run_task(task_name: str) -> dict:
                 task_name, goal, axtree, history, excluded_bids, page=env.unwrapped.page
             )
             if action is None:
-                action = call_ollama(goal, axtree, history, stuck_warning, excluded_bids)
+                dom_text = flatten_dom_to_str(obs["dom_object"]) if obs.get("dom_object") else ""
+                action = call_ollama(goal, axtree, history, stuck_warning, excluded_bids, dom_text)
                 llm_calls += 1
                 cartridges_used.append(f"llm:{OLLAMA_MODEL}")
             else:
                 cartridges_used.append(cart_id)
+            ok_iso, iso_reason = iso06_kinetic_proofread(env.unwrapped.page, action)
+            iso06_checks.append({"action": action, "ok": ok_iso, "reason": iso_reason})
+            if not ok_iso:
+                cm = re.fullmatch(r"click\(['\"](\d+)['\"]\)", action)
+                if cm:
+                    excluded_bids.add(cm.group(1))
+                stuck_warning = f"ISO-06 rejected {action} ({iso_reason})."
+                continue
             history.append(action)
             prev_ax = axtree
             obs, reward, terminated, truncated, _ = env.step(action)
@@ -249,7 +312,7 @@ def run_task(task_name: str) -> dict:
                 break
             next_ax = get_obs_text(obs)
             if next_ax == prev_ax:
-                cm = re.match(r"click\(['\"](\d+)['\"]\)", action)
+                cm = re.fullmatch(r"click\(['\"](\d+)['\"]\)", action)
                 if cm:
                     excluded_bids.add(cm.group(1))
                 stuck_warning = f"Action {action} produced no page change (stuck). Pick a different bid or action."
@@ -261,12 +324,14 @@ def run_task(task_name: str) -> dict:
         env.close()
     return {
         "task": task_name,
+        "seed": seed,
         "env_id": env_id,
         "pass": reward >= 1.0,
         "reward": float(reward),
         "steps": steps,
         "llm_calls": llm_calls,
         "cartridges": cartridges_used,
+        "iso06_checks": iso06_checks,
         "duration_ms": int((time.time() - t0) * 1000),
         "actions": history,
         "error": error,
@@ -274,27 +339,34 @@ def run_task(task_name: str) -> dict:
 
 
 def main():
-    print(f"=== VEKLOM Tier 1 MiniWoB++ (BrowserGym) | model={OLLAMA_MODEL} ===")
+    import sys
+    seeds = [101, 202, 303, 404] if "--multi-seed" in sys.argv else [None]
+    print(f"=== VEKLOM Tier 1 MiniWoB++ (BrowserGym + ISO-06) | model={OLLAMA_MODEL} | seeds={len(seeds)} ===")
     results = []
-    for task in TASKS:
-        r = run_task(task)
-        results.append(r)
-        status = "PASS" if r["pass"] else "FAIL"
-        err_part = f" | err={r['error']}" if r["error"] else ""
-        print(f"{status} | {task:<16} | reward={r['reward']:.1f} | steps={r['steps']} | {r['duration_ms']:>6} ms{err_part}")
+    for seed in seeds:
+        for task in TASKS:
+            r = run_task(task, seed=seed)
+            results.append(r)
+            status = "PASS" if r["pass"] else "FAIL"
+            s_tag = f"seed={seed}" if seed is not None else "seed=rand"
+            err_part = f" | err={r['error']}" if r["error"] else ""
+            print(f"{status} | {s_tag:<8} | {task:<16} | reward={r['reward']:.1f} | steps={r['steps']} | llm={r['llm_calls']} | {r['duration_ms']:>6} ms{err_part}")
 
     passed = sum(1 for r in results if r["pass"])
     total_ms = sum(r["duration_ms"] for r in results)
+    total_llm = sum(r["llm_calls"] for r in results)
     summary = {
-        "schema": "veklom.miniwob_browsergym.v1",
+        "schema": "veklom.miniwob_browsergym.v2_iso06",
         "model": OLLAMA_MODEL,
+        "seeds": seeds,
         "passed": passed,
         "total": len(results),
         "success_rate": round(passed / len(results), 4) if results else 0.0,
+        "total_llm_calls": total_llm,
         "total_duration_ms": total_ms,
         "results": results,
     }
-    print(f"\nTotal: {passed}/{len(results)} PASS ({summary['success_rate']*100:.1f}%) | {total_ms} ms")
+    print(f"\nTotal: {passed}/{len(results)} PASS ({summary['success_rate']*100:.1f}%) | llm_calls={total_llm} | {total_ms} ms")
     print(json.dumps(summary, indent=2))
 
 

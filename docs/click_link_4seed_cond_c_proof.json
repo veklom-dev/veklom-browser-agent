@@ -1,0 +1,78 @@
+{
+  "schema": "veklom.click_link_4seed_cond_c_proof.v1",
+  "seeds": [
+    101,
+    202,
+    303,
+    404
+  ],
+  "condition_c_structured_dom": {
+    "passed": 4,
+    "total": 4,
+    "avg_l_obs_ms": 18.248,
+    "warm_avg_l_obs_ms": 15.051,
+    "runs": [
+      {
+        "seed": 101,
+        "target": "Leo",
+        "l_obs_ms": 27.838,
+        "record_count": 6,
+        "matched": {
+          "bid": "13",
+          "tag": "span",
+          "cls": "alink",
+          "text": "Leo",
+          "interactive": true
+        },
+        "pass": true,
+        "reward": 1.0
+      },
+      {
+        "seed": 202,
+        "target": "dignissim",
+        "l_obs_ms": 20.652,
+        "record_count": 6,
+        "matched": {
+          "bid": "13",
+          "tag": "span",
+          "cls": "alink",
+          "text": "dignissim",
+          "interactive": true
+        },
+        "pass": true,
+        "reward": 1.0
+      },
+      {
+        "seed": 303,
+        "target": "nunc",
+        "l_obs_ms": 15.666,
+        "record_count": 6,
+        "matched": {
+          "bid": "16",
+          "tag": "span",
+          "cls": "alink",
+          "text": "nunc",
+          "interactive": true
+        },
+        "pass": true,
+        "reward": 1.0
+      },
+      {
+        "seed": 404,
+        "target": "massa",
+        "l_obs_ms": 8.835,
+        "record_count": 4,
+        "matched": {
+          "bid": "15",
+          "tag": "span",
+          "cls": "alink",
+          "text": "massa",
+          "interactive": true
+        },
+        "pass": true,
+        "reward": 1.0
+      }
+    ]
+  },
+  "decision": "REVISE"
+}

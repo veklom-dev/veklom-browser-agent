@@ -1,0 +1,97 @@
+{
+  "schema": "veklom.click_link_4seed_ab_proof.v1",
+  "seeds": [
+    101,
+    202,
+    303,
+    404
+  ],
+  "condition_a_raw_axtree": {
+    "passed": 0,
+    "total": 4,
+    "avg_l_obs_ms": 0.526,
+    "runs": [
+      {
+        "seed": 101,
+        "target": "Leo",
+        "use_dom_fusion": false,
+        "l_obs_ms": 1.364,
+        "matched_bid": null,
+        "pass": false,
+        "reward": 0.0
+      },
+      {
+        "seed": 202,
+        "target": "dignissim",
+        "use_dom_fusion": false,
+        "l_obs_ms": 0.259,
+        "matched_bid": null,
+        "pass": false,
+        "reward": 0.0
+      },
+      {
+        "seed": 303,
+        "target": "nunc",
+        "use_dom_fusion": false,
+        "l_obs_ms": 0.276,
+        "matched_bid": null,
+        "pass": false,
+        "reward": 0.0
+      },
+      {
+        "seed": 404,
+        "target": "massa",
+        "use_dom_fusion": false,
+        "l_obs_ms": 0.205,
+        "matched_bid": null,
+        "pass": false,
+        "reward": 0.0
+      }
+    ]
+  },
+  "condition_b_dom_fusion": {
+    "passed": 0,
+    "total": 4,
+    "avg_l_obs_ms": 62.064,
+    "runs": [
+      {
+        "seed": 101,
+        "target": "Leo",
+        "use_dom_fusion": true,
+        "l_obs_ms": 228.588,
+        "matched_bid": null,
+        "pass": false,
+        "reward": 0.0
+      },
+      {
+        "seed": 202,
+        "target": "dignissim",
+        "use_dom_fusion": true,
+        "l_obs_ms": 7.334,
+        "matched_bid": null,
+        "pass": false,
+        "reward": 0.0
+      },
+      {
+        "seed": 303,
+        "target": "nunc",
+        "use_dom_fusion": true,
+        "l_obs_ms": 7.355,
+        "matched_bid": null,
+        "pass": false,
+        "reward": 0.0
+      },
+      {
+        "seed": 404,
+        "target": "massa",
+        "use_dom_fusion": true,
+        "l_obs_ms": 4.978,
+        "matched_bid": null,
+        "pass": false,
+        "reward": 0.0
+      }
+    ]
+  },
+  "delta_overhead_ms": 61.538,
+  "decision": "REVISE"
+}
