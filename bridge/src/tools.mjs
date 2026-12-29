@@ -883,6 +883,17 @@ export const TOOLS = [
     prepare: async () => ({ summary: 'Read System-1 FST runtime telemetry', plan: {} }),
     run: async (ctx) => (ctx.getFstStatus ? ctx.getFstStatus() : { available: false }),
   },
+  {
+    name: 'cartridge_status',
+    title: 'Inspect Proof-Carrying Cartridge Router and CDP Delta Observer status',
+    description: 'Read-only status of loaded veklom.cartridge.ir.v1 deterministic UI cartridges, RCPT-1316..1319 LUT guard stats, and CDP Delta Observer adversarial block counters.',
+    risk: 'read',
+    untrusted: false,
+    annotations: ann({ readOnlyHint: true, idempotentHint: true }),
+    inputSchema: { type: 'object', additionalProperties: false, properties: {} },
+    prepare: async () => ({ summary: 'Read cartridge router and CDP observer telemetry', plan: {} }),
+    run: async (ctx) => (ctx.getCartridgeStatus ? ctx.getCartridgeStatus() : { available: false }),
+  },
 ];
 
 export const TOOL_MAP = new Map(TOOLS.map((t) => [t.name, t]));

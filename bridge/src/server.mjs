@@ -20,6 +20,8 @@ import { PerceptualControlLoop, ActiveInferenceSelector, validateDicisign, enfor
 import { SelfStateGuard } from './self-state-guard.mjs';
 import { VisualEntropyGate } from './visual-entropy-gate.mjs';
 import { System1FstRuntime, SerialEmbeddingCache } from './system1-fst-runtime.mjs';
+import { PccCartridgeRouter } from './pcc-cartridge-router.mjs';
+import { CdpDeltaObserver } from './cdp-delta-observer.mjs';
 import { BridgeError, E, VERSION, validate, digestOf, safeEqual, randomHex } from './util.mjs';
 
 const PAIR_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -60,6 +62,8 @@ export async function createBridge(opts = {}) {
   const entropyGate = new VisualEntropyGate(opts.entropyGate);
   const fstRuntime = new System1FstRuntime(opts.fst);
   const embeddingCache = new SerialEmbeddingCache(opts.embeddingCache);
+  const cartridgeRouter = new PccCartridgeRouter();
+  const cdpObserver = new CdpDeltaObserver();
   const protectedSelfStateFiles = new Set(
     (opts.selfState?.protectedBasenames || [
       'config.json', 'veklom.yaml', 'SKILL.md', 'AGENTS.md',
@@ -100,6 +104,10 @@ export async function createBridge(opts = {}) {
     workflowCount: fstRuntime._workflows.size,
     stats: { ...fstRuntime.stats },
     embeddingCache: { ...embeddingCache.stats },
+  });
+  const buildCartridgeStatus = () => ({
+    router: cartridgeRouter.status(),
+    cdpObserver: cdpObserver.status(),
   });
   const blobPermits = new Map(); // nonce -> { filePath, fileName, expectedSha256, mimeType, expiresAt, issuedEpoch, issuedHolder, redemptionPolicy }
   const idempotencyLedger = new Map(); // requestId -> { tool, argsDigest, caller, role, scope, epoch, response }
@@ -309,6 +317,9 @@ export async function createBridge(opts = {}) {
       fstRuntime,
       embeddingCache,
       getFstStatus: buildFstStatus,
+      cartridgeRouter,
+      cdpObserver,
+      getCartridgeStatus: buildCartridgeStatus,
     };
     const lease = pipelines.checkAndConsume(caller, name);
     if (!lease.ok) {
@@ -470,6 +481,14 @@ export async function createBridge(opts = {}) {
       const route = `${req.method} ${url.pathname}`;
 
       if (route === 'GET /v1/health' || route === 'GET /health') return send(res, 200, { ok: true, name: 'veklom-bridge', version: VERSION }, corsHeaders);
+      if (route === 'GET /v1/dashboard' || route === 'GET /dashboard') {
+        const dashPath = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', '..', 'docs', 'VEKLOM_NORTH_STAR_DASHBOARD.html');
+        if (fs.existsSync(dashPath)) {
+          res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+          return res.end(fs.readFileSync(dashPath, 'utf8'));
+        }
+        return send(res, 404, { ok: false, error: 'Dashboard not generated yet.' }, corsHeaders);
+      }
 
       // OAuth 2.0 loopback callback for Google Connected App (validated via PKCE + single-use state nonce)
       if (route === 'GET /v1/google/callback') {
@@ -545,6 +564,9 @@ export async function createBridge(opts = {}) {
       }
       if (route === 'GET /v1/fst/status' || route === 'GET /api/fst/status') {
         return send(res, 200, { ok: true, ...buildFstStatus() }, corsHeaders);
+      }
+      if (route === 'GET /v1/cartridges/status' || route === 'GET /api/cartridges/status') {
+        return send(res, 200, { ok: true, ...buildCartridgeStatus() }, corsHeaders);
       }
       if (route === 'POST /v1/tapa/evaluate' || route === 'POST /api/tapa/evaluate') {
         const body = await readJson(req, 16384);

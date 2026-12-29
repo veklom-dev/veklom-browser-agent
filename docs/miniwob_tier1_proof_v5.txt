@@ -1,0 +1,100 @@
+=== VEKLOM Tier 1 MiniWoB++ (BrowserGym) | model=qwen3.5:4b ===
+PASS | click-button     | reward=1.0 | steps=1 |  10416 ms
+PASS | click-link       | reward=1.0 | steps=1 |   2434 ms
+PASS | click-test-2     | reward=1.0 | steps=1 |   2368 ms
+PASS | enter-text       | reward=1.0 | steps=2 |   3570 ms
+PASS | focus-text       | reward=1.0 | steps=1 |   3466 ms
+
+Total: 5/5 PASS (100.0%) | 22254 ms
+{
+  "schema": "veklom.miniwob_browsergym.v1",
+  "model": "qwen3.5:4b",
+  "passed": 5,
+  "total": 5,
+  "success_rate": 1.0,
+  "total_duration_ms": 22254,
+  "results": [
+    {
+      "task": "click-button",
+      "env_id": "browsergym/miniwob.click-button",
+      "pass": true,
+      "reward": 1.0,
+      "steps": 1,
+      "llm_calls": 0,
+      "cartridges": [
+        "cartridge.click-button.exact_match"
+      ],
+      "duration_ms": 10416,
+      "actions": [
+        "click('21')"
+      ],
+      "error": null
+    },
+    {
+      "task": "click-link",
+      "env_id": "browsergym/miniwob.click-link",
+      "pass": true,
+      "reward": 1.0,
+      "steps": 1,
+      "llm_calls": 0,
+      "cartridges": [
+        "cartridge.click-link.dom_alink_exact"
+      ],
+      "duration_ms": 2434,
+      "actions": [
+        "click('13')"
+      ],
+      "error": null
+    },
+    {
+      "task": "click-test-2",
+      "env_id": "browsergym/miniwob.click-test-2",
+      "pass": true,
+      "reward": 1.0,
+      "steps": 1,
+      "llm_calls": 0,
+      "cartridges": [
+        "cartridge.click-test-2.button_label"
+      ],
+      "duration_ms": 2368,
+      "actions": [
+        "click('13')"
+      ],
+      "error": null
+    },
+    {
+      "task": "enter-text",
+      "env_id": "browsergym/miniwob.enter-text",
+      "pass": true,
+      "reward": 1.0,
+      "steps": 2,
+      "llm_calls": 0,
+      "cartridges": [
+        "cartridge.enter-text.fill",
+        "cartridge.enter-text.submit"
+      ],
+      "duration_ms": 3570,
+      "actions": [
+        "fill('14', 'Marcella')",
+        "click('15')"
+      ],
+      "error": null
+    },
+    {
+      "task": "focus-text",
+      "env_id": "browsergym/miniwob.focus-text",
+      "pass": true,
+      "reward": 1.0,
+      "steps": 1,
+      "llm_calls": 0,
+      "cartridges": [
+        "cartridge.focus-text.click_textbox"
+      ],
+      "duration_ms": 3466,
+      "actions": [
+        "click('12')"
+      ],
+      "error": null
+    }
+  ]
+}

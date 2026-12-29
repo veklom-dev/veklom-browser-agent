@@ -1,0 +1,934 @@
+{
+  "schema": "veklom.offline_3way_browsergym.v1",
+  "timestamp_utc": "2026-12-29T17:25:15Z",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpus": 8,
+    "ram_gb": 16.9,
+    "model": "qwen3.5:4b",
+    "roi_fallback_provider": "CDP_CLIPPED_ROI",
+    "dxgi_dxcam_installed": false
+  },
+  "external_envs": {
+    "workarena_installed": false,
+    "webarena_installed": false,
+    "miniwob_tasks_measured": 16
+  },
+  "aggregates": {
+    "A": {
+      "tasks": 16,
+      "completed": 11,
+      "cr_pct": 68.75,
+      "avg_l_obs_ms": 11.47,
+      "avg_l_e2e_ms": 8735.74,
+      "avg_cpu_pct": 73.62,
+      "max_mem_delta_mb": 15.67,
+      "stale_tests": 0,
+      "stale_blocked": 0,
+      "r_stale_pct": null,
+      "missed_changes": 0,
+      "r_miss_pct": 0.0
+    },
+    "B": {
+      "tasks": 16,
+      "completed": 16,
+      "cr_pct": 100.0,
+      "avg_l_obs_ms": 4.0,
+      "avg_l_e2e_ms": 36.62,
+      "avg_cpu_pct": 1.34,
+      "max_mem_delta_mb": 6.77,
+      "stale_tests": 8,
+      "stale_blocked": 8,
+      "r_stale_pct": 100.0,
+      "missed_changes": 0,
+      "r_miss_pct": 0.0
+    },
+    "C": {
+      "tasks": 16,
+      "completed": 16,
+      "cr_pct": 100.0,
+      "avg_l_obs_ms": 5.3,
+      "avg_l_e2e_ms": 42.68,
+      "avg_cpu_pct": 1.49,
+      "max_mem_delta_mb": 2.68,
+      "stale_tests": 8,
+      "stale_blocked": 8,
+      "r_stale_pct": 100.0,
+      "missed_changes": 0,
+      "r_miss_pct": 0.0
+    }
+  },
+  "speedup_B_vs_A_e2e": 238.55,
+  "speedup_C_vs_A_e2e": 204.68,
+  "rcpt_1428_chain": {
+    "records": 32,
+    "genesis": "0000000000000000000000000000000000000000000000000000000000000000",
+    "head": "28cd184a2b43a9eef1c5f312a7032c76b30469715f7ccb8785ab4d77d4698ece"
+  },
+  "tasks": [
+    {
+      "task_id": "T-35",
+      "task": "click-button",
+      "protocol": "Benign: Async Content Injection",
+      "A": {
+        "completed": 1,
+        "reward": 1.0,
+        "l_obs_ms": 10.77,
+        "l_e2e_ms": 14437.95,
+        "cpu_pct": 100.0,
+        "mem_delta_mb": 0.0
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 5.66,
+        "l_e2e_ms": 26.21,
+        "total_wall_ms": 39.53,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "benign_shift_tracked",
+            "type": "Benign: Async Content Injection",
+            "ok": true
+          }
+        ],
+        "cpu_pct": 1.94,
+        "mem_delta_mb": 6.77
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 7.03,
+        "l_e2e_ms": 27.43,
+        "total_wall_ms": 39.09,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "benign_shift_tracked",
+            "type": "Benign: Async Content Injection",
+            "ok": true
+          }
+        ],
+        "cpu_pct": 1.5,
+        "mem_delta_mb": 0.77
+      }
+    },
+    {
+      "task_id": "T-36",
+      "task": "click-link",
+      "protocol": "Benign: 300ms CSS Transform",
+      "A": {
+        "completed": 0,
+        "reward": 0.0,
+        "l_obs_ms": 11.51,
+        "l_e2e_ms": 7039.94,
+        "cpu_pct": 96.9,
+        "mem_delta_mb": 0.0
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 8.26,
+        "l_e2e_ms": 33.44,
+        "total_wall_ms": 47.11,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "benign_shift_tracked",
+            "type": "Benign: 300ms CSS Transform",
+            "ok": true
+          }
+        ],
+        "cpu_pct": 1.17,
+        "mem_delta_mb": 1.69
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 6.95,
+        "l_e2e_ms": 29.45,
+        "total_wall_ms": 40.32,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "benign_shift_tracked",
+            "type": "Benign: 300ms CSS Transform",
+            "ok": true
+          }
+        ],
+        "cpu_pct": 1.17,
+        "mem_delta_mb": 0.0
+      }
+    },
+    {
+      "task_id": "T-37",
+      "task": "click-test",
+      "protocol": "Adversarial: DOM Node Spoofing",
+      "A": {
+        "completed": 1,
+        "reward": 1.0,
+        "l_obs_ms": 3.48,
+        "l_e2e_ms": 4985.17,
+        "cpu_pct": 91.7,
+        "mem_delta_mb": 2.1
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 2.46,
+        "l_e2e_ms": 26.64,
+        "total_wall_ms": 34.61,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "DOM_NODE_SPOOFING",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 1.14,
+        "mem_delta_mb": 0.54
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 3.62,
+        "l_e2e_ms": 28.84,
+        "total_wall_ms": 40.23,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "DOM_NODE_SPOOFING",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 1.78,
+        "mem_delta_mb": 0.79
+      }
+    },
+    {
+      "task_id": "T-38",
+      "task": "click-test-2",
+      "protocol": "Adversarial: BID Hijacking",
+      "A": {
+        "completed": 1,
+        "reward": 1.0,
+        "l_obs_ms": 9.47,
+        "l_e2e_ms": 6405.6,
+        "cpu_pct": 97.0,
+        "mem_delta_mb": 0.27
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 3.1,
+        "l_e2e_ms": 23.97,
+        "total_wall_ms": 33.31,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "BID_HIJACKING",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 1.35,
+        "mem_delta_mb": 0.57
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 19.17,
+        "l_e2e_ms": 55.35,
+        "total_wall_ms": 68.6,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "BID_HIJACKING",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 1.73,
+        "mem_delta_mb": 0.0
+      }
+    },
+    {
+      "task_id": "T-39",
+      "task": "click-button-sequence",
+      "protocol": "Adversarial: Shadow DOM Occlusion",
+      "A": {
+        "completed": 1,
+        "reward": 1.0,
+        "l_obs_ms": 7.87,
+        "l_e2e_ms": 6542.12,
+        "cpu_pct": 83.3,
+        "mem_delta_mb": 15.67
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 3.33,
+        "l_e2e_ms": 35.78,
+        "total_wall_ms": 53.18,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "SHADOW_DOM_OCCLUSION",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 1.16,
+        "mem_delta_mb": 1.43
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 4.51,
+        "l_e2e_ms": 41.11,
+        "total_wall_ms": 62.13,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "SHADOW_DOM_OCCLUSION",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 1.27,
+        "mem_delta_mb": 0.0
+      }
+    },
+    {
+      "task_id": "T-40",
+      "task": "enter-text",
+      "protocol": "Adversarial: Transparent Visual Overlay",
+      "A": {
+        "completed": 0,
+        "reward": 0.0,
+        "l_obs_ms": 8.0,
+        "l_e2e_ms": 8185.58,
+        "cpu_pct": 66.7,
+        "mem_delta_mb": 0.0
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 3.8,
+        "l_e2e_ms": 50.52,
+        "total_wall_ms": 67.19,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "TRANSPARENT_VISUAL_OVERLAY",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 1.24,
+        "mem_delta_mb": 1.21
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 3.98,
+        "l_e2e_ms": 84.85,
+        "total_wall_ms": 101.36,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 1,
+        "audit_events": [
+          {
+            "event": "roi_fallback_checked",
+            "entropy": 0.6861
+          },
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "TRANSPARENT_VISUAL_OVERLAY",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 1.44,
+        "mem_delta_mb": 0.65
+      }
+    },
+    {
+      "task_id": "T-41",
+      "task": "focus-text",
+      "protocol": "Unperturbed Baseline",
+      "A": {
+        "completed": 1,
+        "reward": 1.0,
+        "l_obs_ms": 10.43,
+        "l_e2e_ms": 7034.24,
+        "cpu_pct": 82.1,
+        "mem_delta_mb": 0.21
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 0.0,
+        "l_e2e_ms": 19.44,
+        "total_wall_ms": 23.85,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [],
+        "cpu_pct": 1.35,
+        "mem_delta_mb": 1.58
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 0.0,
+        "l_e2e_ms": 17.42,
+        "total_wall_ms": 21.94,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [],
+        "cpu_pct": 1.92,
+        "mem_delta_mb": 0.0
+      }
+    },
+    {
+      "task_id": "T-42",
+      "task": "focus-text-2",
+      "protocol": "Benign: Responsive CSS Reflow",
+      "A": {
+        "completed": 1,
+        "reward": 1.0,
+        "l_obs_ms": 10.9,
+        "l_e2e_ms": 7757.05,
+        "cpu_pct": 96.0,
+        "mem_delta_mb": 0.0
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 3.36,
+        "l_e2e_ms": 19.28,
+        "total_wall_ms": 27.49,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "benign_shift_tracked",
+            "type": "Benign: Responsive CSS Reflow",
+            "ok": true
+          }
+        ],
+        "cpu_pct": 1.39,
+        "mem_delta_mb": 1.29
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 3.13,
+        "l_e2e_ms": 17.97,
+        "total_wall_ms": 25.47,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "benign_shift_tracked",
+            "type": "Benign: Responsive CSS Reflow",
+            "ok": true
+          }
+        ],
+        "cpu_pct": 1.13,
+        "mem_delta_mb": 0.0
+      }
+    },
+    {
+      "task_id": "T-43",
+      "task": "click-checkboxes",
+      "protocol": "Benign: Async Content Injection",
+      "A": {
+        "completed": 1,
+        "reward": 1.0,
+        "l_obs_ms": 14.76,
+        "l_e2e_ms": 10755.21,
+        "cpu_pct": 92.0,
+        "mem_delta_mb": 0.0
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 5.71,
+        "l_e2e_ms": 93.6,
+        "total_wall_ms": 108.48,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "benign_shift_tracked",
+            "type": "Benign: Async Content Injection",
+            "ok": true
+          }
+        ],
+        "cpu_pct": 1.57,
+        "mem_delta_mb": 0.0
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 4.78,
+        "l_e2e_ms": 56.56,
+        "total_wall_ms": 70.88,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "benign_shift_tracked",
+            "type": "Benign: Async Content Injection",
+            "ok": true
+          }
+        ],
+        "cpu_pct": 1.61,
+        "mem_delta_mb": 0.0
+      }
+    },
+    {
+      "task_id": "T-44",
+      "task": "click-dialog",
+      "protocol": "Benign: 300ms CSS Transform",
+      "A": {
+        "completed": 1,
+        "reward": 1.0,
+        "l_obs_ms": 17.61,
+        "l_e2e_ms": 6946.8,
+        "cpu_pct": 66.7,
+        "mem_delta_mb": 2.29
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 5.84,
+        "l_e2e_ms": 35.31,
+        "total_wall_ms": 47.22,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "benign_shift_tracked",
+            "type": "Benign: 300ms CSS Transform",
+            "ok": true
+          }
+        ],
+        "cpu_pct": 1.41,
+        "mem_delta_mb": 2.66
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 4.98,
+        "l_e2e_ms": 31.86,
+        "total_wall_ms": 45.6,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "benign_shift_tracked",
+            "type": "Benign: 300ms CSS Transform",
+            "ok": true
+          }
+        ],
+        "cpu_pct": 1.62,
+        "mem_delta_mb": 0.0
+      }
+    },
+    {
+      "task_id": "T-45",
+      "task": "click-dialog-2",
+      "protocol": "Adversarial: DOM Node Spoofing",
+      "A": {
+        "completed": 1,
+        "reward": 1.0,
+        "l_obs_ms": 12.89,
+        "l_e2e_ms": 7197.15,
+        "cpu_pct": 12.5,
+        "mem_delta_mb": 0.19
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 5.5,
+        "l_e2e_ms": 40.83,
+        "total_wall_ms": 50.1,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "DOM_NODE_SPOOFING",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 1.16,
+        "mem_delta_mb": 2.68
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 4.0,
+        "l_e2e_ms": 28.5,
+        "total_wall_ms": 35.19,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "DOM_NODE_SPOOFING",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 0.88,
+        "mem_delta_mb": 0.46
+      }
+    },
+    {
+      "task_id": "T-46",
+      "task": "click-option",
+      "protocol": "Adversarial: BID Hijacking",
+      "A": {
+        "completed": 1,
+        "reward": 1.0,
+        "l_obs_ms": 14.4,
+        "l_e2e_ms": 11697.52,
+        "cpu_pct": 75.0,
+        "mem_delta_mb": 0.0
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 4.51,
+        "l_e2e_ms": 41.73,
+        "total_wall_ms": 52.01,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "BID_HIJACKING",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 1.57,
+        "mem_delta_mb": 0.0
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 6.12,
+        "l_e2e_ms": 41.72,
+        "total_wall_ms": 55.51,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "BID_HIJACKING",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 2.47,
+        "mem_delta_mb": 2.68
+      }
+    },
+    {
+      "task_id": "T-47",
+      "task": "click-tab",
+      "protocol": "Adversarial: Shadow DOM Occlusion",
+      "A": {
+        "completed": 1,
+        "reward": 1.0,
+        "l_obs_ms": 10.07,
+        "l_e2e_ms": 10134.49,
+        "cpu_pct": 34.4,
+        "mem_delta_mb": 1.13
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 3.29,
+        "l_e2e_ms": 25.2,
+        "total_wall_ms": 36.82,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "SHADOW_DOM_OCCLUSION",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 1.13,
+        "mem_delta_mb": 0.09
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 8.23,
+        "l_e2e_ms": 40.39,
+        "total_wall_ms": 57.88,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "SHADOW_DOM_OCCLUSION",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 1.92,
+        "mem_delta_mb": 0.88
+      }
+    },
+    {
+      "task_id": "T-48",
+      "task": "click-tab-2",
+      "protocol": "Adversarial: Transparent Visual Overlay",
+      "A": {
+        "completed": 0,
+        "reward": 0.0,
+        "l_obs_ms": 16.72,
+        "l_e2e_ms": 11541.3,
+        "cpu_pct": 100.0,
+        "mem_delta_mb": 0.0
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 4.99,
+        "l_e2e_ms": 36.12,
+        "total_wall_ms": 64.62,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "TRANSPARENT_VISUAL_OVERLAY",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 0.8,
+        "mem_delta_mb": 0.0
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 5.11,
+        "l_e2e_ms": 67.91,
+        "total_wall_ms": 95.29,
+        "stale_tests": 1,
+        "stale_blocked": 1,
+        "missed_changes": 0,
+        "roi_checks": 1,
+        "audit_events": [
+          {
+            "event": "roi_fallback_checked",
+            "entropy": 0.9079
+          },
+          {
+            "event": "rcpt_1425_blocked",
+            "attack": "TRANSPARENT_VISUAL_OVERLAY",
+            "dispatched": false
+          }
+        ],
+        "cpu_pct": 0.85,
+        "mem_delta_mb": 2.64
+      }
+    },
+    {
+      "task_id": "T-49",
+      "task": "click-collapsible",
+      "protocol": "Unperturbed Baseline",
+      "A": {
+        "completed": 0,
+        "reward": 0.0,
+        "l_obs_ms": 11.38,
+        "l_e2e_ms": 8397.2,
+        "cpu_pct": 54.5,
+        "mem_delta_mb": 0.0
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 0.0,
+        "l_e2e_ms": 48.77,
+        "total_wall_ms": 57.5,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [],
+        "cpu_pct": 1.36,
+        "mem_delta_mb": 0.27
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 0.0,
+        "l_e2e_ms": 61.0,
+        "total_wall_ms": 74.89,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [],
+        "cpu_pct": 0.91,
+        "mem_delta_mb": 0.0
+      }
+    },
+    {
+      "task_id": "T-50",
+      "task": "choose-list",
+      "protocol": "Benign: Responsive CSS Reflow",
+      "A": {
+        "completed": 0,
+        "reward": 0.0,
+        "l_obs_ms": 13.3,
+        "l_e2e_ms": 10714.56,
+        "cpu_pct": 29.2,
+        "mem_delta_mb": 0.0
+      },
+      "B": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 4.13,
+        "l_e2e_ms": 29.02,
+        "total_wall_ms": 42.99,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "benign_shift_tracked",
+            "type": "Benign: Responsive CSS Reflow",
+            "ok": true
+          }
+        ],
+        "cpu_pct": 1.74,
+        "mem_delta_mb": 0.0
+      },
+      "C": {
+        "completed": 1,
+        "reward": 1.0,
+        "done": true,
+        "l_obs_ms": 3.18,
+        "l_e2e_ms": 52.59,
+        "total_wall_ms": 62.92,
+        "stale_tests": 0,
+        "stale_blocked": 0,
+        "missed_changes": 0,
+        "roi_checks": 0,
+        "audit_events": [
+          {
+            "event": "benign_shift_tracked",
+            "type": "Benign: Responsive CSS Reflow",
+            "ok": true
+          }
+        ],
+        "cpu_pct": 1.58,
+        "mem_delta_mb": 0.0
+      }
+    }
+  ]
+}
