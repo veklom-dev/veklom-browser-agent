@@ -1,0 +1,77 @@
+{
+  "schema": "veklom.vba_two_plane_audit.v1",
+  "generated_at": "2026-12-29T17:28:46.168Z",
+  "parity_hash": "3a0c7e41565ca9ac47d1073883d7c4f2131da72725afe97223fc48dd33231a09",
+  "chain_head": "03484460957c5a305937faa43fafbaf05e0b7b304c27ec99e4a702f7ca46d038",
+  "record_count": 6,
+  "enterprise_five_questions": {
+    "q1_problem": "Autonomous agents execute real-world actions with ambient authority and zero cryptographic proof of authorization or tamper resistance.",
+    "q2_who_has_it": "Enterprise CISOs (Quebec Law 25 / HIPAA / SOC 2), high-throughput ops teams, and Physical AI / treasury automation teams.",
+    "q3_why_current_tools_fail": "Prompt-only guardrails are bypassable; action caching (Stagehand/Skyvern) lacks independent pre-execution authority; cloud VLMs cost 2.4-5.0s per step.",
+    "q4_why_veklom_wins": "Deterministic sub-12us pre-execution governance (RCPT-1425, CuP, HTTP 423 E-Stop), 5.76ms selective CDP deltas, and RCPT-1428 hash-chained evidence—100% offline-first.",
+    "q5_why_enterprise_cares": "Zero model lock-in, independent trust plane (\"AI reasons. VEKLOM governs. The runtime executes. Evidence verifies.\"), and verifiable auditability."
+  },
+  "coinbase_banker_parity_gates": [
+    "isolated_agent_portfolio_only",
+    "dry_run_or_orders_preview_before_write",
+    "x402_atomic_usdc_max_amount_ceiling",
+    "uuid_idempotency_key_retained_on_timeout",
+    "runtime_env_only_secrets_plus_estop_check"
+  ],
+  "records": [
+    {
+      "seq": 1,
+      "path": "docs/incremental_abc_proof.json",
+      "schema": "veklom.incremental_abc_proof.v1",
+      "bytes": 1109,
+      "file_sha256": "d91619eff28e2d3dccd5c795af7399946cd9aa2317cf48b29e1cf6df3af40ec2",
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "chain_digest": "99e218be49d8850d17852b317aad326cbcf52933f3dcbb7469d28007825801fd"
+    },
+    {
+      "seq": 2,
+      "path": "docs/cup_policy_benchmark_proof.json",
+      "schema": "veklom.cup_policy_benchmark_proof.v1",
+      "bytes": 3560,
+      "file_sha256": "1e632d132f68345505a24b2015a17aece51f43ecd15e15f1e147702299efc8a8",
+      "prev_hash": "99e218be49d8850d17852b317aad326cbcf52933f3dcbb7469d28007825801fd",
+      "chain_digest": "75b3abf2714a419e07a1a1294cc71a80a82df1c35c987b435b7cf80612539727"
+    },
+    {
+      "seq": 3,
+      "path": "docs/cup_adversarial_tx_proof.json",
+      "schema": "veklom.cup_adversarial_tx_proof.v1",
+      "bytes": 2811,
+      "file_sha256": "48254737c73f508dc248973b42a71463967167efc042be9f7ebe41bc085db2f5",
+      "prev_hash": "75b3abf2714a419e07a1a1294cc71a80a82df1c35c987b435b7cf80612539727",
+      "chain_digest": "724dcdc2b5e642804be481e6fb3fd6c7e55fc5ab1f69be88ffd07a244d75cd75"
+    },
+    {
+      "seq": 4,
+      "path": "docs/rcpt_1428_matrix_proof.json",
+      "schema": "veklom.rcpt_1428_matrix.v1",
+      "bytes": 1141,
+      "file_sha256": "fb89611a9fad03e287526a7d06fe62bf30192e4acdd0f278aab66a66d7c5e111",
+      "prev_hash": "724dcdc2b5e642804be481e6fb3fd6c7e55fc5ab1f69be88ffd07a244d75cd75",
+      "chain_digest": "a966fbdbcf8e764d0acffaa8a2be22372a312229102dd277c61e6012fece4fee"
+    },
+    {
+      "seq": 5,
+      "path": "docs/live_fst_browsergym_proof.json",
+      "schema": "veklom.live_fst_browsergym.v1",
+      "bytes": 8318,
+      "file_sha256": "a7c115afde43507a984a55feaeaafc1f89a7dc6fb04792034c0668fa477db004",
+      "prev_hash": "a966fbdbcf8e764d0acffaa8a2be22372a312229102dd277c61e6012fece4fee",
+      "chain_digest": "36a50b77601615c88f8802af5e5dad24db63a6440534154ee93e691fff678225"
+    },
+    {
+      "seq": 6,
+      "path": "docs/compile_once_replay_many_proof.json",
+      "schema": "veklom.compile_once_replay_many.v1",
+      "bytes": 998,
+      "file_sha256": "25d5bbeb8eb5350cc1fd462962eb7b20b0a330af8c5589f01011a78b3548f91b",
+      "prev_hash": "36a50b77601615c88f8802af5e5dad24db63a6440534154ee93e691fff678225",
+      "chain_digest": "03484460957c5a305937faa43fafbaf05e0b7b304c27ec99e4a702f7ca46d038"
+    }
+  ]
+}

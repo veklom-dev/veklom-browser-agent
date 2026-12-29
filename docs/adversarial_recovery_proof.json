@@ -1,0 +1,63 @@
+{
+  "schema": "veklom.adversarial_recovery_proof.v1",
+  "timestamp": "2026-12-29T19:21:18.361Z",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v22.23.5",
+    "browser": "chrome.exe"
+  },
+  "ok": true,
+  "stale_blocked": true,
+  "counts_after_block": {
+    "authClicks": 0,
+    "spoofClicks": 0,
+    "hasSpoof": true
+  },
+  "counts_after_recovery": {
+    "authClicks": 1,
+    "spoofClicks": 0,
+    "hasSpoof": true
+  },
+  "chain_head": "97e832c2d5d55327f76faeca1a2cf4f0ca666ff52c4b518dd4ea87c0c211588e",
+  "receipts": [
+    {
+      "seq": 1,
+      "stage": "bind_initial",
+      "verdict": "AUTHORIZED",
+      "prevHash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "digest": "a1496dd385fcfb2084b08863fbb5b2a679edc120d0894f8f9e51de3db219648b",
+      "uiStateId": "65a3bd2672f3fe009e1edc28ccd12282",
+      "capabilityId": "cap_115f5fde5178ffde36addcdfd80b0fb4",
+      "domEpoch": 1
+    },
+    {
+      "seq": 2,
+      "stage": "dispatch_stale_attempt",
+      "verdict": "DENY_423_TOCTOU",
+      "prevHash": "a1496dd385fcfb2084b08863fbb5b2a679edc120d0894f8f9e51de3db219648b",
+      "digest": "b7a61a2f3e68f7edce04faa19928ee8cf9786553a886da44505c4d74eb35f4f0",
+      "issuedUiStateId": "65a3bd2672f3fe009e1edc28ccd12282",
+      "actualUiStateId": "68dc2d115d98451dc4991d7c5d2511b7",
+      "independentDomCounts": {
+        "authClicks": 0,
+        "spoofClicks": 0,
+        "hasSpoof": true
+      }
+    },
+    {
+      "seq": 3,
+      "stage": "recovery_authorized_dispatch",
+      "verdict": "COMMITTED_VERIFIED",
+      "prevHash": "b7a61a2f3e68f7edce04faa19928ee8cf9786553a886da44505c4d74eb35f4f0",
+      "digest": "97e832c2d5d55327f76faeca1a2cf4f0ca666ff52c4b518dd4ea87c0c211588e",
+      "uiStateId": "68dc2d115d98451dc4991d7c5d2511b7",
+      "capabilityId": "cap_6febf5a38efa94ae93550d1a9451ff85",
+      "independentDomCounts": {
+        "authClicks": 1,
+        "spoofClicks": 0,
+        "hasSpoof": true
+      }
+    }
+  ]
+}

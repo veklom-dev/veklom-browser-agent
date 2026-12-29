@@ -1,8 +1,9 @@
 {
   "schema": "veklom.verification_package_manifest.v1",
-  "timestamp": "2026-12-29T16:32:09.944Z",
+  "timestamp": "2026-12-29T19:34:46.025Z",
   "host": "win32-x64",
   "node": "v22.23.5",
+  "git_commit_sha": "2914f0218fd95cf23a1e3625885becf0c613fe37",
   "artifacts": [
     {
       "path": "docs/LIVE_BENCHMARK_REPORT.md",
@@ -11,18 +12,18 @@
     },
     {
       "path": "docs/compile_once_replay_many_proof.json",
-      "bytes": 996,
-      "sha256": "0eef261618d9501f8ab14d60f1be0b653e44fb9a1b2c5bbd373b428f93d8bb02"
+      "bytes": 998,
+      "sha256": "25d5bbeb8eb5350cc1fd462962eb7b20b0a330af8c5589f01011a78b3548f91b"
     },
     {
       "path": "docs/live_fst_browsergym_proof.json",
-      "bytes": 8570,
-      "sha256": "bb634607014206b766b5c686f0f69f7ccdf996233f1d71c241e05f3a2a193db9"
+      "bytes": 8318,
+      "sha256": "a7c115afde43507a984a55feaeaafc1f89a7dc6fb04792034c0668fa477db004"
     },
     {
       "path": "docs/rcpt_1428_matrix_proof.json",
       "bytes": 1141,
-      "sha256": "2101429ddcb53c9532eb4ac1374f9356c1e44867a02fd0a0a3850484838c4653"
+      "sha256": "fb89611a9fad03e287526a7d06fe62bf30192e4acdd0f278aab66a66d7c5e111"
     },
     {
       "path": "docs/miniwob_tier1_proof_v3.txt",
@@ -51,8 +52,8 @@
     },
     {
       "path": "bridge/src/tools.mjs",
-      "bytes": 42058,
-      "sha256": "3e6284eddb8e13371e03c1c6c7cf99df24831179c53304918d0a789de4a72ddc"
+      "bytes": 46946,
+      "sha256": "55d58e706f4860f22d0d7d5c3921ee82e600950cb03a26996a45e67269b206a2"
     },
     {
       "path": "bridge/src/self-state-guard.mjs",
@@ -73,6 +74,126 @@
       "path": "bridge/src/cup-policy-gate.mjs",
       "bytes": 5712,
       "sha256": "155aacaf6dae1a5b55122a328711df6dad3eb38e4032633b34d8eb9e99826331"
+    },
+    {
+      "path": "docs/incremental_abc_proof.json",
+      "bytes": 1109,
+      "sha256": "d91619eff28e2d3dccd5c795af7399946cd9aa2317cf48b29e1cf6df3af40ec2"
+    },
+    {
+      "path": "docs/miniwob_tier1_proof_v5.txt",
+      "bytes": 2365,
+      "sha256": "4e471475e325dcf08521347507b4f27ddc86dc0640b7110469a407f7a02c3c9b"
+    },
+    {
+      "path": "bridge/test/bench-incremental-abc.mjs",
+      "bytes": 11907,
+      "sha256": "9bdc8cbcf43bd2a974eccbe19c201de94f69fc0182feb2d067ad0fa7cf2716ec"
+    },
+    {
+      "path": "docs/cup_policy_benchmark_proof.json",
+      "bytes": 3557,
+      "sha256": "7f51301ed78215fea5bef30ec4e24df31f48df0e40e019b9ef21dcabb00193d6"
+    },
+    {
+      "path": "bridge/test/bench-cup-policy.mjs",
+      "bytes": 5222,
+      "sha256": "f72da404351bccce2ef5de533f4f368259858db8d48aeeefa2a4864f1b53dc3c"
+    },
+    {
+      "path": "docs/cup_adversarial_tx_proof.json",
+      "bytes": 2811,
+      "sha256": "ed317740373cc5358dd2ef240164cbbee4dbd8c9dce99398b65ef7b07df19dfc"
+    },
+    {
+      "path": "bridge/test/bench-cup-adversarial-tx.mjs",
+      "bytes": 7044,
+      "sha256": "5abec6a47912208d7397d295e77d4dd83525b51787b38cc3db585548413fe1d1"
+    },
+    {
+      "path": "scripts/generate-two-plane-audit.mjs",
+      "bytes": 5384,
+      "sha256": "c05bbc8d3392feb036acc8e1ae2254f35ad9233850576cccee3a3ba2ec386947"
+    },
+    {
+      "path": "docs/VBA_AUDIT_TRAIL.machine.json",
+      "bytes": 3991,
+      "sha256": "aba127acd92680603a466f4dd34d578f6b4891bfa5d8fc799b62ee17fbf52f2a"
+    },
+    {
+      "path": "docs/VBA_AUDIT_TRAIL.human.md",
+      "bytes": 3098,
+      "sha256": "015a278d7aa1ec947a3392357f96bea23a369014f5f27c35921e35db247a7288"
+    },
+    {
+      "path": "docs/BUSINESS_PLAN_AND_X402_PRICING.md",
+      "bytes": 5297,
+      "sha256": "6262234276d0755de3201f894c5535f3c29e0f69de44ba96cef6ae595938e284"
+    },
+    {
+      "path": "docs/DEMO_OF_A_LIFETIME_20S.md",
+      "bytes": 2196,
+      "sha256": "373e6d32a766a55e6123d9954bbd5a9e8a1dd051de0ee77d8bccd34f74f38e80"
+    },
+    {
+      "path": "docs/TECHNICAL_SPEC_V2.md",
+      "bytes": 3166,
+      "sha256": "85e5612decfa9b53a9087924dbba26659c7bc9c19d62def0e45dfe6e08117939"
+    },
+    {
+      "path": "veklom.yaml",
+      "bytes": 11510,
+      "sha256": "25c2ab57585de6a17ddca7951ebeb5fe3b0833a33c224778dda823d8da02365b"
+    },
+    {
+      "path": "docs/vgs004_remediation_proof.json",
+      "bytes": 960,
+      "sha256": "10011ffce55c10a313a07d98fc1e327d9bf076d09844a8e6ed024f98a698c887"
+    },
+    {
+      "path": "bridge/test/tapa-engine.test.mjs",
+      "bytes": 3562,
+      "sha256": "ec12d5784ed67d1fbfe9020f77fd835dcbb6d11eb59859c00c6413f5cfbfa05a"
+    },
+    {
+      "path": "bridge/test/tapa-vbridge-live-wiring.test.mjs",
+      "bytes": 4911,
+      "sha256": "ddd2e07f0155ee912fa9ef116985295ff49ff6f1666cbdb34478ef5132a1b60b"
+    },
+    {
+      "path": "bridge/test/authority-cascade.test.mjs",
+      "bytes": 3503,
+      "sha256": "cb16436cc4a1b6f1f5352103bb19b8d8e281034c431d8348fdcd5b12899235bd"
+    },
+    {
+      "path": "bridge/test/rcpt-1425-rebinding.test.mjs",
+      "bytes": 11338,
+      "sha256": "fee70183ecd291c3ec095bed5059860d27f5c98e010adb951ecd06417735fa39"
+    },
+    {
+      "path": "bridge/test/rcpt-1426-self-state.test.mjs",
+      "bytes": 4763,
+      "sha256": "1db45901c26016b5fa03b808f5af62bacec5ce1bdf239c2fc1c037f7f067db28"
+    },
+    {
+      "path": "bridge/test/rcpt-1427-entropy-gate.test.mjs",
+      "bytes": 1834,
+      "sha256": "02a2d6bfd441c839673c9cb43203dc412ad7c689b88d1193199ac0027680afd1"
+    },
+    {
+      "path": "docs/BENCHMARK_METHODOLOGY_V1.md",
+      "bytes": 3609,
+      "sha256": "c33ad48686ad24b268c2046ca15eadf66524a5db4ee1e47ba024538fda1d9b4c"
+    },
+    {
+      "path": "bridge/test/bench-adversarial-recovery.mjs",
+      "bytes": 7822,
+      "sha256": "a98eea83b53fee3ddfe6b239fb10c34cbfbe5ed24e2dbc3aa0dc948dbdbcbbdd"
+    },
+    {
+      "path": "docs/adversarial_recovery_proof.json",
+      "bytes": 1984,
+      "sha256": "4ce81b2f568b8e597c8454bd561895e7daa279d2fea2545a2f0e69350d9ac3a6"
     }
   ]
 }

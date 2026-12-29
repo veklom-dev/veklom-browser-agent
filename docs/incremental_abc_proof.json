@@ -1,0 +1,54 @@
+{
+  "schema": "veklom.incremental_abc_proof.v1",
+  "timestamp": "2026-12-29T17:06:56.611Z",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v22.23.5",
+    "browser": "chrome.exe",
+    "steps": 20
+  },
+  "approachA_full_axtree": {
+    "latency_ms": {
+      "count": 20,
+      "avg": 72.825,
+      "p50": 68.246,
+      "p95": 169.193,
+      "p99": 169.193,
+      "min": 50.885,
+      "max": 169.193
+    },
+    "avg_payload_bytes": 364740
+  },
+  "approachB_cdp_delta": {
+    "latency_ms": {
+      "count": 20,
+      "avg": 5.756,
+      "p50": 4.623,
+      "p95": 17.234,
+      "p99": 17.234,
+      "min": 1.55,
+      "max": 17.234
+    },
+    "avg_payload_bytes": 45,
+    "missed_events": 0,
+    "r_miss_pct": 0
+  },
+  "approachC_hybrid_roi": {
+    "latency_ms": {
+      "count": 20,
+      "avg": 10.46,
+      "p50": 10.585,
+      "p95": 20.914,
+      "p99": 20.914,
+      "min": 2.999,
+      "max": 20.914
+    },
+    "avg_payload_bytes": 48
+  },
+  "adversarial_rcpt_1425": {
+    "dom_node_spoofing_blocked": true,
+    "transparent_overlay_blocked": true,
+    "r_stale_pct": 100
+  }
+}

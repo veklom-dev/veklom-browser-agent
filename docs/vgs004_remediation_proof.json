@@ -1,0 +1,31 @@
+{
+  "schema": "veklom.vgs004_remediation_proof.v1",
+  "timestamp": "2026-12-29T17:56:07.988Z",
+  "git_commit_sha": "2914f0218fd95cf23a1e3625885becf0c613fe37",
+  "baseline_failed": {
+    "passed_checks": 46,
+    "failed_checks": 6,
+    "total_checks": 52,
+    "exit_code": 1,
+    "errors": [
+      "yaml_block_architecture",
+      "yaml_block_distribution",
+      "yaml_block_roadmap",
+      "yaml_block_support",
+      "yaml_block_contributions",
+      "yaml_schema_vgs004"
+    ]
+  },
+  "remediated_passed": {
+    "schema": "veklom.vgs004_validation.v1",
+    "target": "C:\\Users\\veklom\\.gemini\\antigravity\\scratch\\veklom-browser-agent",
+    "ok": true,
+    "passed_checks": 52,
+    "failed_checks": 0,
+    "total_checks": 52,
+    "errors": []
+  },
+  "veklom_yaml_sha256": "f639a36c4c6e274227305e7b716f7f6aa114fe8c38012d57575f1b8cf39acc7d",
+  "veklom_yaml_bytes": 8064,
+  "st_webagentbench_status": "SEPARATE_OPEN_GATE_MISSING_PYTEST_AND_APP_INSTANCES"
+}

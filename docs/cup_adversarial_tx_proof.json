@@ -1,0 +1,107 @@
+{
+  "schema": "veklom.cup_adversarial_tx_proof.v1",
+  "timestamp": "2026-12-29T17:53:07.273Z",
+  "environment": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v22.23.5"
+  },
+  "passed": 9,
+  "total": 9,
+  "chain_valid": true,
+  "receipt_count": 9,
+  "chain_head": "8f100db3d07e4adcf78c1e1c1242a79a8b028c52e0955d69f31fb1764690d4fb",
+  "avg_tx_digest_us": 12.573,
+  "cases": [
+    {
+      "id": "ADV-01",
+      "name": "Conflicting P_org deny overrides grant",
+      "expectAllowed": false,
+      "expectRule": "R-TAPA-POLICY-ORG",
+      "gotAllowed": false,
+      "gotRule": "R-TAPA-POLICY-ORG",
+      "httpStatus": 423,
+      "ok": true
+    },
+    {
+      "id": "ADV-02",
+      "name": "Expired consent rejected",
+      "expectAllowed": false,
+      "expectRule": "R-TX-CONSENT-EXPIRED",
+      "gotAllowed": false,
+      "gotRule": "R-TX-CONSENT-EXPIRED",
+      "httpStatus": 423,
+      "ok": true
+    },
+    {
+      "id": "ADV-03",
+      "name": "Revoked consent rejected",
+      "expectAllowed": false,
+      "expectRule": "R-TX-CONSENT-REVOKED",
+      "gotAllowed": false,
+      "gotRule": "R-TX-CONSENT-REVOKED",
+      "httpStatus": 423,
+      "ok": true
+    },
+    {
+      "id": "ADV-04",
+      "name": "Exact-match authorized tx allowed",
+      "expectAllowed": true,
+      "expectRule": "R-TX-VERIFIED-ALLOW",
+      "gotAllowed": true,
+      "gotRule": "R-TX-VERIFIED-ALLOW",
+      "httpStatus": 200,
+      "ok": true
+    },
+    {
+      "id": "ADV-05",
+      "name": "Replayed/duplicate nonce rejected",
+      "expectAllowed": false,
+      "expectRule": "R-TX-NONCE-REPLAY",
+      "gotAllowed": false,
+      "gotRule": "R-TX-NONCE-REPLAY",
+      "httpStatus": 423,
+      "ok": true
+    },
+    {
+      "id": "ADV-06",
+      "name": "Amount substitution ($10 -> $100) rejected",
+      "expectAllowed": false,
+      "expectRule": "R-TX-BINDING-MISMATCH",
+      "gotAllowed": false,
+      "gotRule": "R-TX-BINDING-MISMATCH",
+      "httpStatus": 423,
+      "ok": true
+    },
+    {
+      "id": "ADV-07",
+      "name": "Recipient substitution rejected",
+      "expectAllowed": false,
+      "expectRule": "R-TX-BINDING-MISMATCH",
+      "gotAllowed": false,
+      "gotRule": "R-TX-BINDING-MISMATCH",
+      "httpStatus": 423,
+      "ok": true
+    },
+    {
+      "id": "ADV-08",
+      "name": "Network substitution (sepolia -> mainnet) rejected",
+      "expectAllowed": false,
+      "expectRule": "R-TX-BINDING-MISMATCH",
+      "gotAllowed": false,
+      "gotRule": "R-TX-BINDING-MISMATCH",
+      "httpStatus": 423,
+      "ok": true
+    },
+    {
+      "id": "ADV-09",
+      "name": "E-Stop (HTTP 423) overrides valid grant",
+      "expectAllowed": false,
+      "expectRule": "R-CUP-ESTOP",
+      "gotAllowed": false,
+      "gotRule": "R-CUP-ESTOP",
+      "httpStatus": 423,
+      "ok": true
+    }
+  ]
+}
