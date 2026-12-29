@@ -1,0 +1,78 @@
+{
+  "schema": "veklom.verification_package_manifest.v1",
+  "timestamp": "2026-12-29T16:32:09.944Z",
+  "host": "win32-x64",
+  "node": "v22.23.5",
+  "artifacts": [
+    {
+      "path": "docs/LIVE_BENCHMARK_REPORT.md",
+      "bytes": 4463,
+      "sha256": "69504e2b9718d17ff8a85d23c30b98389c41b28f0cd2c4e80fdb641cc247b5e4"
+    },
+    {
+      "path": "docs/compile_once_replay_many_proof.json",
+      "bytes": 996,
+      "sha256": "0eef261618d9501f8ab14d60f1be0b653e44fb9a1b2c5bbd373b428f93d8bb02"
+    },
+    {
+      "path": "docs/live_fst_browsergym_proof.json",
+      "bytes": 8570,
+      "sha256": "bb634607014206b766b5c686f0f69f7ccdf996233f1d71c241e05f3a2a193db9"
+    },
+    {
+      "path": "docs/rcpt_1428_matrix_proof.json",
+      "bytes": 1141,
+      "sha256": "2101429ddcb53c9532eb4ac1374f9356c1e44867a02fd0a0a3850484838c4653"
+    },
+    {
+      "path": "docs/miniwob_tier1_proof_v3.txt",
+      "bytes": 4082,
+      "sha256": "3a10c7b960501d140cbde1daf831daae9780035bb0a451ab8fd8e583caed6168"
+    },
+    {
+      "path": "docs/miniwob_tier1_proof_v4.txt",
+      "bytes": 4130,
+      "sha256": "c7932e90fd5cbb5c40057925748282a63ca26ccb5c6e39e85b92a4581d81a889"
+    },
+    {
+      "path": "bridge/src/consequence-sink.mjs",
+      "bytes": 5843,
+      "sha256": "2c41346ca148e0ff74ba8e80718822eb5b722b1da831231a334fb00a6ddd9c05"
+    },
+    {
+      "path": "bridge/src/system1-fst-runtime.mjs",
+      "bytes": 5165,
+      "sha256": "172deb10e3d8a41f44e3f22022b64967c4a3591c463ca2092f77f5d36c684cd9"
+    },
+    {
+      "path": "bridge/src/quadrant-map.mjs",
+      "bytes": 12086,
+      "sha256": "fc5a3d266807216ee867d0bfba5c42e14a571e1a45effc090b95564d3cff9b20"
+    },
+    {
+      "path": "bridge/src/tools.mjs",
+      "bytes": 42058,
+      "sha256": "3e6284eddb8e13371e03c1c6c7cf99df24831179c53304918d0a789de4a72ddc"
+    },
+    {
+      "path": "bridge/src/self-state-guard.mjs",
+      "bytes": 17922,
+      "sha256": "16bd1c7f94e3a1a3a4524c7e742a00ea8e33816005f5db99bc66912475f6e74c"
+    },
+    {
+      "path": "bridge/src/visual-entropy-gate.mjs",
+      "bytes": 5632,
+      "sha256": "5925c17ec296684e767138d19cba10574aca2e881724f061403b0828fcf6256d"
+    },
+    {
+      "path": "bridge/src/tapa-engine.mjs",
+      "bytes": 5794,
+      "sha256": "09f52af1d559bd7fc61423854d2a96cf7055d6f97b6862b94b8cc7a4fa9fbcd8"
+    },
+    {
+      "path": "bridge/src/cup-policy-gate.mjs",
+      "bytes": 5712,
+      "sha256": "155aacaf6dae1a5b55122a328711df6dad3eb38e4032633b34d8eb9e99826331"
+    }
+  ]
+}

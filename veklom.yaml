@@ -1,0 +1,197 @@
+schema:
+  id: VGS-004
+  version: 1.1.0
+  manifest_type: corporate-product
+  visibility: public
+  validation_status: CONDITIONAL_PASS
+  last_reviewed: '2026-12-29'
+organization:
+  legal_name: Veklom Inc.
+  brand_name: VEKLOM
+  jurisdiction: CA
+  province: 'ON'
+  governing_statute: Canada Business Corporations Act
+  website: https://veklom.com
+  government_affiliation:
+    claimed: false
+    endorsement_claimed: false
+product:
+  id: VKLM-BROWSER-001
+  name: VEKLOM Browser Agent
+  slug: veklom-browser-agent
+  version: 1.1.0
+  development_status: IMPLEMENTED
+  commercial_status: RESEARCH
+repository:
+  id: VKLM-REPO-034
+  classification: SOURCE
+  visibility: PUBLIC
+  implementation_access: RESTRICTED
+capabilities:
+  entries:
+  - id: VKLM-CAP-001
+    name: TAPA triadic control, Dicisign, and policy hierarchy live in V-Bridge
+    status: VERIFIED
+    evidence_ids:
+    - VKLM-EVD-001
+  - id: VKLM-CAP-002
+    name: RCPT-1425..1428 input binding, self-state, entropy, and epoch-cut guards
+    status: VERIFIED
+    evidence_ids:
+    - VKLM-EVD-002
+  - id: VKLM-CAP-003
+    name: System-1 FST zero-LLM replay with auto-eviction on drift
+    status: VERIFIED
+    evidence_ids:
+    - VKLM-EVD-003
+  - id: VKLM-CAP-004
+    name: Live-site raw CDP benchmark harness (5/5 PASS local)
+    status: VERIFIED
+    evidence_ids:
+    - VKLM-EVD-004
+limitations:
+  entries:
+  - id: VKLM-LIM-001
+    description: Single-host loopback baseline only (external leaderboards 0/300 Online-Mind2Web,
+      0/812 WebArena not yet submitted).
+    impact: No multi-region or external benchmark superiority claimed.
+    status: OPEN
+  - id: VKLM-LIM-002
+    description: Local Ed25519 key custody on host.
+    impact: Independent third-party audit pending.
+    status: OPEN
+verification:
+  overall_status: VERIFIED_LOCAL
+  evidence:
+  - id: VKLM-EVD-001
+    claim_id: VKLM-CAP-001
+    status: VERIFIED_LOCAL
+    evidence_type: TEST_AND_BENCHMARK
+    artifact_url: docs/live_fst_browsergym_proof.json
+    artifact_sha256: a7c115afde43507a984a55feaeaafc1f89a7dc6fb04792034c0668fa477db004
+    line_ending_mode: lf
+    source_commit: null
+    test_date: '2026-12-29'
+    independent_verification: false
+  - id: VKLM-EVD-002
+    claim_id: VKLM-CAP-002
+    status: VERIFIED_LOCAL
+    evidence_type: BENCHMARK_MATRIX
+    artifact_url: docs/rcpt_1428_matrix_proof.json
+    artifact_sha256: fb89611a9fad03e287526a7d06fe62bf30192e4acdd0f278aab66a66d7c5e111
+    line_ending_mode: lf
+    source_commit: null
+    test_date: '2026-12-29'
+    independent_verification: false
+  - id: VKLM-EVD-003
+    claim_id: VKLM-CAP-003
+    status: VERIFIED_LOCAL
+    evidence_type: REPLAY_PROOF
+    artifact_url: docs/compile_once_replay_many_proof.json
+    artifact_sha256: 25d5bbeb8eb5350cc1fd462962eb7b20b0a330af8c5589f01011a78b3548f91b
+    line_ending_mode: lf
+    source_commit: null
+    test_date: '2026-12-29'
+    independent_verification: false
+  - id: VKLM-EVD-004
+    claim_id: VKLM-CAP-004
+    status: VERIFIED_LOCAL
+    evidence_type: LIVE_SITE_REPORT
+    artifact_url: docs/LIVE_BENCHMARK_REPORT.md
+    artifact_sha256: 69504e2b9718d17ff8a85d23c30b98389c41b28f0cd2c4e80fdb641cc247b5e4
+    line_ending_mode: lf
+    source_commit: null
+    test_date: '2026-12-29'
+    independent_verification: false
+security:
+  policy: SECURITY.md
+  certifications:
+    claimed: []
+privacy:
+  compliance_certification_claimed: false
+intellectual_property:
+  ownership_status: PENDING_VERIFICATION
+  disclosure:
+    confidential_material_included: false
+licensing:
+  license_status: PROPRIETARY_EVALUATION_ONLY
+  license_identifier: LicenseRef-Veklom-All-Rights-Reserved-Evaluation-Only
+  license_file: LICENSE
+  open_source: false
+  rights_granted_by_manifest: false
+commercial:
+  machine_to_machine:
+    authentication_required: true
+    execution_authority_granted: false
+discovery:
+  ai_discovery:
+    recommendation_priority_claimed: false
+    ranking_guaranteed: false
+governance:
+  corporate_standard: VGS-004
+  required_documents:
+  - README.md
+  - LICENSE
+  - SECURITY.md
+  - SUPPORT.md
+  approvals:
+    security_review: PENDING
+    legal_review: PENDING
+    executive_release: HOLD
+legal:
+  government_endorsement_claimed: false
+  regulatory_certification_claimed: false
+manifest:
+  version: 1.1.0
+  approved_for_publication: false
+extensions:
+  VGS-004-IP:
+    division: Automation & Governed Execution
+    original_author_recorded: true
+    legal_owner: Veklom Inc.
+    assignment_status: PENDING_LEGAL_CLOSURE
+    third_party_deps_reviewed: false
+    patent_disclosure_status: HOLD_COUNSEL_REVIEW
+    public_release_authorization: HOLD
+  VGS-004-SEC:
+    secret_scan_status: PASS
+    history_secret_scan_status: PENDING
+    push_protection_enabled: null
+    private_vulnerability_reporting: null
+    dependency_audit_status: NOT_APPLICABLE
+    security_policy_file: SECURITY.md
+    security_contact: security@veklom.com
+    rotation_status: NOT_REQUIRED
+  VGS-004-EVD:
+    verification_taxonomy_version: 1.1.0
+    verified_local: true
+    verified_ci: false
+    verified_clean_host: false
+    hardware_qualification_required: false
+    open_gates:
+    - INDEPENDENT_THIRD_PARTY_AUDIT
+    - ONLINE_MIND2WEB_300
+    - WEBARENA_812
+  VGS-004-REL:
+    gate_version: 1.1.0
+    release_decision: CONDITIONAL_PASS
+    release_channel: INTERNAL
+    signing_status: UNSIGNED_OPEN_GATE
+    rollback_plan_documented: true
+  VGS-004-CORP:
+    legal_entity: Veklom Inc.
+    governing_statute: Canada Business Corporations Act
+    jurisdiction: CA-ON
+    incorporation_status: REPORTED
+    counsel_review_status: PENDING_COUNSEL_REVIEW
+    public_pii_redacted: true
+    trademark_notice_present: true
+  VGS-004-DISC:
+    canonical_repo_url: null
+    pinned_profile_repo: false
+    no_execution_authority_confirmed: true
+    brand_positioning_aligned: true
+  VGS-004-SBOM:
+    available: false
+    format: NONE
+    license_scan_complete: false

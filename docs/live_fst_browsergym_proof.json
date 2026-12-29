@@ -1,0 +1,253 @@
+{
+  "schema": "veklom.live_fst_browsergym.v1",
+  "timestamp": "2026-12-29T16:17:32Z",
+  "host": "Windows-11-10.0.26300-SP0",
+  "python": "3.12.8",
+  "task": "browsergym/miniwob.click-button",
+  "compile_stage": {
+    "model": "qwen3.5:4b",
+    "action": "click('12')",
+    "reward": 1.0,
+    "compiled_ok": true,
+    "compile_ms": 24205.79,
+    "llm_calls": 1
+  },
+  "replay_stage": {
+    "replays": 20,
+    "successes": 20,
+    "success_rate": 1.0,
+    "llm_calls_during_replay": 0,
+    "avg_ms": 4103.62,
+    "p50_ms": 3687.17,
+    "p95_ms": 9804.98,
+    "p99_ms": 9804.98,
+    "receipts_verified": 20,
+    "chain_head": "6ec0870e9af34f7be2a22ee3be2aa01a1469ecc1214a954561066a155d1751cb"
+  },
+  "adversarial": {
+    "stale_binding_rejected_pre_dispatch": true,
+    "unexpected_state_evicted_and_escalated": true
+  },
+  "results": [
+    {
+      "replay": 1,
+      "seed": 2000,
+      "goal": "Click on the \"previous\" button.",
+      "action": "click('12')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 6241.35,
+      "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "self_hash": "31c30ab438306ca8808e3b1d3ac214358a6be283f0aabe4cb18c4cde315fa970"
+    },
+    {
+      "replay": 2,
+      "seed": 2001,
+      "goal": "Click on the \"Next\" button.",
+      "action": "click('24')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 3328.66,
+      "prev_hash": "31c30ab438306ca8808e3b1d3ac214358a6be283f0aabe4cb18c4cde315fa970",
+      "self_hash": "b74c4d0c5df12481a2510836cbd8ff60d20d6f8400e70b0cabb3e8126d111057"
+    },
+    {
+      "replay": 3,
+      "seed": 2002,
+      "goal": "Click on the \"next\" button.",
+      "action": "click('16')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 3687.17,
+      "prev_hash": "b74c4d0c5df12481a2510836cbd8ff60d20d6f8400e70b0cabb3e8126d111057",
+      "self_hash": "35ef3ac070957588a4d5028a7d621367189d5ec887692e82d3c7c4d05fa992ae"
+    },
+    {
+      "replay": 4,
+      "seed": 2003,
+      "goal": "Click on the \"previous\" button.",
+      "action": "click('23')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 9804.98,
+      "prev_hash": "35ef3ac070957588a4d5028a7d621367189d5ec887692e82d3c7c4d05fa992ae",
+      "self_hash": "59af0f438ae98eefeb6e686f2aa0c0a9d77008b63f3e78be2ed89a0c9966c95d"
+    },
+    {
+      "replay": 5,
+      "seed": 2004,
+      "goal": "Click on the \"Cancel\" button.",
+      "action": "click('19')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 4003.92,
+      "prev_hash": "59af0f438ae98eefeb6e686f2aa0c0a9d77008b63f3e78be2ed89a0c9966c95d",
+      "self_hash": "b844ee20aadf396eae01d3ebe05c5b767100ae6c9ec017af66bff9eb0788440a"
+    },
+    {
+      "replay": 6,
+      "seed": 2005,
+      "goal": "Click on the \"Previous\" button.",
+      "action": "click('16')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 3962.98,
+      "prev_hash": "b844ee20aadf396eae01d3ebe05c5b767100ae6c9ec017af66bff9eb0788440a",
+      "self_hash": "467a8a593b31d57b572c367346b9a906373fa7a0acf01fd04ff85b7c3da01c34"
+    },
+    {
+      "replay": 7,
+      "seed": 2006,
+      "goal": "Click on the \"Previous\" button.",
+      "action": "click('17')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 3293.63,
+      "prev_hash": "467a8a593b31d57b572c367346b9a906373fa7a0acf01fd04ff85b7c3da01c34",
+      "self_hash": "98995f2a1ccc65850bdd5b4364854e80ca60e9c1cb59d6303db5e5e9a7e7cd1f"
+    },
+    {
+      "replay": 8,
+      "seed": 2007,
+      "goal": "Click on the \"okay\" button.",
+      "action": "click('21')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 3223.54,
+      "prev_hash": "98995f2a1ccc65850bdd5b4364854e80ca60e9c1cb59d6303db5e5e9a7e7cd1f",
+      "self_hash": "b77d783588863e2522968e3462a5e5de1d58bf457706e6750aeb048a688a7454"
+    },
+    {
+      "replay": 9,
+      "seed": 2008,
+      "goal": "Click on the \"Submit\" button.",
+      "action": "click('21')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 3046.41,
+      "prev_hash": "b77d783588863e2522968e3462a5e5de1d58bf457706e6750aeb048a688a7454",
+      "self_hash": "48081f4dfc23acad85e28c44ba72e7c0bad9e59a339775a95989274aaa1561d2"
+    },
+    {
+      "replay": 10,
+      "seed": 2009,
+      "goal": "Click on the \"previous\" button.",
+      "action": "click('19')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 2705.67,
+      "prev_hash": "48081f4dfc23acad85e28c44ba72e7c0bad9e59a339775a95989274aaa1561d2",
+      "self_hash": "9110e26bebc61de6e23f19c4cf3c47a1e3e1f2723368c4301a596d1089ae84a2"
+    },
+    {
+      "replay": 11,
+      "seed": 2010,
+      "goal": "Click on the \"cancel\" button.",
+      "action": "click('17')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 2816.76,
+      "prev_hash": "9110e26bebc61de6e23f19c4cf3c47a1e3e1f2723368c4301a596d1089ae84a2",
+      "self_hash": "63556d55c5ec4d7591d82b84b480371fb8b47b5974675fb18d81d059e3c0f7eb"
+    },
+    {
+      "replay": 12,
+      "seed": 2011,
+      "goal": "Click on the \"Submit\" button.",
+      "action": "click('19')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 2926.29,
+      "prev_hash": "63556d55c5ec4d7591d82b84b480371fb8b47b5974675fb18d81d059e3c0f7eb",
+      "self_hash": "7b03465f59c313dd0b315c575feddb3125c18d509eba98ad26390c89179aff39"
+    },
+    {
+      "replay": 13,
+      "seed": 2012,
+      "goal": "Click on the \"no\" button.",
+      "action": "click('15')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 3010.5,
+      "prev_hash": "7b03465f59c313dd0b315c575feddb3125c18d509eba98ad26390c89179aff39",
+      "self_hash": "5d8f6772f71e28c6ed58a978247b745fa17257adccfa75e0b29d755a0338ca5d"
+    },
+    {
+      "replay": 14,
+      "seed": 2013,
+      "goal": "Click on the \"Next\" button.",
+      "action": "click('20')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 4506.14,
+      "prev_hash": "5d8f6772f71e28c6ed58a978247b745fa17257adccfa75e0b29d755a0338ca5d",
+      "self_hash": "ac8664b1f6aa16588dc94a67eae3617197e0b7bd981c296f9319e1e4c646f388"
+    },
+    {
+      "replay": 15,
+      "seed": 2014,
+      "goal": "Click on the \"okay\" button.",
+      "action": "click('13')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 6412.19,
+      "prev_hash": "ac8664b1f6aa16588dc94a67eae3617197e0b7bd981c296f9319e1e4c646f388",
+      "self_hash": "ee281e301f1f7c21377f984043d898c18847ebc05163a50cdb46d9813aaba804"
+    },
+    {
+      "replay": 16,
+      "seed": 2015,
+      "goal": "Click on the \"Yes\" button.",
+      "action": "click('13')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 3973.74,
+      "prev_hash": "ee281e301f1f7c21377f984043d898c18847ebc05163a50cdb46d9813aaba804",
+      "self_hash": "b35a1be811c487ef4d1798928989992b9d1657ad8318643e62234b285e81be29"
+    },
+    {
+      "replay": 17,
+      "seed": 2016,
+      "goal": "Click on the \"Previous\" button.",
+      "action": "click('23')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 5218.75,
+      "prev_hash": "b35a1be811c487ef4d1798928989992b9d1657ad8318643e62234b285e81be29",
+      "self_hash": "c699f2d3ff9b4b55697f66a00a7b46f8fc18cf8ee7f4dcfadd15388726fbfab5"
+    },
+    {
+      "replay": 18,
+      "seed": 2017,
+      "goal": "Click on the \"Submit\" button.",
+      "action": "click('12')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 5107.77,
+      "prev_hash": "c699f2d3ff9b4b55697f66a00a7b46f8fc18cf8ee7f4dcfadd15388726fbfab5",
+      "self_hash": "aaa0e3bb1b6e69433f1a84c4000265b5d8e55d27ef9f515b7f29f0260566137b"
+    },
+    {
+      "replay": 19,
+      "seed": 2018,
+      "goal": "Click on the \"Yes\" button.",
+      "action": "click('12')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 2416.93,
+      "prev_hash": "aaa0e3bb1b6e69433f1a84c4000265b5d8e55d27ef9f515b7f29f0260566137b",
+      "self_hash": "e794ed30dfe31b5daabee435d19985085138805eebc2914711075607aa005abf"
+    },
+    {
+      "replay": 20,
+      "seed": 2019,
+      "goal": "Click on the \"Next\" button.",
+      "action": "click('16')",
+      "reward": 1.0,
+      "ok": true,
+      "duration_ms": 2385.04,
+      "prev_hash": "e794ed30dfe31b5daabee435d19985085138805eebc2914711075607aa005abf",
+      "self_hash": "6ec0870e9af34f7be2a22ee3be2aa01a1469ecc1214a954561066a155d1751cb"
+    }
+  ]
+}

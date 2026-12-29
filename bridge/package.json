@@ -1,0 +1,14 @@
+{
+  "name": "veklom-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Loopback bridge between the Veklom Browser Agent extension and the local Windows system (HTTP + WebSocket + CLI + MCP).",
+  "bin": { "vbridge": "bin/vbridge.mjs" },
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "serve": "node bin/vbridge.mjs serve",
+    "test": "node --test test/*.test.mjs",
+    "e2e": "node test/e2e-real-browser.mjs"
+  }
+}

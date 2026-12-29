@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VEKLOM 3-Tier Command Cockpit · Mochi Puff & Factory Bridge</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@2.4.0/lib/p5.min.js"></script>
+  <style>
+    :root {
+      --bg: #070a12;
+      --panel: rgba(11, 16, 28, 0.86);
+      --border: rgba(0, 216, 240, 0.28);
+      --unknown: #64748b;
+      --info: #00d8f0;
+      --present: #b7c4d6;
+      --verified: #34c759;
+      --warn: #f59e0b;
+      --danger: #ff453a;
+      --text: #e6f4ff;
+      --muted: #8ea4be;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: var(--bg); color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #canvas-host { position: fixed; inset: 0; z-index: 0; }
+    .hud-top {
+      position: fixed; top: 14px; left: 16px; right: 16px; z-index: 10;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      pointer-events: none;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      backdrop-filter: blur(12px); padding: 10px 14px; pointer-events: auto;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .orb {
+      width: 11px; height: 11px; border-radius: 50%; background: var(--unknown);
+      box-shadow: 0 0 12px currentColor; transition: all 220ms ease;
+    }
+    .orb.verified { background: var(--verified); color: var(--verified); }
+    .orb.active { background: var(--info); color: var(--info); }
+    .orb.degraded { background: var(--warn); color: var(--warn); }
+    .orb.failed { background: var(--danger); color: var(--danger); }
+    .title { font-weight: 700; font-size: 13px; letter-spacing: 0.04em; }
+    .sub { font-size: 11px; color: var(--muted); font-family: Consolas, monospace; }
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    button, select {
+      background: rgba(255,255,255,0.06); color: var(--text);
+      border: 1px solid rgba(255,255,255,0.16); border-radius: 8px;
+      padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    button:hover, select:hover { border-color: var(--info); }
+    button.estop {
+      background: rgba(255,69,58,0.18); border-color: var(--danger); color: #ffd4d1;
+    }
+    button.estop.active { background: var(--danger); color: #fff; }
+    .hud-left {
+      position: fixed; top: 80px; left: 16px; width: 290px; z-index: 10;
+      display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+    }
+    .hud-right {
+      position: fixed; top: 80px; right: 16px; width: 310px; z-index: 10;
+      display: flex; flex-direction: column; gap: 10px; pointer-events: none;
+    }
+    .sec-title {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--info); margin-bottom: 8px; font-weight: 700;
+    }
+    .row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .row:last-child { border-bottom: none; }
+    .badge {
+      font-family: Consolas, monospace; font-size: 10px; padding: 2px 6px;
+      border-radius: 999px; border: 1px solid currentColor;
+    }
+    .badge.verified { color: var(--verified); }
+    .badge.active { color: var(--info); }
+    .badge.present { color: var(--present); }
+    .badge.degraded { color: var(--warn); }
+    .badge.failed { color: var(--danger); }
+    .badge.unknown { color: var(--unknown); }
+    .cartridge-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      font-family: Consolas, monospace; font-size: 10px; padding: 4px 7px;
+      border-radius: 6px; background: rgba(0,216,240,0.09); border: 1px solid rgba(0,216,240,0.28);
+      color: #c8f3ff;
+    }
+    .hud-bottom {
+      position: fixed; bottom: 14px; left: 16px; right: 16px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas-host"></div>
+
+  <div class="hud-top">
+    <div class="card brand">
+      <span id="global-orb" class="orb unknown"></span>
+      <div>
+        <div class="title" id="t-title">VEKLOM 3-TIER COMMAND COCKPIT</div>
+        <div class="sub" id="t-sub">vbridge 127.0.0.1:47821 · Factory Bridge 7070/8300 · Mochi Puff</div>
+      </div>
+    </div>
+
+    <div class="card controls">
+      <select id="coat-select" title="Mochi Puff Coat">
+        <option value="midnight">Midnight Velvet (#2e0854 / #00f0ff)</option>
+        <option value="sakura">Sakura Mochi (#ffb3d9 / #ffffff)</option>
+        <option value="golden">Golden Fluff (#ffd700 / #fff8dc)</option>
+        <option value="matcha">Matcha Puff (#88b04b / #eef4d4)</option>
+      </select>
+      <button id="lang-btn">FR-CA</button>
+      <button id="probe-btn">Probe Live</button>
+      <button id="estop-btn" class="estop">E-STOP (423)</button>
+    </div>
+  </div>
+
+  <div class="hud-left">
+    <div class="card">
+      <div class="sec-title" id="t-planes">Tier 2 · 4 Specialist Planes</div>
+      <div class="row"><span>agent-browser (Chrome + HUD)</span><span id="p-browser" class="badge unknown">UNKNOWN</span></div>
+      <div class="row"><span>agent-computer (VDX-001.1)</span><span id="p-computer" class="badge present">PRESENT</span></div>
+      <div class="row"><span>agent-drive (Root-Jailed FS)</span><span id="p-drive" class="badge present">PRESENT</span></div>
+      <div class="row"><span>agent-cli (Coinbase + x402)</span><span id="p-cli" class="badge present">PRESENT</span></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title" id="t-factory">Tier 3 · VEKLOM Factory Bridge</div>
+      <div class="row"><span>vbridge (:47821)</span><span id="f-vbridge" class="badge unknown">PROBING</span></div>
+      <div class="row"><span>VE LAB Factory (:7070)</span><span id="f-velab" class="badge unknown">PROBING</span></div>
+      <div class="row"><span>vGPU Fabric (:8300)</span><span id="f-fabric" class="badge unknown">PROBING</span></div>
+      <div class="row"><span>Audit Ledger</span><span id="f-audit" class="sub">unmeasured</span></div>
+    </div>
+  </div>
+
+  <div class="hud-right">
+    <div class="card">
+      <div class="sec-title" id="t-cartridges">Mounted Two-Plane Cartridges (8)</div>
+      <div class="cartridge-list">
+        <span class="chip">mochi-puff-companion</span>
+        <span class="chip">tickr-financial-agent</span>
+        <span class="chip">rcpt-1330</span>
+        <span class="chip">browser-prep</span>
+        <span class="chip">scout-leads</span>
+        <span class="chip">draft-queue</span>
+        <span class="chip">supabase-ops</span>
+        <span class="chip">local-audit</span>
+      </div>
+    </div>
+    <div class="card">
+      <div class="sec-title" id="t-vislink">3-Plane VisLink Legend</div>
+      <div class="sub" id="t-legend">
+        Top Plane: 4 Specialist Agent Orbs<br/>
+        Middle Plane: Candidate Act Gate (Click to Pulse)<br/>
+        Base Plane: Merkle-DAG &amp; Audit Lattice<br/>
+        Cursor: Mochi Puff Spatial Attractor
+      </div>
+    </div>
+  </div>
+
+  <div class="hud-bottom">
+    <div class="card sub" id="status-line">Epistemic status: probing local endpoints (zero mock telemetry)...</div>
+    <div class="card sub">p5.js 2.4 · WebGL Spatial Field · Drag to orbit</div>
+  </div>
+
+  <script>
+    const I18N = {
+      'en-CA': {
+        title: 'VEKLOM 3-TIER COMMAND COCKPIT',
+        planes: 'Tier 2 · 4 Specialist Planes',
+        factory: 'Tier 3 · VEKLOM Factory Bridge',
+        cartridges: 'Mounted Two-Plane Cartridges (8)',
+        vislink: '3-Plane VisLink Legend',
+        estop: 'E-STOP (423)',
+        probe: 'Probe Live',
+        langBtn: 'FR-CA',
+      },
+      'fr-CA': {
+        title: 'CENTRE DE COMMANDE VEKLOM (3 NIVEAUX)',
+        planes: 'Niveau 2 · 4 Plans Spécialisés',
+        factory: 'Niveau 3 · Pont Usine VEKLOM',
+        cartridges: 'Cartouches Bi-Plan Montées (8)',
+        vislink: 'Légende VisLink 3 Plans',
+        estop: "ARRÊT D'URGENCE (423)",
+        probe: 'Sonder en direct',
+        langBtn: 'EN-CA',
+      },
+    };
+
+    const COATS = {
+      midnight: { base: [46, 8, 84], tip: [0, 240, 255] },
+      sakura:   { base: [255, 179, 217], tip: [255, 255, 255] },
+      golden:   { base: [255, 215, 0], tip: [255, 248, 220] },
+      matcha:   { base: [136, 176, 75], tip: [238, 244, 212] },
+    };
+
+    const STATE = {
+      lang: 'en-CA',
+      coat: 'midnight',
+      estop: false,
+      vbridgeOk: false,
+      velabOk: false,
+      fabricOk: false,
+      auditText: 'unmeasured',
+    };
+
+    function setBadge(id, cls, text) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = 'badge ' + cls;
+      el.textContent = text;
+    }
+
+    async function probeEndpoint(url, timeoutMs = 2000) {
+      const ac = new AbortController();
+      const t = setTimeout(() => ac.abort(), timeoutMs);
+      try {
+        const r = await fetch(url, { signal: ac.signal });
+        const text = await r.text();
+        let json = null;
+        try { json = JSON.parse(text); } catch {}
+        return { ok: r.ok, status: r.status, json };
+      } catch (e) {
+        return { ok: false, status: 0, error: String(e) };
+      } finally {
+        clearTimeout(t);
+      }
+    }
+
+    async function probeAll() {
+      const statusEl = document.getElementById('status-line');
+      statusEl.textContent = 'Probing live local endpoints (vbridge :47821, VE LAB :7070, Fabric :8300)...';
+
+      const [vb, vl, fb] = await Promise.all([
+        probeEndpoint('http://127.0.0.1:47821/health'),
+        probeEndpoint('http://127.0.0.1:7070/'),
+        probeEndpoint('http://127.0.0.1:8300/api/autoloop/status'),
+      ]);
+
+      STATE.vbridgeOk = vb.ok;
+      STATE.velabOk = vl.ok;
+      STATE.fabricOk = fb.ok;
+
+      setBadge('f-vbridge', vb.ok ? 'verified' : 'degraded', vb.ok ? 'VERIFIED 200' : 'OFFLINE');
+      setBadge('p-browser', vb.ok ? 'active' : 'degraded', vb.ok ? 'READY' : 'OFFLINE');
+      setBadge('f-velab', vl.ok ? 'verified' : 'unknown', vl.ok ? 'VERIFIED 200' : 'OFFLINE');
+      setBadge('f-fabric', fb.ok ? 'verified' : 'unknown', fb.ok ? 'VERIFIED 200' : 'OFFLINE');
+
+      const auditEl = document.getElementById('f-audit');
+      if (vb.ok && vb.json) {
+        auditEl.textContent = `vbridge ${vb.json.version || '1.0.0'} · ${vb.json.ok ? 'healthy' : 'degraded'}`;
+      } else {
+        auditEl.textContent = 'vbridge offline (start vbridge serve)';
+      }
+
+      const orb = document.getElementById('global-orb');
+      orb.className = 'orb ' + (STATE.estop ? 'failed' : vb.ok ? 'verified' : 'degraded');
+      statusEl.textContent = STATE.estop
+        ? 'E-STOP ACTIVE (HTTP 423) — all 4 planes halted'
+        : `Live probe complete · vbridge=${vb.ok ? 'UP' : 'DOWN'} · VE-LAB=${vl.ok ? 'UP' : 'DOWN'} · Fabric=${fb.ok ? 'UP' : 'DOWN'}`;
+    }
+
+    document.getElementById('coat-select').addEventListener('change', (e) => {
+      STATE.coat = e.target.value;
+    });
+    document.getElementById('probe-btn').addEventListener('click', probeAll);
+    document.getElementById('estop-btn').addEventListener('click', (e) => {
+      STATE.estop = !STATE.estop;
+      e.target.classList.toggle('active', STATE.estop);
+      probeAll();
+    });
+    document.getElementById('lang-btn').addEventListener('click', () => {
+      STATE.lang = STATE.lang === 'en-CA' ? 'fr-CA' : 'en-CA';
+      const d = I18N[STATE.lang];
+      document.getElementById('t-title').textContent = d.title;
+      document.getElementById('t-planes').textContent = d.planes;
+      document.getElementById('t-factory').textContent = d.factory;
+      document.getElementById('t-cartridges').textContent = d.cartridges;
+      document.getElementById('t-vislink').textContent = d.vislink;
+      document.getElementById('estop-btn').textContent = d.estop;
+      document.getElementById('probe-btn').textContent = d.probe;
+      document.getElementById('lang-btn').textContent = d.langBtn;
+    });
+
+    // ---------- p5.js 2.4 3-Plane Spatial VisLink + Mochi Puff Attractor ----------
+    const NODES = [
+      { label: 'browser', x: -160, z: -90 },
+      { label: 'computer', x: 160, z: -90 },
+      { label: 'drive', x: -160, z: 90 },
+      { label: 'cli', x: 160, z: 90 },
+    ];
+    let swarm = [];
+
+    function setup() {
+      const c = createCanvas(windowWidth, windowHeight, WEBGL);
+      c.parent('canvas-host');
+      for (let i = 0; i < 420; i++) {
+        swarm.push({
+          a: random(TWO_PI),
+          r: random(35, 190),
+          y: random(-40, 40),
+          s: random(0.008, 0.024),
+        });
+      }
+      probeAll();
+    }
+
+    function draw() {
+      background(7, 10, 18);
+      orbitControl(1.2, 1.2, 0.2);
+      const t = millis() * 0.001;
+      const coat = COATS[STATE.coat] || COATS.midnight;
+      const accent = STATE.estop ? [255, 69, 58] : coat.tip;
+
+      ambientLight(70);
+      pointLight(accent[0], accent[1], accent[2], 0, -260, 220);
+      directionalLight(coat.base[0], coat.base[1], coat.base[2], 0.4, 0.8, -0.5);
+
+      rotateX(-0.32);
+      rotateY(t * 0.12);
+
+      // Base Plane: Merkle-DAG Audit Lattice
+      push();
+      translate(0, 130, 0);
+      noFill();
+      stroke(accent[0], accent[1], accent[2], 70);
+      strokeWeight(1);
+      for (let g = -240; g <= 240; g += 48) {
+        line(g, 0, -240, g, 0, 240);
+        line(-240, 0, g, 240, 0, g);
+      }
+      pop();
+
+      // Middle Plane: Candidate Act PED Gate Bubble
+      push();
+      const pulse = 1 + sin(t * (STATE.estop ? 0 : 2.5)) * 0.08;
+      scale(pulse);
+      noFill();
+      stroke(accent[0], accent[1], accent[2], 190);
+      strokeWeight(1.5);
+      sphere(52, 14, 10);
+      pop();
+
+      // Mochi Puff Cursor-Attracted Swarm
+      const mx = map(mouseX, 0, width, -180, 180);
+      const my = map(mouseY, 0, height, -120, 120);
+      noStroke();
+      for (let i = 0; i < swarm.length; i++) {
+        const p = swarm[i];
+        if (!STATE.estop) p.a += p.s;
+        const x = cos(p.a) * p.r + mx * 0.25;
+        const z = sin(p.a) * p.r;
+        const y = p.y + sin(t * 1.8 + p.a) * 14 + my * 0.15;
+        push();
+        translate(x, y, z);
+        fill(lerp(coat.base[0], accent[0], 0.5), lerp(coat.base[1], accent[1], 0.5), lerp(coat.base[2], accent[2], 0.5), 210);
+        sphere(2.4, 5, 4);
+        pop();
+      }
+
+      // Top Plane: 4 Specialist Agent Orbs + VisLink Connections
+      for (const n of NODES) {
+        stroke(accent[0], accent[1], accent[2], 95);
+        strokeWeight(1);
+        line(n.x, -120, n.z, 0, 0, 0);
+        line(0, 0, 0, n.x * 0.65, 130, n.z * 0.65);
+
+        push();
+        translate(n.x, -120, n.z);
+        noStroke();
+        fill(accent[0], accent[1], accent[2]);
+        sphere(14, 12, 10);
+        pop();
+      }
+    }
+
+    function windowResized() {
+      resizeCanvas(windowWidth, windowHeight);
+    }
+  </script>
+</body>
+</html>

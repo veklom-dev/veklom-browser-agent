@@ -1,0 +1,86 @@
+{
+  "_note": "Default DENY. Rules are checked top to bottom; the FIRST matching rule wins.",
+  "rules": [
+    {
+      "ops": [
+        "focus"
+      ],
+      "types": [
+        "*"
+      ],
+      "processes": [
+        "*"
+      ],
+      "approval": false
+    },
+    {
+      "ops": [
+        "type"
+      ],
+      "types": [
+        "Edit",
+        "Document",
+        "ComboBox"
+      ],
+      "processes": [
+        "notepad.exe"
+      ],
+      "approval": false
+    },
+    {
+      "ops": [
+        "invoke"
+      ],
+      "types": [
+        "Button",
+        "MenuItem",
+        "TabItem",
+        "CheckBox",
+        "RadioButton",
+        "ListItem",
+        "TreeItem",
+        "SplitButton"
+      ],
+      "processes": [
+        "notepad.exe",
+        "calc.exe",
+        "CalculatorApp.exe"
+      ],
+      "approval": false
+    },
+    {
+      "ops": [
+        "invoke",
+        "type"
+      ],
+      "types": [
+        "*"
+      ],
+      "processes": [
+        "*"
+      ],
+      "approval": true
+    },
+    {
+      "ops": [
+        "click"
+      ],
+      "types": [
+        "*"
+      ],
+      "processes": [
+        "*"
+      ],
+      "approval": true
+    }
+  ],
+  "verify_roots": [
+    "~"
+  ],
+  "deny_processes": [
+    "lsass.exe",
+    "consent.exe",
+    "winlogon.exe",
+    "credentialuibroker.exe"
+  ]
+}

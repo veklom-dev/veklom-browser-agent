@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veklom Browser Agent</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span class="brand-name">Veklom Agent</span>
+        </div>
+        <nav class="tabs" role="tablist">
+          <button class="tab active" data-tab="chat" type="button">Chat</button>
+          <button class="tab" data-tab="skills" type="button">Skills</button>
+          <button class="tab" data-tab="profile" type="button">Profile</button>
+          <button class="tab" data-tab="bridge" type="button">Bridge<span id="bridge-dot" class="bridge-dot off"></span></button>
+          <button class="tab" data-tab="settings" type="button">Keys</button>
+        </nav>
+      </header>
+
+      <!-- Pending approvals from the local bridge (visible on every tab) -->
+      <div id="bridge-approvals" class="approvals-global hidden"></div>
+
+      <!-- TAB 1: CHAT -->
+      <section id="panel-chat" class="panel active">
+        <div id="status-bar" class="status-bar">
+          <span id="status-text">Ready · Open any tab and tell me what to do</span>
+          <button id="btn-scan" class="mini-btn" type="button" title="Scan active tab">Scan Tab</button>
+        </div>
+
+        <div id="messages" class="messages"></div>
+
+        <div id="approval-box" class="approval-box hidden">
+          <div class="approval-title">Confirm Sensitive Action</div>
+          <div id="approval-detail" class="approval-detail"></div>
+          <div class="approval-actions">
+            <button id="btn-approve" class="btn-primary" type="button">Approve &amp; Run</button>
+            <button id="btn-reject" class="btn-secondary" type="button">Skip</button>
+          </div>
+        </div>
+
+        <div class="quick-skills">
+          <button class="pill" data-quick="Fill out the form on this page using my saved Autofill Profile. Stop before clicking Submit." type="button">Fill Form</button>
+          <button class="pill" data-quick="Find the post/compose box on this social media page, write a crisp, engaging post matching the platform tone, and stop before clicking Post or Publish." type="button">Social Post</button>
+          <button class="pill" data-quick="Read the open email, DM, or comment thread and draft a concise, friendly reply in the reply box. Do not send yet." type="button">Draft Reply</button>
+          <button class="pill" data-quick="Read and summarize this page or email clearly in bullet points." type="button">Summarize</button>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <button id="btn-mic" class="icon-btn" type="button" title="Voice input (speak instead of typing)">🎤</button>
+          <textarea
+            id="chat-input"
+            rows="2"
+            placeholder="Tell me what to do on this page (or click 🎤 to talk)..."
+          ></textarea>
+          <button id="btn-send" class="send-btn" type="submit">Go</button>
+        </form>
+      </section>
+
+      <!-- TAB 2: SKILLS -->
+      <section id="panel-skills" class="panel">
+        <div class="section-head">
+          <h2>Reusable Skills</h2>
+          <p>1-click workflows that run on whatever tab you have open.</p>
+        </div>
+        <div id="skills-list" class="card-list"></div>
+
+        <form id="skill-form" class="card form-card">
+          <h3>+ Add Custom Skill</h3>
+          <input id="skill-name" type="text" placeholder="Skill name (e.g. Apply to Directory)" required />
+          <textarea id="skill-prompt" rows="3" placeholder="Exact instructions for the agent to execute on the active tab..." required></textarea>
+          <button class="btn-primary" type="submit">Save Skill</button>
+        </form>
+      </section>
+
+      <!-- TAB 3: AUTOFILL PROFILE -->
+      <section id="panel-profile" class="panel">
+        <div class="section-head">
+          <h2>My Autofill Profile</h2>
+          <p>Saved locally in your browser so you never have to retype your details into forms.</p>
+        </div>
+        <form id="profile-form" class="card form-card">
+          <label>Full Name<input id="prof-name" type="text" placeholder="Your name" /></label>
+          <label>Email<input id="prof-email" type="email" placeholder="you@domain.com" /></label>
+          <label>Phone<input id="prof-phone" type="text" placeholder="+1 ..." /></label>
+          <label>Company / Brand<input id="prof-company" type="text" placeholder="Veklom" /></label>
+          <label>Website / GitHub<input id="prof-website" type="text" placeholder="https://..." /></label>
+          <label>City / Region<input id="prof-location" type="text" placeholder="City, Province/State" /></label>
+          <label>Short Bio / Pitch<textarea id="prof-bio" rows="3" placeholder="1-2 sentence bio or product pitch for forms..."></textarea></label>
+          <button class="btn-primary" type="submit">Save Profile</button>
+          <div id="profile-saved" class="saved-note hidden">Profile saved locally.</div>
+        </form>
+      </section>
+
+      <!-- TAB 5: LOCAL BRIDGE -->
+      <section id="panel-bridge" class="panel">
+        <div class="section-head">
+          <h2>Local Bridge</h2>
+          <p>Connects this browser to your PC through an authenticated loopback daemon. Writes and commands always need your click here.</p>
+        </div>
+        <div class="card">
+          <div class="bridge-row"><span>Link</span><strong id="bridge-status">Not paired</strong></div>
+          <div class="bridge-row"><span>Safety Governor</span><strong id="bridge-gov">—</strong></div>
+          <div class="bridge-row"><span>Proof Telemetry</span><strong id="bridge-telemetry">—</strong></div>
+          <div class="bridge-row"><span>Emergency stop</span><strong id="bridge-estop">off</strong></div>
+          <div class="bridge-row"><span>Audit ledger</span><strong id="bridge-audit">—</strong></div>
+          <div id="bridge-error" class="bridge-error hidden"></div>
+          <div class="approval-actions">
+            <button id="btn-estop" class="btn-danger" type="button">E-STOP</button>
+            <button id="btn-resume" class="btn-secondary" type="button">Resume</button>
+          </div>
+        </div>
+        <div class="card form-card">
+          <h3>1-Click Social Launch</h3>
+          <p class="hint">Open your composer tab (LinkedIn, X, Reddit, YouTube, daily.dev), pick a verified video, and click Attach.</p>
+          <label>Platform
+            <select id="launch-platform">
+              <option value="linkedin">LinkedIn</option>
+              <option value="x">X (Twitter)</option>
+              <option value="reddit">Reddit (r/SLAB)</option>
+              <option value="youtube">YouTube</option>
+              <option value="dailydev">daily.dev</option>
+            </select>
+          </label>
+          <label>Verified Video Asset
+            <select id="launch-asset">
+              <option value="k3d-launch">k3d-launch · kinetic3d-launch.mp4 (23.8 MB)</option>
+              <option value="k3d-verified-physical">k3d-verified-physical · Kinetic3D__Verified_Physical_Software.mp4</option>
+              <option value="skies-killswitch-fomo">skies-killswitch-fomo · Sovereign Kill-Switch FOMO</option>
+              <option value="skies-killswitch-yt">skies-killswitch-yt · Sovereign Kill-Switch FINAL</option>
+              <option value="skies-fragmented-stacks">skies-fragmented-stacks · Why Fragmented AI Stacks Are Dead</option>
+              <option value="co2-greener">co2-greener · AI Making the Cloud Greener</option>
+              <option value="co2-full">co2-full · Co2vid.MP4 (189 MB)</option>
+            </select>
+          </label>
+          <div class="approval-actions">
+            <button id="btn-launch-attach" class="btn-primary" type="button">Attach Video</button>
+            <button id="btn-launch-fill" class="btn-secondary" type="button">Fill Matching Post</button>
+          </div>
+          <div id="launch-status" class="saved-note hidden"></div>
+        </div>
+        <form id="pair-form" class="card form-card">
+          <h3>Pair with your PC</h3>
+          <p class="hint">1. Run <code>vbridge serve</code> &nbsp; 2. Run <code>vbridge pair</code> &nbsp; 3. Paste the code:</p>
+          <input id="pair-code" type="text" maxlength="12" autocomplete="off" placeholder="8-character pairing code" required />
+          <label>Port<input id="pair-port" type="number" value="47821" min="1024" max="65535" /></label>
+          <div class="approval-actions">
+            <button class="btn-primary" type="submit">Pair</button>
+            <button id="btn-unpair" class="btn-secondary" type="button">Unpair</button>
+          </div>
+        </form>
+        <div class="card">
+          <h3>Recent activity</h3>
+          <button id="btn-audit" class="mini-btn" type="button">Refresh</button>
+          <pre id="bridge-audit-list" class="audit-list">—</pre>
+        </div>
+      </section>
+
+      <!-- TAB 4: SETTINGS / API KEYS -->
+      <section id="panel-settings" class="panel">
+        <div class="section-head">
+          <h2>Model &amp; Safety Settings (BYOK)</h2>
+          <p>Your API key stays in Chrome local storage and talks directly to your chosen provider.</p>
+        </div>
+        <form id="settings-form" class="card form-card">
+          <label>
+            Provider
+            <select id="set-provider">
+              <option value="gemini">Google Gemini (Recommended)</option>
+              <option value="openai">OpenAI</option>
+              <option value="grok">xAI Grok</option>
+            </select>
+          </label>
+          <label>
+            Routing (where prompts may go)
+            <select id="set-routing">
+              <option value="auto">Auto — sensitive pages stay local (fail closed)</option>
+              <option value="cloud">Always cloud</option>
+              <option value="local">Always local (OpenAI-compatible, e.g. Ollama)</option>
+            </select>
+          </label>
+          <label>
+            Local base URL
+            <input id="set-local-url" type="text" value="http://127.0.0.1:11434/v1" />
+          </label>
+          <label>
+            Local model
+            <input id="set-local-model" type="text" value="llama3.2:latest" placeholder="e.g. llama3.2:latest, qwen3.5:4b" />
+          </label>
+          <label>
+            Always-local hosts (comma-separated)
+            <input id="set-sensitive-hosts" type="text" placeholder="mybank.com, health.example" />
+          </label>
+          <label>
+            Model
+            <input id="set-model" type="text" value="gemini-2.5-flash" />
+          </label>
+          <label>
+            API Key
+            <input id="set-apikey" type="password" placeholder="Paste Gemini or OpenAI API key" />
+          </label>
+          <label class="checkbox-row">
+            <input id="set-confirm" type="checkbox" checked />
+            <span>Ask for confirmation before clicking Send, Submit, Delete, or Pay</span>
+          </label>
+          <button class="btn-primary" type="submit">Save Settings</button>
+          <div id="settings-saved" class="saved-note hidden">Settings saved.</div>
+        </form>
+      </section>
+    </div>
+
+    <script src="model-router.js"></script>
+    <script src="sidepanel.js"></script>
+  </body>
+</html>

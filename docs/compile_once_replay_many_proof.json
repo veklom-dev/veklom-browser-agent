@@ -1,0 +1,34 @@
+{
+  "schema": "veklom.compile_once_replay_many.v1",
+  "timestamp": "2026-12-29T16:54:36.257Z",
+  "host": "win32-x64",
+  "node": "v22.23.5",
+  "cpus": 8,
+  "pathA_llm_reference": {
+    "model": "qwen3.5:4b",
+    "source": "docs/miniwob_tier1_proof_v4.txt",
+    "click_button_ms": 20313,
+    "focus_text_ms": 9090,
+    "success_rate": "4/5 (80.0%)"
+  },
+  "pathB_system1_replay": {
+    "replays": 100,
+    "successes": 100,
+    "success_rate": 1,
+    "llmCallsDuringReplay": 0,
+    "receiptsCount": 100,
+    "chainHead": "39b010c0d25ba75b2a1ab4b7693138a69edeb1650de374a3843c742e69919535",
+    "avgUs": 55.68,
+    "p50Us": 13.1,
+    "p95Us": 242.4,
+    "p99Us": 1535.3,
+    "note": "In-process governed replay latency only (excludes live browser IPC/DOM round-trip).",
+    "ratioModelDrivenTaskToInProcessReplay": 364836
+  },
+  "adversarialChecks": {
+    "staleStateRejectedPreDispatch": true,
+    "dispatchedOnStale": 0,
+    "unexpectedStateEvicted": true
+  },
+  "allAcceptanceCriteriaPassed": true
+}

@@ -1,0 +1,132 @@
+{
+  "generatedAt": "2026-12-14T16:57:21.936Z",
+  "contentVerifiedByHuman": false,
+  "assets": [
+    {
+      "id": "k3d-launch",
+      "product": "Kinetic3D",
+      "fileName": "kinetic3d-launch.mp4",
+      "path": "C:\\\\Users\\\\veklom\\\\Downloads\\\\kinetic3d-launch.mp4",
+      "sizeBytes": 23751916,
+      "sha256": "1c0605a8a43839f31b7f63427a4db0ea1beb48cb9183aba47a0d55854fa19bc4",
+      "suggestedPlatforms": [
+        "x",
+        "linkedin",
+        "youtube",
+        "tiktok",
+        "reddit",
+        "dailydev"
+      ],
+      "note": "Day 1 launch premiere clip (calendar Day 1)."
+    },
+    {
+      "id": "k3d-verified-physical",
+      "product": "Kinetic3D",
+      "fileName": "Kinetic3D__Verified_Physical_Software.mp4",
+      "path": "C:\\\\Users\\\\veklom\\\\Downloads\\\\Kinetic3D__Verified_Physical_Software.mp4",
+      "sizeBytes": 40099279,
+      "sha256": "6ea602b3896a3f370d79f7ad5ff912c456304c6ad59d719f70ed0fed4cd5ea8d",
+      "suggestedPlatforms": [
+        "linkedin",
+        "youtube",
+        "x"
+      ],
+      "note": "Longer explainer for Verified Physical Software."
+    },
+    {
+      "id": "skies-killswitch-yt",
+      "product": "Skies",
+      "fileName": "The_Sovereign_Kill-Switch_FINAL_YT.mp4",
+      "path": "C:\\\\Users\\\\veklom\\\\Downloads\\\\The_Sovereign_Kill-Switch_FINAL_YT.mp4",
+      "sizeBytes": 33227195,
+      "sha256": "494098d2e0132e16cdef3acafda335e56f1454eaf7cf0f3f0f1c2d3cbb78875f",
+      "suggestedPlatforms": [
+        "youtube",
+        "linkedin"
+      ],
+      "note": "YouTube-final cut (per Master Playbook: 1280x720)."
+    },
+    {
+      "id": "skies-killswitch-fomo",
+      "product": "Skies",
+      "fileName": "The_Sovereign_Kill-Switch_FOMO_Edit_8df163f2.mp4",
+      "path": "C:\\\\Users\\\\veklom\\\\Downloads\\\\skies-by-veklom-—-where-the-cloud-meets-its-private-side (1)\\\\public\\\\assets\\\\aistudio\\\\The_Sovereign_Kill-Switch_FOMO_Edit_8df163f2.mp4",
+      "sizeBytes": 11812520,
+      "sha256": "8df163f2b0cb0bfe30e0ba3e87cb18d0ac8bec795c6994227bb3fe0eaa16988d",
+      "suggestedPlatforms": [
+        "x",
+        "tiktok",
+        "reddit"
+      ],
+      "note": "Short FOMO edit, smaller file."
+    },
+    {
+      "id": "skies-fragmented-stacks",
+      "product": "Skies",
+      "fileName": "Why_Fragmented_AI_Cloud_Stacks_Are_Dead.mp4",
+      "path": "C:\\\\Users\\\\veklom\\\\Downloads\\\\Why_Fragmented_AI_Cloud_Stacks_Are_Dead.mp4",
+      "sizeBytes": 11772924,
+      "sha256": "ba5a817610a4c4e918d0677228e5cbb50cc98d10ec1515b2cb7348652f06322e",
+      "suggestedPlatforms": [
+        "linkedin",
+        "x",
+        "tiktok",
+        "dailydev"
+      ],
+      "note": "Short message video."
+    },
+    {
+      "id": "co2-greener",
+      "product": "CO2 Router",
+      "fileName": "the-ai-making-the-cloud-greener.mp4",
+      "path": "C:\\\\Users\\\\veklom\\\\Downloads\\\\ecobe-engineclaude-co2router-freeze-2026-03-31\\\\ecobe-dashboard\\\\public\\\\the-ai-making-the-cloud-greener.mp4",
+      "sizeBytes": 32144288,
+      "sha256": "b2b6b43c64365cab6e05de9a3d3dfd1317a32766a558b3255a8aff36ab145f6b",
+      "suggestedPlatforms": [
+        "linkedin",
+        "youtube",
+        "x"
+      ],
+      "note": "CO2 Router explainer."
+    },
+    {
+      "id": "co2-full",
+      "product": "CO2 Router",
+      "fileName": "Co2vid.MP4",
+      "path": "C:\\\\Users\\\\veklom\\\\Downloads\\\\Co2vid.MP4",
+      "sizeBytes": 189260680,
+      "sha256": "4f8493045c72af4241aa1dafac63d58e61fb56d053975e17a2ab015a7ed0ef7e",
+      "suggestedPlatforms": [
+        "youtube",
+        "linkedin"
+      ],
+      "note": "Largest file (~189 MB); may need compressing for some platforms."
+    }
+  ],
+  "links": [
+    {
+      "id": "skies",
+      "product": "Skies",
+      "url": "https://veklom.com/",
+      "title": "VEKLOM Skies — Private Data & Cloud AI Boundary"
+    },
+    {
+      "id": "raftslab",
+      "product": "RaftSlab",
+      "url": "https://command.veklom.com/",
+      "title": "RaftSlab — Solid ground for living code."
+    },
+    {
+      "id": "kinetic3d",
+      "product": "Kinetic3D",
+      "url": "https://preview.veklom.com/",
+      "title": "Kinetic3D — Spatial Physics IDE"
+    },
+    {
+      "id": "co2router",
+      "product": "CO2 Router",
+      "url": "https://co2router-web.veklomdev.workers.dev/#halogrid",
+      "title": "CO2 Router | Decision Infrastructure Interface"
+    }
+  ]
+}

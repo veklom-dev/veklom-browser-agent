@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0.0",
+  "provider": "Veklom",
+  "well_known_path": "/.well-known/veklom-capabilities.json",
+  "positioning": "Enterprise AI Execution and Assurance Infrastructure",
+  "principles": [
+    "Discoverable",
+    "Interoperable",
+    "Governable",
+    "Verifiable",
+    "Executable"
+  ],
+  "trust_routes": {
+    "trust_center": "/trust",
+    "security": "/security",
+    "compliance": "/compliance",
+    "architecture": "/architecture",
+    "benchmarks": "/benchmarks",
+    "evidence": "/evidence",
+    "integrations": "/integrations",
+    "developers": "/developers",
+    "protocol": "/protocol",
+    "capabilities": "/capabilities",
+    "status": "/status",
+    "changelog": "/changelog"
+  },
+  "capabilities": [
+    {
+      "capability_id": "VEK-CLIENT-P5-001",
+      "pillar": "Veklom Sovereign Runtime",
+      "capability": "heterogeneous_webgpu_client_runtime",
+      "description": "Model-agnostic browser execution tier wrapping p5.js 2.4.x (p5.strands), lockfile-pinned TypeGPU v0.12.x, deck.gl v9.4 WebGL2 over Arrow/GeoArrow, ORT-Web C++ WebGPU EP with WASM SIMD fallback, pointer-based Cognitive Workspace, and fail-closed SCITT RFC 9943/9942 receipts.",
+      "maturity_status": "proposed",
+      "verification": {
+        "status": "unverified",
+        "method": "architecture_blueprint_only",
+        "evidence_uri": null
+      },
+      "execution_tiers": {
+        "tier_1_primary_local": {
+          "backend": "ONNX Runtime Web C++ WebGPU EP (transformers.js v4.0.0 GA)",
+          "max_shard_gb": 1.8,
+          "safari_jsep_blocked": true
+        },
+        "tier_2_fallback_local": {
+          "backend": "WASM SIMD (multi-threaded when crossOriginIsolated, single-threaded fallback otherwise)"
+        },
+        "tier_3_cloud_escalation": {
+          "backend": "Dual-Lane Cloud SRAM LPU (Builder) + HBM GPU (Frontier Breaker)"
+        },
+        "quarantined_experimental": {
+          "backend": "WebNN API (navigator.ml)",
+          "production_allowed": false
+        }
+      },
+      "compatibility": {
+        "openai": "unverified",
+        "anthropic": "unverified",
+        "gemini": "unverified",
+        "mcp": "unverified"
+      },
+      "integrity": {
+        "algorithm": "SHA-256",
+        "signature": null
+      }
+    },
+    {
+      "capability_id": "VEK-BRIDGE-001",
+      "pillar": "Veklom Sovereign Runtime",
+      "capability": "vbridge_multi_browser_and_vdx_exoskeleton",
+      "description": "Local loopback browser automation hub (127.0.0.1:47821) with multi-browser peer switching, 3-Tier Command Center, Comet + VDX Live Cursor HUD, OpenAI BrowserDriver adapter, Coinbase CLI/MCP bridge, and VDX-001.2 Windows UIA Exoskeleton.",
+      "maturity_status": "implemented_and_tested",
+      "verification": {
+        "status": "locally_tested",
+        "method": "bridge npm test (52/52), vdx test_vdx001_2.py (46/46), live CRA GB263560839046 submission",
+        "evidence_uri": null
+      },
+      "compatibility": {
+        "openai": "unverified",
+        "anthropic": "unverified",
+        "gemini": "unverified",
+        "mcp": "partially_implemented"
+      },
+      "integrity": {
+        "algorithm": "SHA-256",
+        "signature": null
+      }
+    },
+    {
+      "capability_id": "VEK-STATE-SEKED-001",
+      "pillar": "Veklom Sovereign Runtime",
+      "capability": "seked_deterministic_state_compiler",
+      "description": "Immutable v1.0 ratio-based operational state compiler mapping 5 orthogonal primitives [E][R][C][D][S] across 100,000 discrete states into 9 unambiguous action directives.",
+      "maturity_status": "implemented_and_tested",
+      "verification": {
+        "status": "mathematically_verified_ecologically_unverified",
+        "method": "exhaustive_100000_state_enumeration",
+        "evidence_uri": null
+      },
+      "compatibility": {
+        "openai": "unverified",
+        "anthropic": "unverified",
+        "gemini": "unverified",
+        "mcp": "unverified"
+      },
+      "integrity": {
+        "algorithm": "SHA-256",
+        "signature": null
+      }
+    },
+    {
+      "capability_id": "VEK-SCITT-001",
+      "pillar": "Veklom Assurance Engine",
+      "capability": "scitt_rfc9943_rfc9942_transparency_gate",
+      "description": "Fail-closed COSE_Sign1 (CBOR tag 18) transparent statements with pinned TS entry-leaf serialization rules, RFC9162_SHA256 Merkle proofs, CCF/Rekor v2 anchoring, and WebCrypto ES256/ML-DSA-65 verification.",
+      "maturity_status": "proposed",
+      "verification": {
+        "status": "unverified",
+        "method": "spec_locked_not_yet_deployed",
+        "evidence_uri": null
+      },
+      "compatibility": {
+        "openai": "unverified",
+        "anthropic": "unverified",
+        "gemini": "unverified",
+        "mcp": "unverified"
+      },
+      "integrity": {
+        "algorithm": "SHA-256",
+        "signature": null
+      }
+    }
+  ]
+}

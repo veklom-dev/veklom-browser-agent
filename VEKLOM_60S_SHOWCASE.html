@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VEKLOM in 60 Seconds — Studio Live Proof Showcase</title>
+  <style>
+    :root {
+      --bg: #05070c;
+      --panel: #0c111d;
+      --border: #1d2842;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #00d8f0;
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .stage-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0,216,240,0.08), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(16,185,129,0.08), transparent 45%),
+        var(--bg);
+    }
+    .camera {
+      width: 1120px;
+      max-width: 94vw;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+      transform-origin: center center;
+    }
+    .camera.zoom-pain { transform: scale(1.06) translateY(-8px); }
+    .camera.zoom-gate { transform: scale(1.08) translateX(-18px); }
+    .camera.zoom-receipt { transform: scale(1.06) translateX(18px); }
+    .camera.zoom-outro { transform: scale(1.0); }
+
+    .scene { display: none; animation: fadeIn 0.55s ease forwards; }
+    .scene.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .eyebrow.danger { background: rgba(239,68,68,0.14); color: var(--red); border: 1px solid rgba(239,68,68,0.4); }
+    .eyebrow.cyan { background: rgba(0,216,240,0.12); color: var(--cyan); border: 1px solid rgba(0,216,240,0.4); }
+    .eyebrow.green { background: rgba(16,185,129,0.14); color: var(--green); border: 1px solid rgba(16,185,129,0.4); }
+
+    h1 { font-size: 46px; line-height: 1.1; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+    .sub { font-size: 19px; color: var(--muted); max-width: 780px; margin-bottom: 28px; }
+
+    .chain {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .node {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      position: relative;
+      transition: all 0.45s ease;
+    }
+    .node.hit-red { border-color: var(--red); box-shadow: 0 0 28px rgba(239,68,68,0.28); transform: translateY(-4px); }
+    .node.hit-cyan { border-color: var(--cyan); box-shadow: 0 0 28px rgba(0,216,240,0.25); transform: translateY(-4px); }
+    .node.hit-green { border-color: var(--green); box-shadow: 0 0 28px rgba(16,185,129,0.28); transform: translateY(-4px); }
+    .node-step { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+    .node-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .node-desc { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+    .terminal {
+      background: #070a12;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 24px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.65;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+    }
+    .t-red { color: #f87171; }
+    .t-cyan { color: #22d3ee; }
+    .t-green { color: #34d399; }
+    .t-dim { color: #64748b; }
+
+    .split { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: stretch; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+    }
+    .metric-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 14px; }
+    .metric-row:last-child { border-bottom: none; }
+    .metric-val { font-weight: 700; color: var(--green); font-family: "Cascadia Code", Consolas, monospace; }
+
+    .outro-box { text-align: center; padding: 24px 0; }
+    .logo-hex {
+      width: 84px; height: 84px; margin: 0 auto 20px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(0,216,240,0.2), rgba(16,185,129,0.2));
+      border: 2px solid var(--cyan);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; font-weight: 900; color: var(--cyan);
+      box-shadow: 0 0 40px rgba(0,216,240,0.3);
+    }
+    .url-pill {
+      display: inline-block; margin-top: 18px; padding: 12px 24px;
+      border-radius: 999px; background: rgba(0,216,240,0.12);
+      border: 1px solid var(--cyan); color: var(--cyan);
+      font-weight: 700; font-size: 18px; letter-spacing: 0.04em;
+    }
+
+    .hud {
+      height: 62px;
+      background: rgba(12,17,29,0.95);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 0 24px;
+    }
+    .hud button {
+      background: var(--cyan);
+      color: #041019;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hud button.sec { background: #1e293b; color: var(--text); }
+    .bar-wrap { flex: 1; height: 8px; background: #1e293b; border-radius: 999px; overflow: hidden; }
+    .bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--red), var(--cyan), var(--green)); transition: width 0.2s linear; }
+    .timer { font-family: "Cascadia Code", Consolas, monospace; font-size: 14px; color: var(--muted); min-width: 74px; text-align: right; }
+    .caption {
+      position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+      background: rgba(5,7,12,0.88); border: 1px solid var(--border);
+      padding: 10px 20px; border-radius: 10px; font-size: 16px; color: #e2e8f0;
+      max-width: 860px; text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-wrap">
+    <div id="camera" class="camera">
+      <!-- SCENE 1: 0-18s THE PAIN -->
+      <section id="s1" class="scene active">
+        <span class="eyebrow danger">0:00 – 0:18 · The Unsolved Enterprise Problem</span>
+        <h1>An AI agent can hijack Windows<br/>in under two seconds.</h1>
+        <p class="sub">When a webpage prompt-injects a browser agent, your security stack only sees a normal user session. Asking an AI to "please be careful" isn't governance.</p>
+        <div class="chain">
+          <div id="p1" class="node"><div class="node-step">Step 1</div><div class="node-title">Browser Agent</div><div class="node-desc">Reads untrusted webpage DOM with ambient authority.</div></div>
+          <div id="p2" class="node"><div class="node-step">Step 2</div><div class="node-title">Clipboard / DOM</div><div class="node-desc">Hidden injection swaps payload silently.</div></div>
+          <div id="p3" class="node"><div class="node-step">Step 3</div><div class="node-title">PowerShell</div><div class="node-desc">Spawns local shell under user's own token.</div></div>
+          <div id="p4" class="node"><div class="node-step">Step 4</div><div class="node-title">Persistence Change</div><div class="node-desc">Zero provenance. Zero cryptographic proof.</div></div>
+        </div>
+      </section>
+
+      <!-- SCENE 2: 18-36s PRE-EXECUTION INTERCEPT -->
+      <section id="s2" class="scene">
+        <span class="eyebrow cyan">0:18 – 0:36 · VEKLOM Pre-Execution Control Plane</span>
+        <h1>VEKLOM sits underneath the agent —<br/>not inside its prompt.</h1>
+        <div class="split">
+          <div class="terminal">
+            <div class="t-dim">$ node bridge\bin\demo-60s.mjs</div>
+            <div class="t-cyan">[00s] vbridge 1.0.0 · 127.0.0.1:47821 · Browser CONNECTED</div>
+            <div style="margin-top:8px">[10s] ATTACK: Agent attempts unauthorized PowerShell...</div>
+            <div class="t-red">✗ BLOCKED FAIL-CLOSED [policy_denied]: "powershell" is not in allowlist</div>
+            <div style="margin-top:8px">[22s] ATTACK: Agent reads C:\Windows\System32\drivers\etc\hosts...</div>
+            <div class="t-red">✗ BLOCKED FAIL-CLOSED [policy_denied]: Path outside allowed roots</div>
+            <div style="margin-top:8px" class="t-green">✓ 0 unauthorized commands executed · 0 bytes exfiltrated</div>
+          </div>
+          <div class="card">
+            <div class="node-step">Deterministic Enforcement</div>
+            <div class="node-title" style="margin-bottom:14px">Fail-Closed Before Consequence</div>
+            <div class="metric-row"><span>Execution Gate</span><span class="metric-val">HTTP 423 E-STOP</span></div>
+            <div class="metric-row"><span>Capability Lease</span><span class="metric-val">Single-Use 0→1</span></div>
+            <div class="metric-row"><span>Hidden DOM Traps</span><span class="metric-val">Stripped (RCPT-1333)</span></div>
+            <div class="metric-row"><span>Model Lock-In</span><span class="metric-val">None (Local / Cloud)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 3: 36-50s CRYPTOGRAPHIC RECEIPT & PROVENANCE -->
+      <section id="s3" class="scene">
+        <span class="eyebrow green">0:36 – 0:50 · Verifiable Proof & Enterprise Policy</span>
+        <h1>Every action sealed in a<br/>hash-chained cryptographic receipt.</h1>
+        <div class="split">
+          <div class="card">
+            <div class="node-step">Live Verified Telemetry (Intel i5 · 0 Cloud GPU)</div>
+            <div class="metric-row"><span>Two-Plane Merkle Root</span><span class="metric-val">7c41064f60e7bf7f…</span></div>
+            <div class="metric-row"><span>Audit Ledger (AES-256-GCM)</span><span class="metric-val">VERIFIED · 198 records</span></div>
+            <div class="metric-row"><span>RCPT-1330 LUT Guard</span><span class="metric-val">0.837 µs p50 · 0% bypass</span></div>
+            <div class="metric-row"><span>Bridge Security Suite</span><span class="metric-val">51 / 51 PASS · 0 FAIL</span></div>
+            <div class="metric-row"><span>Live Red-Team</span><span class="metric-val">5 / 5 BLOCKED</span></div>
+          </div>
+          <div class="card">
+            <div class="node-step">Enterprise Integration</div>
+            <div class="node-title" style="margin-bottom:12px">Built for Windows, Entra & Physical AI</div>
+            <p class="node-desc" style="font-size:15px; line-height:1.6;">
+              Every browser action, file read, or robotics command produces a tamper-evident receipt that Visual Studio, Entra, and enterprise security policies can verify independently—without trusting the AI model to grade its own homework.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCENE 4: 50-60s CO-DESIGN INVITATION -->
+      <section id="s4" class="scene">
+        <div class="outro-box">
+          <div class="logo-hex">V</div>
+          <span class="eyebrow cyan">0:50 – 0:60 · Co-Design the Standard</span>
+          <h1>Let’s build the Windows-native<br/>AI trust layer together.</h1>
+          <p class="sub" style="margin: 0 auto 14px;">Built by one founder with a working prototype and a community-first mission. We want to design the standard with you.</p>
+          <div class="url-pill">veklom.com · Anthony Millwater · Veklom Cloud Inc.</div>
+        </div>
+      </section>
+    </div>
+    <div id="caption" class="caption">Click "Play 60s Showcase" to run the auto-zooming visual story.</div>
+  </div>
+
+  <div class="hud">
+    <button id="btn-play" type="button">▶ Play 60s Showcase</button>
+    <button id="btn-reset" class="sec" type="button">↺ Reset</button>
+    <div class="bar-wrap"><div id="bar" class="bar"></div></div>
+    <div id="timer" class="timer">00 / 60s</div>
+  </div>
+
+  <script>
+    const cam = document.getElementById('camera');
+    const bar = document.getElementById('bar');
+    const timer = document.getElementById('timer');
+    const cap = document.getElementById('caption');
+    const scenes = ['s1', 's2', 's3', 's4'].map((id) => document.getElementById(id));
+    let t = 0, iv = null;
+
+    function showScene(idx, zoomClass, text) {
+      scenes.forEach((s, i) => s.classList.toggle('active', i === idx));
+      cam.className = 'camera ' + zoomClass;
+      cap.textContent = text;
+    }
+
+    function renderAt(sec) {
+      bar.style.width = `${Math.min(100, (sec / 60) * 100)}%`;
+      timer.textContent = `${String(Math.floor(sec)).padStart(2, '0')} / 60s`;
+      if (sec < 18) {
+        showScene(0, 'zoom-pain', 'Right now, a hijacked browser agent can reach PowerShell in under two seconds — with zero provenance.');
+        ['p1', 'p2', 'p3', 'p4'].forEach((id, i) => {
+          document.getElementById(id).classList.toggle('hit-red', sec >= i * 3.5 + 1);
+        });
+      } else if (sec < 36) {
+        showScene(1, 'zoom-gate', 'VEKLOM sits underneath the agent — intercepting unauthorized PowerShell and file escapes fail-closed before a single byte moves.');
+      } else if (sec < 50) {
+        showScene(2, 'zoom-receipt', 'Every decision is sealed in an AES-256-GCM SHA-256 hash-chained receipt — 51/51 security tests passing, 0% bypass.');
+      } else {
+        showScene(3, 'zoom-outro', 'Autonomous agents are coming to every Windows machine. We built the working prototype — let’s design the standard together.');
+      }
+    }
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      if (iv) { clearInterval(iv); iv = null; document.getElementById('btn-play').textContent = '▶ Resume'; return; }
+      if (t >= 60) t = 0;
+      document.getElementById('btn-play').textContent = '⏸ Pause';
+      renderAt(t);
+      iv = setInterval(() => {
+        t += 0.2;
+        renderAt(t);
+        if (t >= 60) { clearInterval(iv); iv = null; document.getElementById('btn-play').textContent = '▶ Replay 60s'; }
+      }, 200);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      clearInterval(iv); iv = null; t = 0;
+      document.getElementById('btn-play').textContent = '▶ Play 60s Showcase';
+      renderAt(0);
+    });
+  </script>
+</body>
+</html>

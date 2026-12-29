@@ -1,0 +1,48 @@
+{
+  "schema": "veklom.rcpt_1428_matrix.v1",
+  "timestamp": "2026-12-29T16:54:36.067Z",
+  "host": "win32-x64",
+  "node": "v22.23.5",
+  "cpus": 8,
+  "allPassed": true,
+  "results": {
+    "VT01_bufferOverflow": {
+      "pass": true,
+      "enqueued": 90,
+      "throttled": 30,
+      "mergedCount": 90,
+      "silentTraceLoss": 0
+    },
+    "VT02_memoryPinCap": {
+      "pass": true,
+      "refused": true,
+      "errorCode": "R-1428-G2"
+    },
+    "VT03_jitterBound": {
+      "pass": true,
+      "baselineOk15us": true,
+      "alertTriggered65us": "TRIGGER_ALERT",
+      "jitterAlerts": 1
+    },
+    "VT04_hotPathWrite": {
+      "pass": true,
+      "iterations": 10000,
+      "avgUs": 1.891,
+      "p50Us": 0.9,
+      "p95Us": 2.4,
+      "p99Us": 5.2
+    },
+    "VT05_epochCutDeterminism": {
+      "pass": true,
+      "recordsSealed": 40,
+      "epochId": 1,
+      "chainHead": "9445e1ad9617cace387b39f270c62d738a3f9c2a324839c41fa459adbeac7308"
+    },
+    "VT06_eStopFlush": {
+      "pass": true,
+      "httpStatus": 423,
+      "sealedCount": 3,
+      "chainHead": "829fbdfcc2cd7d70e4411c676273cdd8561fe0a3b338386537c2b40d70e031b4"
+    }
+  }
+}

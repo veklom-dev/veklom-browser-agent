@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VEKLOM in 60 Seconds — Cut B (Executive Reviewer Edition)</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --blue: #0078d4;
+      --green: #107c10;
+      --red: #d13438;
+      --dark: #0b1120;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      overflow: hidden;
+    }
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .brand { font-size: 13px; font-weight: 800; letter-spacing: 0.12em; color: var(--blue); text-transform: uppercase; margin-bottom: 8px; }
+    .q-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.35s ease;
+    }
+    .q-item.active { border-color: var(--blue); background: rgba(0,120,212,0.08); color: var(--ink); transform: translateX(4px); }
+    .q-item.done { border-color: var(--green); background: rgba(16,124,16,0.08); color: var(--green); }
+    .dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 2px solid currentColor;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 800; flex-shrink: 0;
+    }
+
+    .stage {
+      padding: 40px 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .stage.zoom { transform: scale(1.03); }
+    .slide { display: none; animation: slideUp 0.45s ease forwards; max-width: 860px; }
+    .slide.active { display: block; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    .tag {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 5px 11px; border-radius: 6px; margin-bottom: 14px;
+    }
+    .tag.red { background: rgba(209,52,56,0.12); color: var(--red); }
+    .tag.blue { background: rgba(0,120,212,0.12); color: var(--blue); }
+    .tag.green { background: rgba(16,124,16,0.12); color: var(--green); }
+
+    h1 { font-size: 40px; line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+    p.lead { font-size: 19px; color: var(--muted); line-height: 1.5; margin-bottom: 24px; }
+
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      box-shadow: 0 6px 20px rgba(15,23,42,0.05);
+    }
+    .box h3 { font-size: 15px; margin-bottom: 6px; }
+    .box p { font-size: 14px; color: var(--muted); line-height: 1.45; }
+
+    .proof-term {
+      background: var(--dark);
+      color: #e2e8f0;
+      border-radius: 12px;
+      padding: 18px 22px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .p-red { color: #f87171; }
+    .p-green { color: #34d399; }
+    .p-cyan { color: #38bdf8; }
+
+    .hud {
+      height: 60px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 14px; padding: 0 24px;
+    }
+    .hud button {
+      background: var(--blue); color: #fff; border: none; border-radius: 7px;
+      padding: 8px 16px; font-weight: 700; cursor: pointer;
+    }
+    .hud button.sec { background: #e2e8f0; color: var(--ink); }
+    .bar-wrap { flex: 1; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar { height: 100%; width: 0%; background: linear-gradient(90deg, var(--red), var(--blue), var(--green)); transition: width 0.2s linear; }
+    .timer { font-family: "Cascadia Code", Consolas, monospace; font-size: 14px; color: var(--muted); min-width: 72px; text-align: right; }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">VEKLOM · Reviewer Cut B</div>
+      <div id="q0" class="q-item active"><span class="dot">1</span>What problem does this solve?</div>
+      <div id="q1" class="q-item"><span class="dot">2</span>Who currently has it?</div>
+      <div id="q2" class="q-item"><span class="dot">3</span>Why can’t they solve it today?</div>
+      <div id="q3" class="q-item"><span class="dot">4</span>Why does VEKLOM solve it better?</div>
+      <div id="q4" class="q-item"><span class="dot">5</span>Why should Microsoft care?</div>
+      <div style="margin-top:auto; font-size:12px; color:var(--muted); line-height:1.45;">
+        <strong>100% Verified Live Telemetry</strong><br/>
+        Intel i5 · 0 Cloud GPU · 51/51 tests<br/>
+        veklom.com · Veklom Cloud Inc.
+      </div>
+    </aside>
+
+    <main id="stage" class="stage">
+      <!-- Q1: 0-12s -->
+      <section id="sl0" class="slide active">
+        <span class="tag red">Question 1 of 5 · 0:00 – 0:12</span>
+        <h1>AI agents have ambient authority — with zero cryptographic provenance.</h1>
+        <p class="lead">A single hidden prompt injection can take a browser agent from <strong>Clipboard → PowerShell → Windows Persistence</strong> in under 2 seconds, looking like a normal user session.</p>
+        <div class="box">
+          <h3>The Core Gap</h3>
+          <p>Security teams can’t tell whether a human or a hijacked AI agent authorized a specific OS, browser, or robotics action—until after the damage is done.</p>
+        </div>
+      </section>
+
+      <!-- Q2: 12-22s -->
+      <section id="sl1" class="slide">
+        <span class="tag blue">Question 2 of 5 · 0:12 – 0:22</span>
+        <h1>Every enterprise deploying browser, desktop, or physical AI agents.</h1>
+        <p class="lead">Three high-urgency buyers hitting this wall right now:</p>
+        <div class="grid2">
+          <div class="box"><h3>Enterprise Security & CISOs</h3><p>Teams rolling out browser/coding agents under strict data-sovereignty rules (Quebec Law 25, HIPAA, finance).</p></div>
+          <div class="box"><h3>Robotics & Physical AI Teams</h3><p>Engineers deploying AI-generated control code who need deterministic safety envelopes before touching real hardware.</p></div>
+        </div>
+      </section>
+
+      <!-- Q3: 22-32s -->
+      <section id="sl2" class="slide">
+        <span class="tag red">Question 3 of 5 · 0:22 – 0:32</span>
+        <h1>Asking an AI to police itself fails under attack.</h1>
+        <p class="lead">Existing approaches break in three predictable ways:</p>
+        <div class="grid2">
+          <div class="box"><h3>Prompt Guardrails & Post-Hoc Logs</h3><p>System prompts get bypassed by hidden DOM traps; SIEM logs only tell you what broke <em>after</em> exfiltration.</p></div>
+          <div class="box"><h3>Single-Vendor Cloud Lock-In</h3><p>Enterprises won’t accept one cloud vendor’s AI grading its own homework on its own servers.</p></div>
+        </div>
+      </section>
+
+      <!-- Q4: 32-46s -->
+      <section id="sl3" class="slide">
+        <span class="tag green">Question 4 of 5 · 0:32 – 0:46</span>
+        <h1>VEKLOM enforces fail-closed math before a single byte moves.</h1>
+        <div class="proof-term">
+          <div class="p-cyan">[LIVE] vbridge 1.0.0 · 127.0.0.1:47821 · Chrome CONNECTED</div>
+          <div class="p-red">✗ BLOCKED [policy_denied]: "powershell" not in execution allowlist</div>
+          <div class="p-red">✗ BLOCKED [policy_denied]: C:\Windows\System32\drivers\etc\hosts outside root</div>
+          <div class="p-green">✓ Merkle Root: 7c41064f60e7bf7f… (6 Two-Plane Human↔Machine skills)</div>
+          <div class="p-green">✓ Audit Ledger: VERIFIED (198 AES-256-GCM records) · 51/51 tests · 0 bytes mutated</div>
+        </div>
+      </section>
+
+      <!-- Q5: 46-60s -->
+      <section id="sl4" class="slide">
+        <span class="tag blue">Question 5 of 5 · 0:46 – 0:60</span>
+        <h1>The missing Windows-native trust layer for Edge, Visual Studio & Entra.</h1>
+        <p class="lead">Autonomous agents are coming to every Windows machine. VEKLOM provides the independent pre-execution provenance and fail-closed receipt layer — working with any local or cloud model.</p>
+        <div class="box" style="border-color: var(--blue);">
+          <h3>Let’s Co-Design the Standard Together</h3>
+          <p><strong>Anthony Millwater</strong> · Founder, Veklom Cloud Inc. (Ontario, Canada) · <strong>veklom.com</strong> · +1 437 700 6239<br/>
+          <em>Dedicated community treasury pledged from day one so no child starting with nothing is forgotten.</em></p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="hud">
+    <button id="btn-play" type="button">▶ Play 60s Reviewer Cut</button>
+    <button id="btn-reset" class="sec" type="button">↺ Reset</button>
+    <div class="bar-wrap"><div id="bar" class="bar"></div></div>
+    <div id="timer" class="timer">00 / 60s</div>
+  </div>
+
+  <script>
+    const slides = [0,1,2,3,4].map((i) => document.getElementById('sl' + i));
+    const qs = [0,1,2,3,4].map((i) => document.getElementById('q' + i));
+    const stage = document.getElementById('stage');
+    const bar = document.getElementById('bar');
+    const timer = document.getElementById('timer');
+    let t = 0, iv = null;
+
+    function setIdx(idx) {
+      slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+      qs.forEach((q, i) => {
+        q.classList.toggle('active', i === idx);
+        q.classList.toggle('done', i < idx);
+        q.querySelector('.dot').textContent = i < idx ? '✓' : String(i + 1);
+      });
+      stage.classList.toggle('zoom', idx === 3);
+    }
+
+    function render(sec) {
+      bar.style.width = `${Math.min(100, (sec / 60) * 100)}%`;
+      timer.textContent = `${String(Math.floor(sec)).padStart(2, '0')} / 60s`;
+      if (sec < 12) setIdx(0);
+      else if (sec < 22) setIdx(1);
+      else if (sec < 32) setIdx(2);
+      else if (sec < 46) setIdx(3);
+      else setIdx(4);
+    }
+
+    document.getElementById('btn-play').addEventListener('click', () => {
+      if (iv) { clearInterval(iv); iv = null; document.getElementById('btn-play').textContent = '▶ Resume'; return; }
+      if (t >= 60) t = 0;
+      document.getElementById('btn-play').textContent = '⏸ Pause';
+      render(t);
+      iv = setInterval(() => {
+        t += 0.2;
+        render(t);
+        if (t >= 60) { clearInterval(iv); iv = null; document.getElementById('btn-play').textContent = '▶ Replay 60s'; }
+      }, 200);
+    });
+
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      clearInterval(iv); iv = null; t = 0;
+      document.getElementById('btn-play').textContent = '▶ Play 60s Reviewer Cut';
+      render(0);
+    });
+  </script>
+</body>
+</html>
