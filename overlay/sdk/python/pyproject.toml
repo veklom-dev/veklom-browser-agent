@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "veklom-native-state"
+version = "1.2.0"
+description = "Zero-dependency portable VEKLOM 6-stage native-state governance SDK (RCPT-1425..1428, x402 Attack Immunity)."
+requires-python = ">=3.9"
+license = { text = "LicenseRef-Veklom-All-Rights-Reserved-Evaluation-Only" }
+dependencies = []
+
+[project.urls]
+Homepage = "https://veklom.com"
+Repository = "https://github.com/veklom-dev/veklom-agent-runtime"

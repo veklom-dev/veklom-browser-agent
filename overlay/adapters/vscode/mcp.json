@@ -1,0 +1,10 @@
+{
+  "servers": {
+    "veklom-command-factory": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["bin/rcpt-1410.mjs", "mcp"],
+      "description": "VEKLOM canonical MCP server (incl. rcpt1425_verify_binding and x402_fair_usage_quote)"
+    }
+  }
+}

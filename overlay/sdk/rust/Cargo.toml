@@ -1,0 +1,8 @@
+[package]
+name = "veklom-native-state"
+version = "1.2.0"
+edition = "2021"
+description = "Zero-dependency VEKLOM 6-stage native-state governance SDK (RCPT-1425..1428, x402 Attack Immunity)."
+license = "LicenseRef-Veklom-All-Rights-Reserved-Evaluation-Only"
+
+[dependencies]

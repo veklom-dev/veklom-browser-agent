@@ -1,0 +1,50 @@
+openapi: 3.1.0
+info:
+  title: VEKLOM Native-State Governance Overlay & x402 Fair-Usage API
+  version: 1.2.0
+  description: Portable, zero-code sidecar API enforcing veklom.native_state_governance.v1 (RCPT-1425..1428) and x402 fair-usage billing with Attack Immunity ($0.00 on blocked calls) and $49/mo Auto-Cap.
+servers:
+  - url: http://127.0.0.1:4730
+    description: Local VEKLOM Agent Authority Runtime sidecar
+  - url: http://127.0.0.1:47821
+    description: Local VEKLOM V-Bridge sidecar
+paths:
+  /api/health:
+    get:
+      summary: Sidecar liveness & ledger health probe
+      responses:
+        '200':
+          description: Healthy
+  /api/autonomy/native-state/verify:
+    post:
+      summary: Verify RCPT-1425 content-addressed binding and 4 adversarial guards
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [jobId, workerId, expectedStateHash, expectedTargetId, expectedEpoch, observed]
+      responses:
+        '200':
+          description: ALLOW — receipt sealed (RCPT-1428)
+        '403':
+          description: BLOCK — Attack Immunity ($0.00)
+        '423':
+          description: ESTOP_HALT — fail-closed latch
+  /api/x402/pricing:
+    get:
+      summary: Retrieve canonical x402 fair-usage schedule and veklom.base.eth wallet
+      responses:
+        '200':
+          description: Canonical pricing schedule
+  /api/x402/quote:
+    post:
+      summary: Compute exact x402 quote ($0.00 free tier / Attack Immunity / Auto-Cap)
+      responses:
+        '200':
+          description: Permitted or free under fair-usage guarantees
+        '402':
+          description: Payment Required (x402 paymentRequirements returned)
+        '423':
+          description: Locked (spend cap exceeded or LIVE_MAINNET without allowMainnet)

@@ -1,0 +1,9 @@
+{
+  "name": "veklom-native-state-overlay",
+  "displayName": "VEKLOM Native-State Governance Overlay",
+  "publisher": "veklom-inc",
+  "version": "1.2.0",
+  "description": "Drop-in VS Code, Visual Studio 2022, Cursor & Antigravity MCP governance sidecar (RCPT-1425..1428, x402 fair-usage).",
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Security", "AI"]
+}

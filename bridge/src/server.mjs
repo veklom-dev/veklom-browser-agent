@@ -22,6 +22,7 @@ import { VisualEntropyGate } from './visual-entropy-gate.mjs';
 import { System1FstRuntime, SerialEmbeddingCache } from './system1-fst-runtime.mjs';
 import { PccCartridgeRouter } from './pcc-cartridge-router.mjs';
 import { CdpDeltaObserver } from './cdp-delta-observer.mjs';
+import { X402FairUsageMeter, X402_PRICING_SCHEDULE } from './x402-fair-usage.mjs';
 import { BridgeError, E, VERSION, validate, digestOf, safeEqual, randomHex } from './util.mjs';
 
 const PAIR_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -64,6 +65,7 @@ export async function createBridge(opts = {}) {
   const embeddingCache = new SerialEmbeddingCache(opts.embeddingCache);
   const cartridgeRouter = new PccCartridgeRouter();
   const cdpObserver = new CdpDeltaObserver();
+  const x402Meter = new X402FairUsageMeter();
   const protectedSelfStateFiles = new Set(
     (opts.selfState?.protectedBasenames || [
       'config.json', 'veklom.yaml', 'SKILL.md', 'AGENTS.md',
@@ -481,6 +483,7 @@ export async function createBridge(opts = {}) {
       const route = `${req.method} ${url.pathname}`;
 
       if (route === 'GET /v1/health' || route === 'GET /health') return send(res, 200, { ok: true, name: 'veklom-bridge', version: VERSION }, corsHeaders);
+      if (route === 'GET /v1/x402/pricing' || route === 'GET /x402/pricing') return send(res, 200, { ok: true, ...X402_PRICING_SCHEDULE }, corsHeaders);
       if (route === 'GET /v1/dashboard' || route === 'GET /dashboard') {
         const dashPath = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', '..', 'docs', 'VEKLOM_NORTH_STAR_DASHBOARD.html');
         if (fs.existsSync(dashPath)) {
@@ -567,6 +570,16 @@ export async function createBridge(opts = {}) {
       }
       if (route === 'GET /v1/cartridges/status' || route === 'GET /api/cartridges/status') {
         return send(res, 200, { ok: true, ...buildCartridgeStatus() }, corsHeaders);
+      }
+      if (route === 'POST /v1/x402/quote' || route === 'POST /x402/quote') {
+        const body = await readJson(req, 8192);
+        const q = x402Meter.quote(body || {});
+        return send(res, q.httpStatus, q, corsHeaders);
+      }
+      if (route === 'POST /v1/x402/meter' || route === 'POST /x402/meter') {
+        const body = await readJson(req, 8192);
+        const out = x402Meter.meter(body || {});
+        return send(res, out.httpStatus, out, corsHeaders);
       }
       if (route === 'POST /v1/tapa/evaluate' || route === 'POST /api/tapa/evaluate') {
         const body = await readJson(req, 16384);

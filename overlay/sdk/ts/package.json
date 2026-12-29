@@ -1,0 +1,25 @@
+{
+  "name": "@veklom/native-state-overlay",
+  "version": "1.2.0",
+  "description": "Zero-dependency portable VEKLOM 6-stage native-state governance SDK (RCPT-1425..1428, x402 fair-usage ready).",
+  "type": "module",
+  "main": "./veklomNativeState.mjs",
+  "exports": {
+    ".": "./veklomNativeState.mjs"
+  },
+  "files": [
+    "veklomNativeState.mjs",
+    "package.json"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test veklomNativeState.test.mjs"
+  },
+  "license": "LicenseRef-Veklom-All-Rights-Reserved-Evaluation-Only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/veklom-dev/veklom-agent-runtime.git"
+  }
+}

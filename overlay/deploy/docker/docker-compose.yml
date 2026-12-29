@@ -1,0 +1,9 @@
+services:
+  veklom-overlay:
+    build:
+      context: ../../..
+      dockerfile: overlay/deploy/docker/Dockerfile
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true

@@ -1,0 +1,22 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.5",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-29T17:45:00Z",
+    "component": {
+      "type": "library",
+      "name": "veklom-native-state-overlay",
+      "version": "1.2.0",
+      "supplier": { "name": "Veklom Inc." }
+    }
+  },
+  "components": [
+    { "type": "library", "name": "@veklom/native-state-overlay", "version": "1.2.0", "purl": "pkg:npm/%40veklom/native-state-overlay@1.2.0", "properties": [{ "name": "veklom:externalRuntimeDeps", "value": "0" }] },
+    { "type": "library", "name": "veklom-native-state", "version": "1.2.0", "purl": "pkg:pypi/veklom-native-state@1.2.0", "properties": [{ "name": "veklom:externalRuntimeDeps", "value": "0" }] },
+    { "type": "library", "name": "github.com/veklom-dev/veklom-agent-runtime/overlay/sdk/go", "version": "1.2.0", "purl": "pkg:golang/github.com/veklom-dev/veklom-agent-runtime/overlay/sdk/go@1.2.0", "properties": [{ "name": "veklom:externalRuntimeDeps", "value": "0" }] },
+    { "type": "library", "name": "veklom-native-state", "version": "1.2.0", "purl": "pkg:cargo/veklom-native-state@1.2.0", "properties": [{ "name": "veklom:externalRuntimeDeps", "value": "0" }] },
+    { "type": "library", "name": "VeklomNativeState", "version": "1.2.0", "purl": "pkg:swift/github.com/veklom-dev/VeklomNativeState@1.2.0", "properties": [{ "name": "veklom:externalRuntimeDeps", "value": "0" }] }
+  ],
+  "dependencies": []
+}

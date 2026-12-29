@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "VEKLOM Native-State Governance Overlay",
+  "version": "1.2.0",
+  "description": "Portable Chrome, Edge, Brave, Arc, Chromebook (ChromeOS) & Firefox sidecar enforcing RCPT-1425/1428 before agent actions.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["http://127.0.0.1:47821/*", "http://127.0.0.1:4730/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "browser_specific_settings": {
+    "gecko": { "id": "native-state-overlay@veklom.com", "strict_min_version": "121.0" }
+  }
+}
