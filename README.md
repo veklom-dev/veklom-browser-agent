@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="./assets/veklom-logo.svg" alt="VEKLOM" width="88" />
+
 # VEKLOM Browser Agent
 ### Deterministic browser and desktop automation with governed execution and verifiable receipts
 
