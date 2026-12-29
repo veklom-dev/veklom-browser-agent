@@ -23,6 +23,7 @@ import { System1FstRuntime, SerialEmbeddingCache } from './system1-fst-runtime.m
 import { PccCartridgeRouter } from './pcc-cartridge-router.mjs';
 import { CdpDeltaObserver } from './cdp-delta-observer.mjs';
 import { X402FairUsageMeter, X402_PRICING_SCHEDULE } from './x402-fair-usage.mjs';
+import { RetirementMonitor, StigmergicTraceRouter } from './stigmergic-retirement.mjs';
 import { BridgeError, E, VERSION, validate, digestOf, safeEqual, randomHex } from './util.mjs';
 
 const PAIR_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -66,6 +67,8 @@ export async function createBridge(opts = {}) {
   const cartridgeRouter = new PccCartridgeRouter();
   const cdpObserver = new CdpDeltaObserver();
   const x402Meter = new X402FairUsageMeter();
+  const stigmergyRouter = new StigmergicTraceRouter();
+  const retirementMonitor = new RetirementMonitor();
   const protectedSelfStateFiles = new Set(
     (opts.selfState?.protectedBasenames || [
       'config.json', 'veklom.yaml', 'SKILL.md', 'AGENTS.md',
@@ -484,6 +487,7 @@ export async function createBridge(opts = {}) {
 
       if (route === 'GET /v1/health' || route === 'GET /health') return send(res, 200, { ok: true, name: 'veklom-bridge', version: VERSION }, corsHeaders);
       if (route === 'GET /v1/x402/pricing' || route === 'GET /x402/pricing') return send(res, 200, { ok: true, ...X402_PRICING_SCHEDULE }, corsHeaders);
+      if (route === 'GET /v1/iso/status' || route === 'GET /iso/status') return send(res, 200, { ok: true, schema: 'veklom.iso.status.v1', stigmergy: stigmergyRouter.snapshot(), retirement: retirementMonitor.status() }, corsHeaders);
       if (route === 'GET /v1/dashboard' || route === 'GET /dashboard') {
         const dashPath = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..', '..', 'docs', 'VEKLOM_NORTH_STAR_DASHBOARD.html');
         if (fs.existsSync(dashPath)) {
