@@ -1,5 +1,5 @@
 schema:
-  id: VGS-004
+  id: "VGS-004"
   version: 1.1.0
   manifest_type: corporate-product
   visibility: public
@@ -27,6 +27,10 @@ repository:
   classification: SOURCE
   visibility: PUBLIC
   implementation_access: RESTRICTED
+  access_scope_note: >
+    Discovery metadata, specifications, test harnesses, and verification manifests
+    are publicly inspectable. Implementation redistribution and production use
+    remain governed by LicenseRef-Veklom-All-Rights-Reserved-Evaluation-Only.
 capabilities:
   entries:
   - id: VKLM-CAP-001
@@ -34,16 +38,22 @@ capabilities:
     status: VERIFIED
     evidence_ids:
     - VKLM-EVD-001
+    - VKLM-EVD-008
+    - VKLM-EVD-009
   - id: VKLM-CAP-002
     name: RCPT-1425..1428 input binding, self-state, entropy, and epoch-cut guards
     status: VERIFIED
     evidence_ids:
     - VKLM-EVD-002
+    - VKLM-EVD-011
+    - VKLM-EVD-012
+    - VKLM-EVD-013
   - id: VKLM-CAP-003
     name: System-1 FST zero-LLM replay with auto-eviction on drift
     status: VERIFIED
     evidence_ids:
     - VKLM-EVD-003
+    - VKLM-EVD-010
   - id: VKLM-CAP-004
     name: Live-site raw CDP benchmark harness (5/5 PASS local)
     status: VERIFIED
@@ -71,17 +81,21 @@ limitations:
     description: Local Ed25519 key custody on host.
     impact: Independent third-party audit pending.
     status: OPEN
+  - id: VKLM-LIM-003
+    description: RCPT-1426 sub-1ms signature verification assertion can trip under parallel test-runner CPU contention (passed 3/3 solo, failed 1/3 inside 23-test parallel run).
+    impact: Wall-clock timing threshold is host-load sensitive, not cryptographic failure.
+    status: OPEN
 verification:
   overall_status: VERIFIED_LOCAL
   evidence:
   - id: VKLM-EVD-001
     claim_id: VKLM-CAP-001
     status: VERIFIED_LOCAL
-    evidence_type: TEST_AND_BENCHMARK
-    artifact_url: docs/live_fst_browsergym_proof.json
-    artifact_sha256: a7c115afde43507a984a55feaeaafc1f89a7dc6fb04792034c0668fa477db004
+    evidence_type: UNIT_TEST_SUITE
+    artifact_url: bridge/test/tapa-engine.test.mjs
+    artifact_sha256: ec12d5784ed67d1fbfe9020f77fd835dcbb6d11eb59859c00c6413f5cfbfa05a
     line_ending_mode: lf
-    source_commit: null
+    source_commit: ac42f08071bb38f0ed44bc7677c05e06e3c0aa9c
     test_date: '2026-12-29'
     independent_verification: false
   - id: VKLM-EVD-002
@@ -91,7 +105,7 @@ verification:
     artifact_url: docs/rcpt_1428_matrix_proof.json
     artifact_sha256: fb89611a9fad03e287526a7d06fe62bf30192e4acdd0f278aab66a66d7c5e111
     line_ending_mode: lf
-    source_commit: null
+    source_commit: ac42f08071bb38f0ed44bc7677c05e06e3c0aa9c
     test_date: '2026-12-29'
     independent_verification: false
   - id: VKLM-EVD-003
@@ -101,7 +115,7 @@ verification:
     artifact_url: docs/compile_once_replay_many_proof.json
     artifact_sha256: 25d5bbeb8eb5350cc1fd462962eb7b20b0a330af8c5589f01011a78b3548f91b
     line_ending_mode: lf
-    source_commit: null
+    source_commit: ac42f08071bb38f0ed44bc7677c05e06e3c0aa9c
     test_date: '2026-12-29'
     independent_verification: false
   - id: VKLM-EVD-004
@@ -111,7 +125,7 @@ verification:
     artifact_url: docs/LIVE_BENCHMARK_REPORT.md
     artifact_sha256: 69504e2b9718d17ff8a85d23c30b98389c41b28f0cd2c4e80fdb641cc247b5e4
     line_ending_mode: lf
-    source_commit: null
+    source_commit: ac42f08071bb38f0ed44bc7677c05e06e3c0aa9c
     test_date: '2026-12-29'
     independent_verification: false
   - id: VKLM-EVD-005
@@ -121,7 +135,7 @@ verification:
     artifact_url: docs/offline_3way_browsergym_proof.json
     artifact_sha256: 9287b3d45bbc35974c5b283ed26923de2826e68870ff0e71d224d500eadf3afa
     line_ending_mode: lf
-    source_commit: null
+    source_commit: e619fa652c5eeb4691a6565f3664e0c98bb9645b
     test_date: '2026-12-29'
     independent_verification: false
   - id: VKLM-EVD-006
@@ -131,7 +145,7 @@ verification:
     artifact_url: docs/veklom_browsergym_50task_scorecard.csv
     artifact_sha256: 2c3fe8f68ddebd9ed112421dd834606ed480ca820e6351ee14d9d2e02271bb6f
     line_ending_mode: lf
-    source_commit: null
+    source_commit: e619fa652c5eeb4691a6565f3664e0c98bb9645b
     test_date: '2026-12-29'
     independent_verification: false
   - id: VKLM-EVD-007
@@ -141,7 +155,67 @@ verification:
     artifact_url: docs/miniwob_tier1_proof_v5.txt
     artifact_sha256: 4e471475e325dcf08521347507b4f27ddc86dc0640b7110469a407f7a02c3c9b
     line_ending_mode: lf
-    source_commit: null
+    source_commit: e619fa652c5eeb4691a6565f3664e0c98bb9645b
+    test_date: '2026-12-29'
+    independent_verification: false
+  - id: VKLM-EVD-008
+    claim_id: VKLM-CAP-001
+    status: VERIFIED_LOCAL
+    evidence_type: INTEGRATION_TEST_SUITE
+    artifact_url: bridge/test/tapa-vbridge-live-wiring.test.mjs
+    artifact_sha256: ddd2e07f0155ee912fa9ef116985295ff49ff6f1666cbdb34478ef5132a1b60b
+    line_ending_mode: lf
+    source_commit: ac42f08071bb38f0ed44bc7677c05e06e3c0aa9c
+    test_date: '2026-12-29'
+    independent_verification: false
+  - id: VKLM-EVD-009
+    claim_id: VKLM-CAP-001
+    status: VERIFIED_LOCAL
+    evidence_type: UNIT_TEST_SUITE
+    artifact_url: bridge/test/authority-cascade.test.mjs
+    artifact_sha256: cb16436cc4a1b6f1f5352103bb19b8d8e281034c431d8348fdcd5b12899235bd
+    line_ending_mode: lf
+    source_commit: ac42f08071bb38f0ed44bc7677c05e06e3c0aa9c
+    test_date: '2026-12-29'
+    independent_verification: false
+  - id: VKLM-EVD-010
+    claim_id: VKLM-CAP-003
+    status: VERIFIED_LOCAL
+    evidence_type: TEST_AND_BENCHMARK
+    artifact_url: docs/live_fst_browsergym_proof.json
+    artifact_sha256: a7c115afde43507a984a55feaeaafc1f89a7dc6fb04792034c0668fa477db004
+    line_ending_mode: lf
+    source_commit: ac42f08071bb38f0ed44bc7677c05e06e3c0aa9c
+    test_date: '2026-12-29'
+    independent_verification: false
+  - id: VKLM-EVD-011
+    claim_id: VKLM-CAP-002
+    status: VERIFIED_LOCAL
+    evidence_type: UNIT_TEST_SUITE
+    artifact_url: bridge/test/rcpt-1425-rebinding.test.mjs
+    artifact_sha256: fee70183ecd291c3ec095bed5059860d27f5c98e010adb951ecd06417735fa39
+    line_ending_mode: lf
+    source_commit: ac42f08071bb38f0ed44bc7677c05e06e3c0aa9c
+    test_date: '2026-12-29'
+    independent_verification: false
+  - id: VKLM-EVD-012
+    claim_id: VKLM-CAP-002
+    status: VERIFIED_LOCAL
+    evidence_type: UNIT_TEST_SUITE
+    artifact_url: bridge/test/rcpt-1426-self-state.test.mjs
+    artifact_sha256: 1db45901c26016b5fa03b808f5af62bacec5ce1bdf239c2fc1c037f7f067db28
+    line_ending_mode: lf
+    source_commit: ac42f08071bb38f0ed44bc7677c05e06e3c0aa9c
+    test_date: '2026-12-29'
+    independent_verification: false
+  - id: VKLM-EVD-013
+    claim_id: VKLM-CAP-002
+    status: VERIFIED_LOCAL
+    evidence_type: UNIT_TEST_SUITE
+    artifact_url: bridge/test/rcpt-1427-entropy-gate.test.mjs
+    artifact_sha256: 02a2d6bfd441c839673c9cb43203dc412ad7c689b88d1193199ac0027680afd1
+    line_ending_mode: lf
+    source_commit: ac42f08071bb38f0ed44bc7677c05e06e3c0aa9c
     test_date: '2026-12-29'
     independent_verification: false
 security:
@@ -189,7 +263,8 @@ extensions:
   VGS-004-IP:
     division: Automation & Governed Execution
     original_author_recorded: true
-    legal_owner: Veklom Inc.
+    intended_corporate_owner: Veklom Inc.
+    verified_legal_owner: null
     assignment_status: PENDING_LEGAL_CLOSURE
     third_party_deps_reviewed: false
     patent_disclosure_status: HOLD_COUNSEL_REVIEW
@@ -213,6 +288,7 @@ extensions:
     - INDEPENDENT_THIRD_PARTY_AUDIT
     - ONLINE_MIND2WEB_300
     - WEBARENA_812
+    - ST_WEBAGENTBENCH_EXTERNAL_ENV
   VGS-004-REL:
     gate_version: 1.1.0
     release_decision: CONDITIONAL_PASS
@@ -236,3 +312,28 @@ extensions:
     available: false
     format: NONE
     license_scan_complete: false
+architecture:
+  model: loopback-governance-plane
+  transports:
+    - rest-http
+    - mcp-jsonrpc-2.0
+    - rfc6455-ws
+  default_listen: 127.0.0.1:47821
+  fail_closed_estop_http: 423
+distribution:
+  runtime: node>=22
+  cli_entrypoint: bridge/bin/vbridge.mjs
+  package_status: LOCAL_SOURCE
+roadmap:
+  next_milestones:
+    - dom_object_attribute_fusion_miniwob
+    - windows_dxgi_wgc_dirty_region_capture
+    - full_st_webagentbench_cup_375_tasks
+support:
+  security_contact: security@veklom.com
+  partnerships_contact: partnerships@veklom.com
+  documentation: docs/TECHNICAL_SPEC_V2.md
+contributions:
+  policy: INTERNAL_REVIEW_REQUIRED
+  signing_required: true
+  tests_command: node --test bridge/test/*.test.mjs
