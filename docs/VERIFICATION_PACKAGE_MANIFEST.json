@@ -1,9 +1,8 @@
 {
   "schema": "veklom.verification_package_manifest.v1",
-  "timestamp": "2026-12-29T19:34:46.025Z",
+  "timestamp": "2026-12-30T15:14:33.676496+00:00",
   "host": "win32-x64",
   "node": "v22.23.5",
-  "git_commit_sha": "2914f0218fd95cf23a1e3625885becf0c613fe37",
   "artifacts": [
     {
       "path": "docs/LIVE_BENCHMARK_REPORT.md",
@@ -142,8 +141,8 @@
     },
     {
       "path": "veklom.yaml",
-      "bytes": 11510,
-      "sha256": "25c2ab57585de6a17ddca7951ebeb5fe3b0833a33c224778dda823d8da02365b"
+      "bytes": 11807,
+      "sha256": "fcc312de9221dcc1cec2646fa83b995d72c9d9c454347e80b66eeb9a278fdb03"
     },
     {
       "path": "docs/vgs004_remediation_proof.json",
@@ -194,6 +193,48 @@
       "path": "docs/adversarial_recovery_proof.json",
       "bytes": 1984,
       "sha256": "4ce81b2f568b8e597c8454bd561895e7daa279d2fea2545a2f0e69350d9ac3a6"
+    },
+    {
+      "path": ".github/workflows/security-gates.yml",
+      "bytes": 597,
+      "sha256": "e3a29835fe4a5e23d4e873108ec46872e20f661a91acad18d2f3f88c0b9a323f"
+    },
+    {
+      "path": ".github/workflows/vgs-api-001-security.yml",
+      "bytes": 3359,
+      "sha256": "17838b4c05f74c6ab0bbfb0c9d158b4ce7db9aed890cfb6828bd944677773b05"
+    },
+    {
+      "path": "bridge/src/receipt-bridge.mjs",
+      "bytes": 5628,
+      "sha256": "d79e8bb2ec7a01a756211d67389792e07dff0000b8e05cb330e96e64d46e5432"
+    },
+    {
+      "path": "bridge/src/server.mjs",
+      "bytes": 44110,
+      "sha256": "6bdca158f2755c6d046b0470493095db5cbdcb9c1a1551d075af639f3ea6d882"
+    },
+    {
+      "path": "bridge/test/cappo-lease.test.mjs",
+      "bytes": 3746,
+      "sha256": "5f0afbeca6f542341d2c18f7d223f4bd9b8e34dc21b4031b5c37020dad11a6a9"
+    },
+    {
+      "path": "docs/CAPPO-LEASE.md",
+      "bytes": 1560,
+      "sha256": "a561e28c2a479f017bb4a8d2db21a89188fa2796f1e999c325468a27f95cee3b"
+    },
+    {
+      "path": "docs/openapi.v1.json",
+      "bytes": 6364,
+      "sha256": "84d194f4511d4f6e5dd0a692b5dc325abde5eb3345005deb53f1e0b35bda021e"
+    },
+    {
+      "path": "receipt-v2/src/receipt-v2.mjs",
+      "bytes": 25937,
+      "sha256": "2a6216fe1096e85a6fab352cfb8b16e7e05cf9b1c47e32784bc42e8f50a2a4dc"
     }
-  ]
+  ],
+  "base_git_commit_sha": "280b454ef5efe7784485d38602e50f456784bceb",
+  "scope": "Git blob bytes of the listed paths, before checkout newline conversion"
 }

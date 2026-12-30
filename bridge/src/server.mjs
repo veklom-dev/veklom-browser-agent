@@ -24,7 +24,7 @@ import { PccCartridgeRouter } from './pcc-cartridge-router.mjs';
 import { CdpDeltaObserver } from './cdp-delta-observer.mjs';
 import { X402FairUsageMeter, X402_PRICING_SCHEDULE } from './x402-fair-usage.mjs';
 import { RetirementMonitor, StigmergicTraceRouter } from './stigmergic-retirement.mjs';
-import { FileLockedN8nAdapter } from './n8n-file-locked-adapter.mjs';
+import { CappoBridge } from './receipt-bridge.mjs';
 import { BridgeError, E, VERSION, validate, digestOf, safeEqual, randomHex } from './util.mjs';
 
 const PAIR_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -34,7 +34,7 @@ export async function createBridge(opts = {}) {
   const home = bridgeHome(opts.home);
   const store = new Store(home).init();
   const audit = new AuditLog(home).init();
-  const n8nAdapter = new FileLockedN8nAdapter(path.join(home, 'n8n-state'));
+  const n8nAdapter = opts.cappo ? new CappoBridge(opts.cappo) : null;
   const host = '127.0.0.1';
   let cfg = store.config();
   if (opts.extensionId) cfg.extensionId = opts.extensionId;
@@ -588,10 +588,10 @@ export async function createBridge(opts = {}) {
         return send(res, out.httpStatus, out, corsHeaders);
       }
       if (route === 'POST /v1/n8n/execute') {
+        if (store.estopEngaged()) return send(res, 423, {ok:false, verdict:'ESTOP_ACTIVE'}, corsHeaders);
+        if (!n8nAdapter) return send(res, 503, {ok:false, verdict:'CAPPO_REQUIRED'}, corsHeaders);
         const body = await readJson(req, 16384);
-        const rawBody = typeof body?.rawBody === 'string' ? body.rawBody : JSON.stringify(body?.payload ?? null);
-        const claims = body?.claims && typeof body.claims === 'object' ? body.claims : {};
-        const out = n8nAdapter.execute(rawBody, claims);
+        const out = await n8nAdapter.execute(body);
         return send(res, out.status, { ok: out.status === 200, ...out }, corsHeaders);
       }
       if (route === 'POST /v1/tapa/evaluate' || route === 'POST /api/tapa/evaluate') {
