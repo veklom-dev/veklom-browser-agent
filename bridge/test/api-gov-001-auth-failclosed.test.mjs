@@ -38,6 +38,6 @@ test('API-GOV-001: OpenAPI 3.1.0 covers all 27 routes with 24 bearerAuth declara
     }
   }
   assert.equal(getCount, 17);
-  assert.equal(postCount, 10);
-  assert.equal(secured, 21);
+  assert.equal(postCount, 11);
+  assert.equal(secured, 22);
 });

@@ -38,6 +38,7 @@
     "/v1/tapa/evaluate": { "post": { "summary": "Evaluate TAPA triadic policy", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Decision" }, "423": { "description": "Denied" } } } },
     "/v1/x402/quote": { "post": { "summary": "Quote x402 call cost", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Quote" } } } },
     "/v1/x402/meter": { "post": { "summary": "Meter x402 payment", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Metered" }, "402": { "description": "Payment Required" }, "423": { "description": "Locked" } } } },
+    "/v1/n8n/execute": { "post": { "summary": "Execute governed n8n request via FileLockedN8nAdapter", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Satisfied" }, "400": { "description": "Invalid JSON Body" }, "401": { "description": "Unauthorized or Lease Expired" }, "403": { "description": "Audience Mismatch" }, "409": { "description": "Replay or Stale Epoch" }, "423": { "description": "E-Stop Locked" }, "503": { "description": "Lock Timeout" } } } },
     "/v1/google/auth-url": { "post": { "summary": "Generate OAuth URL", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "URL" } } } }
   }
 }
