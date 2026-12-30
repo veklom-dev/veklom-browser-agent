@@ -69,3 +69,20 @@ test('n8n adapter: E-Stop returns HTTP 423 with zero side effects', () => {
   assert.equal(calls, 0);
   assert.equal(adapter.verifyChain(), true);
 });
+
+test('n8n adapter: concurrent 10-request duplicate-nonce burst allows exactly 1 and keeps chain intact', async () => {
+  const adapter = new N8nGovernanceAdapter({ expectedAudience: AUD, now: () => 1000 });
+  const results = await Promise.all(
+    Array.from({ length: 10 }, (_, i) =>
+      Promise.resolve().then(() =>
+        adapter.execute('{"ok":true}', { token: 'shared-nonce', executionId: `exec_${i}`, aud: AUD, expMs: 2000 })
+      )
+    )
+  );
+  const allowed = results.filter((r) => r.status === 200);
+  const replayed = results.filter((r) => r.status === 409);
+  assert.equal(allowed.length, 1);
+  assert.equal(replayed.length, 9);
+  assert.deepEqual(adapter.receipts.map((r) => r.seq), [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  assert.equal(adapter.verifyChain(), true);
+});
