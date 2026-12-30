@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: health is open; everything else needs a bearer token
+ok 1 - health is open; everything else needs a bearer token
+  ---
+  duration_ms: 1020.6271
+  type: 'test'
+  ...
+# Subtest: foreign Origin is rejected on every endpoint; pinned extension Origin gets CORS
+ok 2 - foreign Origin is rejected on every endpoint; pinned extension Origin gets CORS
+  ---
+  duration_ms: 345.4865
+  type: 'test'
+  ...
+# Subtest: DNS-rebinding style Host header is rejected
+ok 3 - DNS-rebinding style Host header is rejected
+  ---
+  duration_ms: 295.3726
+  type: 'test'
+  ...
+# Subtest: agent credential cannot approve, resume, pair, or read the audit tail
+ok 4 - agent credential cannot approve, resume, pair, or read the audit tail
+  ---
+  duration_ms: 382.0406
+  type: 'test'
+  ...
+# Subtest: schema validator: additionalProperties, oneOf, pattern, bounds
+ok 5 - schema validator: additionalProperties, oneOf, pattern, bounds
+  ---
+  duration_ms: 2.3159
+  type: 'test'
+  ...
+# Subtest: tool calls reject unknown tools and malformed args with the error contract
+ok 6 - tool calls reject unknown tools and malformed args with the error contract
+  ---
+  duration_ms: 470.7913
+  type: 'test'
+  ...
+# Subtest: fs_read works inside root; blocks outside, traversal, secrets, protected home, ADS, UNC
+ok 7 - fs_read works inside root; blocks outside, traversal, secrets, protected home, ADS, UNC
+  ---
+  duration_ms: 1707.1173
+  type: 'test'
+  ...
+# Subtest: symlink/junction escape from a root is blocked
+ok 8 - symlink/junction escape from a root is blocked # SKIP cannot create junction here
+  ---
+  duration_ms: 1029.0006
+  type: 'test'
+  ...
+# Subtest: fs_read refuses binary files and caps size
+ok 9 - fs_read refuses binary files and caps size
+  ---
+  duration_ms: 811.4325
+  type: 'test'
+  ...
+# Subtest: write tools fail closed when no operator is connected
+ok 10 - write tools fail closed when no operator is connected
+  ---
+  duration_ms: 563.1116
+  type: 'test'
+  ...
+# Subtest: fs_write: approve → written; deny → nothing written; summary is server-generated
+ok 11 - fs_write: approve → written; deny → nothing written; summary is server-generated
+  ---
+  duration_ms: 1230.9153
+  type: 'test'
+  ...
+# Subtest: approval timeout is treated as deny
+ok 12 - approval timeout is treated as deny
+  ---
+  duration_ms: 1447.765
+  type: 'test'
+  ...
+# Subtest: operator disconnect while waiting denies the pending approval (fail closed)
+ok 13 - operator disconnect while waiting denies the pending approval (fail closed)
+  ---
+  duration_ms: 556.5167
+  type: 'test'
+  ...
+# Subtest: approval ids are single-use and unknown ids 404
+ok 14 - approval ids are single-use and unknown ids 404
+  ---
+  duration_ms: 441.0807
+  type: 'test'
+  ...
+# Subtest: e-stop: 423 for all tools, pending approvals die, survives restart, only operator resumes
+ok 15 - e-stop: 423 for all tools, pending approvals die, survives restart, only operator resumes
+  ---
+  duration_ms: 1623.6108
+  type: 'test'
+  ...
+# Subtest: browser tools report 502 when the extension is not connected
+ok 16 - browser tools report 502 when the extension is not connected
+  ---
+  duration_ms: 1388.2648
+  type: 'test'
+  ...
+# Subtest: browser_scan / browser_tabs round-trip through the extension channel (untrusted flagged)
+ok 17 - browser_scan / browser_tabs round-trip through the extension channel (untrusted flagged)
+  ---
+  duration_ms: 1328.1395
+  type: 'test'
+  ...
+# Subtest: browser_act: approval shows real element labels, critical flag for sensitive clicks, expectations forwarded
+ok 18 - browser_act: approval shows real element labels, critical flag for sensitive clicks, expectations forwarded
+  ---
+  duration_ms: 760.069
+  type: 'test'
+  ...
+# Subtest: browser_act policy: navigate alone, http(s) only, scroll auto-approve opt-in
+ok 19 - browser_act policy: navigate alone, http(s) only, scroll auto-approve opt-in
+  ---
+  duration_ms: 1416.7859
+  type: 'test'
+  ...
+# Subtest: extension WebSocket: wrong origin / wrong token / missing subprotocol refused; agent token cannot be the browser
+ok 20 - extension WebSocket: wrong origin / wrong token / missing subprotocol refused; agent token cannot be the browser
+  ---
+  duration_ms: 2291.9288
+  type: 'test'
+  ...
+# Subtest: exec_run: allowlist enforced, approval required, scrubbed env, no shell metachar execution
+ok 21 - exec_run: allowlist enforced, approval required, scrubbed env, no shell metachar execution
+  ---
+  duration_ms: 6575.4658
+  type: 'test'
+  ...
+# Subtest: exec_run: cwd must be inside a root
+ok 22 - exec_run: cwd must be inside a root
+  ---
+  duration_ms: 5037.3198
+  type: 'test'
+  ...
+# Subtest: dry-run reports policy without executing or asking for approval
+ok 23 - dry-run reports policy without executing or asking for approval
+  ---
+  duration_ms: 1496.5999
+  type: 'test'
+  ...
+# Subtest: web_context: fails closed without Brave API key and enforces strict schema
+ok 24 - web_context: fails closed without Brave API key and enforces strict schema
+  ---
+  duration_ms: 4722.325
+  type: 'test'
+  ...
+# Subtest: SEKED Governor: NORMAL -> FORTIFY revokes Safe Band -> HALT trips 423 -> operator resume resets
+ok 25 - SEKED Governor: NORMAL -> FORTIFY revokes Safe Band -> HALT trips 423 -> operator resume resets
+  ---
+  duration_ms: 4530.0368
+  type: 'test'
+  ...
+# Subtest: sys_info returns real probes and explicit unavailable reasons (no fabricated data)
+ok 26 - sys_info returns real probes and explicit unavailable reasons (no fabricated data)
+  ---
+  duration_ms: 10457.4109
+  type: 'test'
+  ...
+# Subtest: audit ledger is encrypted, hash-chained and detects tampering
+ok 27 - audit ledger is encrypted, hash-chained and detects tampering
+  ---
+  duration_ms: 2252.7079
+  type: 'test'
+  ...
+# Subtest: audit failure blocks side effects (fail closed)
+ok 28 - audit failure blocks side effects (fail closed)
+  ---
+  duration_ms: 2198.2476
+  type: 'test'
+  ...
+# Subtest: pairing: single-use code, extension origin only, brute force throttled
+ok 29 - pairing: single-use code, extension origin only, brute force throttled
+  ---
+  duration_ms: 3409.6256
+  type: 'test'
+  ...
+# Subtest: MCP stdio server: initialize, tools/list with annotations, tools/call, errors as isError
+ok 30 - MCP stdio server: initialize, tools/list with annotations, tools/call, errors as isError
+  ---
+  duration_ms: 12611.0936
+  type: 'test'
+  ...
+# Subtest: CLI: exit codes, --json, --dry-run, config roots
+ok 31 - CLI: exit codes, --json, --dry-run, config roots
+  ---
+  duration_ms: 21078.6895
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 30
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 94115.1768

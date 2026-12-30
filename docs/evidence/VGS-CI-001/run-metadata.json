@@ -1,0 +1,69 @@
+{
+  "checklist_id": "VGS-CI-001",
+  "rule_id": "VGS-API-001",
+  "repository": "veklom-dev/veklom-browser-agent",
+  "branch": "feat/api-gov-001",
+  "verified_commit_sha": "66cbd0a2bd0c17c29420462ab3532b93bb05b0d2",
+  "frozen_baseline_tag": "v1.3.3-clean-checkout-repro",
+  "frozen_baseline_sha": "2844ea04db2aa535bb55667ba0c02568cd0b3335",
+  "runs": [
+    {
+      "run_id": 52654836728,
+      "workflow": "VGS-API-001 Security Gate",
+      "file": ".github/workflows/vgs-api-001-security.yml",
+      "runner": "windows-latest",
+      "head_sha": "66cbd0a2bd0c17c29420462ab3532b93bb05b0d2",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-30T01:28:51Z",
+      "updated_at": "2026-12-30T01:29:33Z",
+      "url": "https://github.com/veklom-dev/veklom-browser-agent/actions/runs/52654836728"
+    },
+    {
+      "run_id": 52654836616,
+      "workflow": "Security Gates (VGS-API-001)",
+      "file": ".github/workflows/security-gates.yml",
+      "runner": "ubuntu-latest",
+      "head_sha": "66cbd0a2bd0c17c29420462ab3532b93bb05b0d2",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-30T01:28:50Z",
+      "updated_at": "2026-12-30T01:29:27Z",
+      "url": "https://github.com/veklom-dev/veklom-browser-agent/actions/runs/52654836616"
+    },
+    {
+      "run_id": 52653686047,
+      "workflow": "Security Gates (VGS-API-001)",
+      "file": ".github/workflows/security-gates.yml",
+      "runner": "ubuntu-latest",
+      "head_sha": "e1281338401d7abe4219a1b6e23a95835bc569fd",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-30T01:20:38Z",
+      "updated_at": "2026-12-30T01:20:54Z",
+      "url": "https://github.com/veklom-dev/veklom-browser-agent/actions/runs/52653686047"
+    },
+    {
+      "run_id": 52653890678,
+      "workflow": "VGS-API-001 Security Gate",
+      "file": ".github/workflows/vgs-api-001-security.yml",
+      "runner": "windows-latest",
+      "head_sha": "dc892f695c251965a637a18dc33d40ffa4a6301c",
+      "status": "completed",
+      "conclusion": "failure",
+      "note": "Tests and VGS-004 passed; failed on SHA256SUMS.json self-hash lock (fixed in 66cbd0a).",
+      "url": "https://github.com/veklom-dev/veklom-browser-agent/actions/runs/52653890678"
+    }
+  ],
+  "pinned_actions": {
+    "actions/checkout": "11d5960a326750d5838078e36cf38b85af677262",
+    "actions/setup-node": "49933ea5288caeca8642d1e84afbd3f7d6820020",
+    "actions/upload-artifact": "ea165f8d65b6e75b540449e92b4886f43607fa02"
+  },
+  "open_items": [
+    "bridge.test.mjs symlink/junction escape test (1 skipped)",
+    "Independent third-party security review",
+    "Broader credential/role-abuse testing beyond missing-token parity"
+  ],
+  "release_decision": "KEEP_FEATURE_BRANCH"
+}

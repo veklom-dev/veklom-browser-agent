@@ -1,0 +1,100 @@
+name: VGS-API-001 Security Gate
+
+on:
+  push:
+    branches:
+      - main
+      - feat/api-gov-001
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vgs-api-001-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  security-gate:
+    name: API Contract and Authority Verification
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Configure Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+
+      - name: Create evidence directory
+        shell: pwsh
+        run: New-Item -ItemType Directory -Force evidence | Out-Null
+
+      - name: Record environment
+        shell: pwsh
+        run: |
+          git rev-parse HEAD | Out-File evidence/commit.txt
+          node --version | Out-File evidence/node-version.txt
+          npm --version | Out-File evidence/npm-version.txt
+          Get-ComputerInfo |
+            Select-Object WindowsProductName, OsVersion, OsBuildNumber |
+            Format-List |
+            Out-File evidence/windows-environment.txt
+
+      - name: Run VGS-API-001 security tests
+        shell: pwsh
+        run: |
+          node --test `
+            bridge/test/api-gov-001-auth-failclosed.test.mjs `
+            bridge/test/openapi-parity.test.mjs `
+            bridge/test/api-gov-004-auth-parity.test.mjs `
+            bridge/test/bridge.test.mjs `
+            2>&1 | Tee-Object evidence/security-tests.tap
+
+          $testExit = $LASTEXITCODE
+          $skippedLine = Select-String -Path evidence/security-tests.tap -Pattern '^# skipped (\d+)' | Select-Object -Last 1
+          $passLine = Select-String -Path evidence/security-tests.tap -Pattern '^# pass (\d+)' | Select-Object -Last 1
+          $failLine = Select-String -Path evidence/security-tests.tap -Pattern '^# fail (\d+)' | Select-Object -Last 1
+
+          $summary = [ordered]@{
+            exit_code = $testExit
+            pass      = if ($passLine) { [int]$passLine.Matches.Groups[1].Value } else { 0 }
+            fail      = if ($failLine) { [int]$failLine.Matches.Groups[1].Value } else { 0 }
+            skipped   = if ($skippedLine) { [int]$skippedLine.Matches.Groups[1].Value } else { 0 }
+          }
+          $summary | ConvertTo-Json | Out-File evidence/test-summary.json
+          Write-Host "VGS-API-001 Summary: pass=$($summary.pass) fail=$($summary.fail) skipped=$($summary.skipped) exit=$testExit"
+
+          if ($testExit -ne 0) {
+            exit $testExit
+          }
+
+      - name: Run VGS-004 metadata validation
+        shell: pwsh
+        run: |
+          node scripts/validate-vgs004.mjs . 2>&1 | Tee-Object evidence/vgs004-validation.json
+          if ($LASTEXITCODE -ne 0) {
+            exit $LASTEXITCODE
+          }
+
+      - name: Hash evidence artifacts
+        if: always()
+        shell: pwsh
+        run: |
+          $hashes = Get-ChildItem evidence -File |
+            Where-Object { $_.Name -ne 'SHA256SUMS.json' } |
+            Get-FileHash -Algorithm SHA256 |
+            Select-Object Path, Hash
+          $hashes | ConvertTo-Json | Out-File evidence/SHA256SUMS.json
+
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: vgs-api-001-evidence
+          path: evidence/
+          retention-days: 90

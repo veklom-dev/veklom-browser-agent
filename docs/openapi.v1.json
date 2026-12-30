@@ -1,0 +1,43 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "VEKLOM Browser Agent (vbridge) Local API",
+    "version": "1.0.0",
+    "description": "Local loopback governance API (127.0.0.1:47821) generated from CLI_API_AUDIT_V1_3_3.md against tag v1.3.3-clean-checkout-repro (2844ea04db2aa535bb55667ba0c02568cd0b3335)."
+  },
+  "servers": [{ "url": "http://127.0.0.1:47821" }],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer" }
+    }
+  },
+  "paths": {
+    "/v1/health": { "get": { "summary": "Health check (public)", "security": [], "responses": { "200": { "description": "OK" } } } },
+    "/v1/status": { "get": { "summary": "Daemon and E-Stop status", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" }, "401": { "description": "Unauthorized" } } } },
+    "/v1/tools": { "get": { "summary": "Canonical tool contract", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" }, "401": { "description": "Unauthorized" } } } },
+    "/v1/approvals": { "get": { "summary": "Pending approvals", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" }, "401": { "description": "Unauthorized" } } } },
+    "/v1/audit": { "get": { "summary": "Audit tail (operator)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" }, "403": { "description": "Forbidden" } } } },
+    "/v1/audit/verify": { "get": { "summary": "Verify hash-chained audit ledger", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } } },
+    "/v1/dashboard": { "get": { "summary": "Local dashboard HTML UI (loopback)", "security": [], "responses": { "200": { "description": "OK" } } } },
+    "/v1/telemetry": { "get": { "summary": "Runtime telemetry", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } } },
+    "/v1/pipeline/status": { "get": { "summary": "Pipeline status", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } } },
+    "/v1/playbook/heartbeat": { "get": { "summary": "Playbook heartbeat", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } } },
+    "/v1/skills/dag": { "get": { "summary": "Skills DAG snapshot", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } } },
+    "/v1/cartridges/status": { "get": { "summary": "Cartridge status", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } } },
+    "/v1/fst/status": { "get": { "summary": "System-1 FST status", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } } },
+    "/v1/tapa/status": { "get": { "summary": "TAPA engine status", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" } } } },
+    "/v1/iso/status": { "get": { "summary": "ISO router and retirement status (loopback read-only)", "security": [], "responses": { "200": { "description": "OK" } } } },
+    "/v1/x402/pricing": { "get": { "summary": "x402 pricing schedule (public read-only)", "security": [], "responses": { "200": { "description": "OK" } } } },
+    "/v1/google/callback": { "get": { "summary": "OAuth callback", "security": [], "responses": { "200": { "description": "OK" } } } },
+    "/v1/tools/call": { "post": { "summary": "Invoke governed tool", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "OK" }, "401": { "description": "Unauthorized" }, "423": { "description": "E-Stop Locked" } } } },
+    "/v1/estop": { "post": { "summary": "Engage emergency stop", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Locked" } } } },
+    "/v1/resume": { "post": { "summary": "Release emergency stop (operator)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Resumed" }, "403": { "description": "Forbidden" } } } },
+    "/v1/pair": { "post": { "summary": "Complete extension pairing", "security": [], "responses": { "200": { "description": "Paired" }, "401": { "description": "Invalid code" } } } },
+    "/v1/pair/new": { "post": { "summary": "Generate one-time pairing code (operator)", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Code issued" }, "403": { "description": "Forbidden" } } } },
+    "/v1/authority/advance": { "post": { "summary": "Advance authority epoch", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Advanced" }, "423": { "description": "Locked" } } } },
+    "/v1/tapa/evaluate": { "post": { "summary": "Evaluate TAPA triadic policy", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Decision" }, "423": { "description": "Denied" } } } },
+    "/v1/x402/quote": { "post": { "summary": "Quote x402 call cost", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Quote" } } } },
+    "/v1/x402/meter": { "post": { "summary": "Meter x402 payment", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "Metered" }, "402": { "description": "Payment Required" }, "423": { "description": "Locked" } } } },
+    "/v1/google/auth-url": { "post": { "summary": "Generate OAuth URL", "security": [{ "bearerAuth": [] }], "responses": { "200": { "description": "URL" } } } }
+  }
+}

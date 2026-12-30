@@ -312,6 +312,14 @@ extensions:
     available: false
     format: NONE
     license_scan_complete: false
+  VGS-API-001:
+    version: 1.0.0
+    classification: Mandatory Workspace Security Rule
+    default_enforcement: FAIL_CLOSED
+    rule_file: .agent/rules/VGS-API-001.md
+    docs_file: docs/security/VGS-API-001.md
+    ci_workflow: .github/workflows/security-gates.yml
+    status: ACTIVE_FEAT_BRANCH
 architecture:
   model: loopback-governance-plane
   transports:
