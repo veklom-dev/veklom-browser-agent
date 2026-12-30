@@ -1,0 +1,23 @@
+{
+  "schema": "veklom.n8n_side_by_side_proof.v1",
+  "timestamp": "2026-12-30T11:21:31.638Z",
+  "node_version": "v22.23.5",
+  "platform": "win32-x64",
+  "total_cases": 35,
+  "expected_valid": 6,
+  "expected_blocked": 29,
+  "legacy_n28_aug_2026": {
+    "valid_dispatched": 6,
+    "unsafe_dispatches_allowed": 29,
+    "receipt_chain_valid": false,
+    "elapsed_ms": 1.068
+  },
+  "vbridge_dec_2026": {
+    "valid_dispatched": 6,
+    "unsafe_dispatches_allowed": 0,
+    "adversarial_blocked": 29,
+    "receipt_count": 35,
+    "receipt_chain_valid": true,
+    "elapsed_ms": 2.747
+  }
+}
