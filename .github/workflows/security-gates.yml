@@ -28,4 +28,6 @@ jobs:
           bridge/test/api-gov-001-auth-failclosed.test.mjs
           bridge/test/openapi-parity.test.mjs
           bridge/test/api-gov-004-auth-parity.test.mjs
+          bridge/test/n8n-governance-adapter.test.mjs
+          bridge/test/n8n-conc-001.test.mjs
           bridge/test/bridge.test.mjs

@@ -54,6 +54,7 @@ jobs:
             bridge/test/openapi-parity.test.mjs `
             bridge/test/api-gov-004-auth-parity.test.mjs `
             bridge/test/n8n-governance-adapter.test.mjs `
+            bridge/test/n8n-conc-001.test.mjs `
             bridge/test/bridge.test.mjs `
             2>&1 | Tee-Object evidence/security-tests.tap
 
