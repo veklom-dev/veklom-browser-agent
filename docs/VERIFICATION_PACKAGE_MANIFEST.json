@@ -1,6 +1,6 @@
 {
   "schema": "veklom.verification_package_manifest.v1",
-  "timestamp": "2026-12-30T15:14:33.676496+00:00",
+  "timestamp": "2026-12-30T15:16:08.729381+00:00",
   "host": "win32-x64",
   "node": "v22.23.5",
   "artifacts": [
@@ -196,13 +196,13 @@
     },
     {
       "path": ".github/workflows/security-gates.yml",
-      "bytes": 597,
-      "sha256": "e3a29835fe4a5e23d4e873108ec46872e20f661a91acad18d2f3f88c0b9a323f"
+      "bytes": 763,
+      "sha256": "8f779df2c06bdb75eaeb8a09d29b6354327d0979410934afe7ca6cb97fe8712f"
     },
     {
       "path": ".github/workflows/vgs-api-001-security.yml",
-      "bytes": 3359,
-      "sha256": "17838b4c05f74c6ab0bbfb0c9d158b4ce7db9aed890cfb6828bd944677773b05"
+      "bytes": 3525,
+      "sha256": "c9dcfb4c2785013574977d39886da5907940cf31ee35d7c1359bb08b6ea8820f"
     },
     {
       "path": "bridge/src/receipt-bridge.mjs",

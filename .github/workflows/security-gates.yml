@@ -22,6 +22,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install pinned CLI for the offline version check
+        run: npm install --global --ignore-scripts --no-audit --no-fund @coinbase/coinbase-cli@0.0.15
+
       - name: Run VGS-API-001 security gates
         run: >
           node --test "bridge/test/*.test.mjs"
