@@ -28,7 +28,7 @@ test('API-GOV-004: every bearerAuth route in openapi.v1.json rejects unauthentic
         checked++;
       }
     }
-    assert.equal(checked, 21);
+    assert.equal(checked, 22);
   } finally {
     await env.cleanup();
   }

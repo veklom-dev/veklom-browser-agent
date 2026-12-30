@@ -24,5 +24,5 @@ test('OpenAPI parity: every canonical /v1/* route in server.mjs exists in docs/o
 
   assert.deepEqual(missingInSpec, [], `Missing in openapi.v1.json: ${missingInSpec.join(', ')}`);
   assert.deepEqual(extraInSpec, [], `Extra in openapi.v1.json: ${extraInSpec.join(', ')}`);
-  assert.equal(codeRoutes.size, 27);
+  assert.equal(codeRoutes.size, 28);
 });
