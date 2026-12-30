@@ -1,60 +1,225 @@
 ---
 trigger: always_on
-description: VGS-API-001 — Runtime Authority & API Contract Integrity for VEKLOM Browser Agent (vbridge)
+description: VGS-API-001 — Runtime Authority & API Contract Integrity (Mandatory Workspace Security Rule, FAIL_CLOSED)
 ---
 
-# VGS-API-001: Runtime Authority & API Contract Integrity
+# VGS-API-001
+## Runtime Authority & API Contract Integrity
 
-**Applies to:** `veklom-browser-agent` (`vbridge`, REST API, WebSocket, CLI, MCP stdio)  
-**Baseline:** `v1.3.3-clean-checkout-repro` (frozen tag `2844ea04db2aa535bb55667ba0c02568cd0b3335`)  
-**Enforcement Branch:** `feat/api-gov-001`
+Version: 1.0.0
+Owner: VEKLOM Inc.
+Classification: Mandatory Workspace Security Rule
+Default Enforcement: FAIL_CLOSED
 
-## 1. Runtime Authority Over Documentation
-OpenAPI declarations (`docs/openapi.v1.json`) describe the contract; they do not enforce it. Authority must be enforced deterministically in `server.mjs` and verified by live negative tests.
+### 1. PURPOSE
 
-## 2. Fail-Closed Authentication
-Any route requiring authentication (`bearerAuth`) MUST return HTTP `401` (or non-zero exit code for CLI) when credentials are missing, malformed, expired, or unreadable (including `EPERM` on `agent.token`). No silent fallback to unauthenticated execution is permitted.
+Ensure that every VEKLOM execution interface
+enforces its declared authentication, authorization,
+and execution policies.
 
-## 3. Canonical Route Parity
-Every canonical `/v1/*` route implemented in `bridge/src/server.mjs` must have an exact corresponding entry in `docs/openapi.v1.json` (currently `27/27`: `21` `bearerAuth`, `6` non-bearer). Missing or extra routes fail CI.
+Documentation is not evidence of enforcement.
 
-## 4. Non-Bearer Route Classification
-Every route declared with `"security": []` must be explicitly classified and audited to expose zero secrets, tokens, or PII:
-- `GET /v1/health` — Public liveness probe
-- `GET /v1/x402/pricing` — Public pricing schedule (`veklom.base.eth`)
-- `GET /v1/iso/status` — Non-sensitive local counters
-- `GET /v1/dashboard` — Static HTML shell
-- `POST /v1/pair` — Single-use pairing bootstrap
-- `GET /v1/google/callback` — OAuth callback requiring state validation
+CONNECTED != AUTHORIZED
+DISCOVERABLE != INVOCABLE
+EVIDENCE != PERMISSION
 
-## 5. Cross-Transport Authority Parity
-REST HTTP, WebSocket, CLI (`vbridge`), and MCP stdio must enforce identical role separation and fail-closed checks (including operator approval, policy denial, timeout, disconnect, and E-Stop HTTP `423`).
+### 2. SCOPE
 
-## 6. No Silent Drift
-Any change to route paths, HTTP methods, auth requirements, or error codes must update `docs/openapi.v1.json` and pass the security gate suite before merge.
+This rule applies to:
 
-## 7. Zero Mocks in Authority Tests
-Authentication, authorization, and fail-closed tests must execute against the real bridge server (`createBridge` / `makeEnv()`).
+- REST APIs
+- CLI commands
+- MCP JSON-RPC tools
+- WebSocket interfaces
+- Browser automation bridges
+- Native Windows execution interfaces
+- Internal service-to-service execution
+- Future agent execution transports
 
-## 8. Evidence Archival
-Preserve verbatim TAP/test logs and SHA-256 digests in `docs/` when updating baseline security claims.
+### 3. SOURCE OF TRUTH
 
-## 9. Frozen Baselines
-Never rewrite, force-push, or move frozen verification tags (`v1.3.3-clean-checkout-repro`).
+The runtime implementation is the source of truth
+for observed behavior.
 
-## 10. Secret & PII Hygiene
-Zero real API keys, private keys, tokens, or personal/business identifiers (e.g., CRA BN, street addresses) in tracked files. Synthetic fixtures must be clearly labeled.
+The approved security policy is the source of truth
+for intended behavior.
 
-## 11. Required CI Security Gate
-All pull requests and pushes touching `bridge/` or `docs/openapi.v1.json` must pass:
-```bash
-node --test bridge/test/api-gov-001-auth-failclosed.test.mjs bridge/test/openapi-parity.test.mjs bridge/test/api-gov-004-auth-parity.test.mjs bridge/test/bridge.test.mjs
-```
+OpenAPI, CLI documentation, MCP schemas, and
+other contracts MUST accurately describe the
+approved and implemented behavior.
 
-## 12. Required Final Report Format
-Every VGS-API-001 verification run must report:
-- Branch & Commit SHA
-- Exact command executed & exit code
-- Per-suite pass/fail/skip counts
-- Any non-bearer route changes
-- Frozen baseline tag status
+When they disagree:
+
+1. Identify the discrepancy.
+2. Determine the intended security policy.
+3. Correct the runtime or documentation.
+4. Execute regression tests.
+5. Preserve evidence.
+
+Never weaken a security requirement merely
+to make documentation match an insecure runtime.
+
+### 4. AUTHENTICATION REQUIREMENTS
+
+Every protected operation MUST reject:
+
+- Missing credentials
+- Invalid credentials
+- Expired credentials
+- Revoked credentials
+- Incorrectly scoped credentials
+
+Authentication failures MUST NOT trigger
+unauthenticated fallback execution.
+
+### 5. AUTHORIZATION REQUIREMENTS
+
+Authentication alone does not authorize execution.
+
+Every consequential operation MUST pass through
+the designated authority enforcement boundary.
+
+Authorization MUST account for:
+
+- Actor identity
+- Role and permissions
+- Requested operation
+- Resource scope
+- Policy constraints
+- E-Stop state
+- Required approvals
+- Credential validity
+
+Denied operations MUST produce zero
+consequential execution side effects.
+
+### 6. PUBLIC ENDPOINT POLICY
+
+Every endpoint without bearer authentication
+MUST have an explicit security classification.
+
+Permitted classifications include:
+
+- PUBLIC_INFORMATION
+- HEALTH_PROBE
+- LOCAL_DIAGNOSTIC
+- PAIRING_BOOTSTRAP
+- OAUTH_CALLBACK
+
+Public classification MUST be intentional,
+documented, reviewed, and tested.
+
+Public endpoints MUST NOT expose:
+
+- Authentication secrets
+- Access tokens
+- Private keys
+- Sensitive personal information
+- Unauthorized operational data
+- Privileged execution capabilities
+
+Bootstrap and callback endpoints MUST enforce
+their applicable alternative security controls.
+
+### 7. CONTRACT PARITY
+
+Every release MUST verify:
+
+- Runtime route inventory matches OpenAPI.
+- HTTP methods match declarations.
+- Authentication declarations match runtime.
+- Request schemas match runtime validation.
+- Response schemas match actual responses.
+- Error codes match documented behavior.
+- CLI and MCP execution authority is consistent
+  with REST authority.
+
+Route-name parity alone is insufficient.
+
+### 8. NEGATIVE SECURITY TESTING
+
+Tests MUST verify that unauthorized operations
+cannot reach the execution sink.
+
+Required negative cases:
+
+- Missing authentication
+- Invalid authentication
+- Insufficient permissions
+- E-Stop engaged
+- Policy denial
+- Approval timeout
+- Client disconnect
+- Audit persistence failure
+
+Additional cases MUST be added when new
+attack surfaces or failure modes are introduced.
+
+### 9. EVIDENCE REQUIREMENTS
+
+Every verification run MUST record:
+
+- Git commit SHA
+- Test command
+- Operating system
+- Runtime versions
+- Tests passed
+- Tests failed
+- Tests skipped
+- Exit code
+- Relevant security assertions
+- Evidence artifact hashes
+
+Skipped security tests MUST remain visible.
+
+A skipped test MUST NOT be reported as PASS.
+
+### 10. RELEASE GATE
+
+A release MUST be placed on HOLD when:
+
+- A protected endpoint unexpectedly allows
+  unauthenticated execution.
+- A denied operation produces consequential
+  side effects.
+- A documented security requirement is not
+  enforced.
+- Runtime and security contracts disagree.
+- Required security tests fail.
+- Evidence is missing or cannot be reproduced.
+
+Any exception MUST be documented, risk-assessed,
+time-bounded, and explicitly approved by the
+designated security authority.
+
+### 11. AI AGENT INSTRUCTIONS
+
+When modifying VEKLOM code:
+
+1. Discover affected execution interfaces.
+2. Identify the existing authority boundary.
+3. Preserve fail-closed behavior.
+4. Update contracts when behavior changes.
+5. Add positive and negative tests.
+6. Run applicable verification suites.
+7. Record exact results.
+8. Do not claim verification without execution.
+9. Do not invent benchmarks or compliance claims.
+10. Do not bypass security controls to make tests pass.
+
+### 12. REQUIRED FINAL REPORT
+
+Every security-relevant change MUST conclude with:
+
+Rule: VGS-API-001
+Commit: <SHA>
+Interfaces affected: <list>
+Runtime verification: PASS | FAIL | NOT_RUN
+Contract parity: PASS | FAIL | NOT_RUN
+Authorization parity: PASS | FAIL | NOT_RUN
+Negative tests: PASS | FAIL | NOT_RUN
+Skipped tests: <count and reason>
+Evidence: <artifact paths>
+Release decision: KEEP | REVISE | HOLD
+
+END OF RULE
