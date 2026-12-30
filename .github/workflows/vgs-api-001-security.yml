@@ -85,11 +85,11 @@ jobs:
         if: always()
         shell: pwsh
         run: |
-          Get-ChildItem evidence -File |
+          $hashes = Get-ChildItem evidence -File |
+            Where-Object { $_.Name -ne 'SHA256SUMS.json' } |
             Get-FileHash -Algorithm SHA256 |
-            Select-Object Path, Hash |
-            ConvertTo-Json |
-            Out-File evidence/SHA256SUMS.json
+            Select-Object Path, Hash
+          $hashes | ConvertTo-Json | Out-File evidence/SHA256SUMS.json
 
       - name: Upload verification evidence
         if: always()
