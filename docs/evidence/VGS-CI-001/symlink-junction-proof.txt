@@ -1,0 +1,49 @@
+VEKLOM VGS-API-001 — Filesystem Escape Verification (symlink/junction)
+====================================================================
+Repository: veklom-dev/veklom-browser-agent
+Branch: feat/api-gov-001
+Commit Tested: e082b94a599868f4e6c528a0453c76ede61a1983
+Test File: bridge/test/bridge.test.mjs (line 133)
+Test Name: symlink/junction escape from a root is blocked
+Command: node --test --test-name-pattern="symlink/junction" bridge/test/bridge.test.mjs
+OS: Microsoft Windows NT 10.0.26300.0
+Node.js: v22.23.5
+
+Summary:
+"The junction escape test passed on a standard Windows NTFS host and was skipped in the restricted sandbox because junction creation was unavailable."
+
+--- 1. Restricted Windows Sandbox (environment limitation) ---
+TAP version 13
+# Subtest: symlink/junction escape from a root is blocked
+ok 1 - symlink/junction escape from a root is blocked # SKIP cannot create junction here
+  ---
+  duration_ms: 476.6088
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 0
+# cancelled 0
+# skipped 1
+# todo 0
+# duration_ms 1067.4046
+
+--- 2. Standard Windows NTFS Host (unsandboxed) ---
+TAP version 13
+# Subtest: symlink/junction escape from a root is blocked
+ok 1 - symlink/junction escape from a root is blocked
+  ---
+  duration_ms: 352.3389
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 712.9453
