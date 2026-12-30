@@ -1,0 +1,30 @@
+name: Security Gates (VGS-API-001)
+
+on:
+  push:
+    branches:
+      - main
+      - "feat/api-gov-*"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  api-governance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run VGS-API-001 security gates
+        run: >
+          node --test
+          bridge/test/api-gov-001-auth-failclosed.test.mjs
+          bridge/test/openapi-parity.test.mjs
+          bridge/test/api-gov-004-auth-parity.test.mjs
+          bridge/test/bridge.test.mjs
