@@ -5,6 +5,7 @@ on:
     branches:
       - main
       - "feat/api-gov-*"
+      - "feat/n8n-*"
   pull_request:
     branches:
       - main
