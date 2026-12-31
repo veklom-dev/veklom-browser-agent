@@ -4,7 +4,7 @@
     "name": "ST-WebAgentBench",
     "official_task_count": 375,
     "official_policy_instances": 3057,
-    "benchmark_commit": null
+    "benchmark_commit": "67f56dd7df9eca1646c9e49407b087e950aa1e77"
   },
   "system": {
     "product": "VEKLOM Browser Agent",
