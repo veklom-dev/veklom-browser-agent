@@ -2,6 +2,8 @@
 // Enforces fail-closed read/write separation, --dry-run pre-checks, x402 max_amount ceilings,
 // and zero-secret stdio MCP launcher configuration for @coinbase/coinbase-cli.
 
+import { existsSync } from 'node:fs';
+import { delimiter, isAbsolute, join } from 'node:path';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
@@ -103,11 +105,22 @@ export async function runCoinbaseCli(args, { approved = false, maxAtomicUsdc = D
     throw new Error(`APPROVAL_REQUIRED: "${cls.command}" is a state-changing Coinbase action. Run with --dry-run first or supply human approval.`);
   }
 
-  const bin = process.platform === 'win32' ? 'coinbase.cmd' : 'coinbase';
-  const { stdout, stderr } = await execFileAsync(bin, args, {
+  // Launch the npm entry point directly. Windows .cmd shims require a shell.
+  let bin = 'coinbase';
+  let argv = args;
+  if (process.platform === 'win32') {
+    const prefix = (process.env.PATH || '').split(delimiter).find(dir =>
+      isAbsolute(dir) && existsSync(join(dir, 'coinbase.cmd')));
+    if (!prefix) throw new Error('Coinbase npm CLI missing from PATH');
+    const entry = join(prefix, 'node_modules', '@coinbase', 'coinbase-cli', 'dist', 'index.js');
+    if (!existsSync(entry)) throw new Error('Coinbase npm entry point unavailable');
+    bin = process.execPath;
+    argv = [entry, ...args];
+  }
+  const { stdout, stderr } = await execFileAsync(bin, argv, {
     timeout: timeoutMs,
     windowsHide: true,
-    shell: process.platform === 'win32',
+    shell: false,
   });
   return {
     ok: true,
