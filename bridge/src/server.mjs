@@ -35,6 +35,7 @@ export async function createBridge(opts = {}) {
   const store = new Store(home).init();
   const audit = new AuditLog(home).init();
   const n8nAdapter = new FileLockedN8nAdapter(path.join(home, 'n8n-state'));
+  const cappo = opts.cappo ? new (await import('./cappo-route.mjs')).CappoRoute(n8nAdapter,opts.cappo) : null;
   const host = '127.0.0.1';
   let cfg = store.config();
   if (opts.extensionId) cfg.extensionId = opts.extensionId;
@@ -589,9 +590,8 @@ export async function createBridge(opts = {}) {
       }
       if (route === 'POST /v1/n8n/execute') {
         const body = await readJson(req, 16384);
-        const rawBody = typeof body?.rawBody === 'string' ? body.rawBody : JSON.stringify(body?.payload ?? null);
-        const claims = body?.claims && typeof body.claims === 'object' ? body.claims : {};
-        const out = n8nAdapter.execute(rawBody, claims);
+        if (!cappo) return send(res,503,{ok:false,verdict:'CAPPO_REQUIRED'},corsHeaders);
+        const out = await cappo.execute(body);
         return send(res, out.status, { ok: out.status === 200, ...out }, corsHeaders);
       }
       if (route === 'POST /v1/tapa/evaluate' || route === 'POST /api/tapa/evaluate') {
@@ -904,6 +904,7 @@ export async function createBridge(opts = {}) {
     get paths() { return paths; },
     callTool,
     async start() {
+      await cappo?.recover();
       await new Promise((resolve, reject) => {
         server.once('error', reject);
         server.listen(opts.port ?? getCfg().port, host, resolve);
@@ -919,6 +920,7 @@ export async function createBridge(opts = {}) {
       const closed = new Promise((r) => server.close(r));
       server.closeAllConnections?.();
       await closed;
+      cappo?.db.close();
     },
   };
 }
