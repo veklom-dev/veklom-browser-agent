@@ -49,10 +49,11 @@ export class FileLockedN8nAdapter {
     while (fd === null) {
       try {
         fd = openSync(this.lockPath, 'wx');
-        writeFileSync(fd, JSON.stringify({ pid: process.pid, ts: Date.now() }) + '\n');
-        fsyncSync(fd);
       } catch (err) {
-        if (err && err.code === 'EEXIST') {
+        // A Windows lock pending deletion can report access denied instead
+        // of EEXIST. Only retry acquisition. Never remove another owner's lock.
+        const busy = process.platform === 'win32' && ['EPERM', 'EACCES', 'EBUSY'].includes(err?.code);
+        if (err?.code === 'EEXIST' || busy) {
           if (Date.now() > deadline) {
             return { locked: false };
           }
@@ -63,6 +64,8 @@ export class FileLockedN8nAdapter {
       }
     }
     try {
+      writeFileSync(fd, JSON.stringify({ pid: process.pid, ts: Date.now() }) + '\n');
+      fsyncSync(fd);
       return { locked: true, value: fn() };
     } finally {
       try { closeSync(fd); } catch { /* ignore */ }
