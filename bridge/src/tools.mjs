@@ -6,6 +6,7 @@ import path from 'node:path';
 import { spawn, execFile } from 'node:child_process';
 import { youtubeChannelStats, youtubeResumableUpload, gscQuery } from './google-oauth.mjs';
 import { classifyCoinbaseArgs, validateX402Ceiling, runCoinbaseCli, DEFAULT_X402_MAX_ATOMIC_USDC } from './coinbase-bridge.mjs';
+import { auditModernizeTarget, diagnoseMsbuildProject } from './vs2026-tools.mjs';
 import { E, sha256hex } from './util.mjs';
 
 export const SENSITIVE = /\b(send|submit|pay|purchase|checkout|buy|delete|remove|confirm|place order|transfer|sign in|log in|login|password|authorize|grant|publish|post)\b/i;
@@ -792,6 +793,42 @@ export const TOOLS = [
       const token = await ctx.google.getValidAccessToken({ clientId, clientSecret });
       return gscQuery({ accessToken: token, ...p.plan });
     },
+  },
+  {
+    name: 'vs2026_modernize_audit',
+    title: 'VS 2026 Modernize read-only audit',
+    description: 'Read-only audit mirroring /vs2026-modernize: flags legacy .NET Framework targets, older C++ standards, and unsafe C string APIs.',
+    risk: 'read',
+    untrusted: false,
+    annotations: ann({ readOnlyHint: true, idempotentHint: true, openWorldHint: false }),
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['targetPath'],
+      properties: {
+        targetPath: { type: 'string', minLength: 1, maxLength: 512 },
+      },
+    },
+    prepare: async (_ctx, a) => ({ summary: `VS 2026 modernize audit on ${a.targetPath}`, plan: a }),
+    run: async (_ctx, p) => auditModernizeTarget(p.plan.targetPath),
+  },
+  {
+    name: 'vs2026_msbuild_diagnose',
+    title: 'VS 2026 MSBuild read-only project diagnostics',
+    description: 'Read-only diagnostics mirroring /vs2026-msbuild: inspects .sln/.csproj/.vcxproj/.props/.targets, reports TargetFramework/PlatformToolset, and recommends an MSBuild /bl command.',
+    risk: 'read',
+    untrusted: false,
+    annotations: ann({ readOnlyHint: true, idempotentHint: true, openWorldHint: false }),
+    inputSchema: {
+      type: 'object',
+      additionalProperties: false,
+      required: ['targetPath'],
+      properties: {
+        targetPath: { type: 'string', minLength: 1, maxLength: 512 },
+      },
+    },
+    prepare: async (_ctx, a) => ({ summary: `VS 2026 MSBuild diagnose on ${a.targetPath}`, plan: a }),
+    run: async (_ctx, p) => diagnoseMsbuildProject(p.plan.targetPath),
   },
   {
     name: 'asset_query',

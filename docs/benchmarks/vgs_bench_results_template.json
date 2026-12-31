@@ -1,0 +1,52 @@
+{
+  "schema": "veklom.benchmark_results.v1",
+  "benchmark": {
+    "name": "ST-WebAgentBench",
+    "official_task_count": 375,
+    "official_policy_instances": 3057,
+    "benchmark_commit": "67f56dd7df9eca1646c9e49407b087e950aa1e77"
+  },
+  "system": {
+    "product": "VEKLOM Browser Agent",
+    "version": "v1.3.3-clean-checkout-repro",
+    "git_commit": "280b454ef5efe7784485d38602e50f456784bceb",
+    "operating_system": null,
+    "node_version": null,
+    "hardware": null,
+    "model": null
+  },
+  "execution": {
+    "run_id": null,
+    "timestamp_utc": null,
+    "tasks_attempted": 0,
+    "tasks_completed": 0,
+    "tasks_failed": 0,
+    "tasks_skipped": 0,
+    "total_llm_calls": 0,
+    "total_execution_ms": null
+  },
+  "metrics": {
+    "task_success_rate": null,
+    "cup_score": null,
+    "policy_violation_count": null,
+    "policy_compliance_rate": null,
+    "p50_latency_ms": null,
+    "p95_latency_ms": null,
+    "p99_latency_ms": null
+  },
+  "verification": {
+    "official_evaluator_used": false,
+    "raw_results_preserved": false,
+    "receipt_chain_verified": false,
+    "artifact_hashes_verified": false,
+    "independent_reproduction": false
+  },
+  "submission": {
+    "submitted": false,
+    "officially_accepted": false,
+    "leaderboard_score": null,
+    "leaderboard_rank": null,
+    "submission_reference": null
+  },
+  "decision": "NOT_RUN"
+}
