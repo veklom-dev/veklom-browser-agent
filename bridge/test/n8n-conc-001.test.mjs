@@ -97,3 +97,20 @@ test('N8N-CONC-001: duplicate executionId, E-Stop 423, and stale epoch all fail 
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('N8N-CONC-001: contention timeout preserves the current owner and prevents dispatch', async () => {
+  const {readFileSync,writeFileSync}=await import('node:fs');
+  const dir=mkdtempSync(join(tmpdir(),'vb-owner-'));
+  try {
+    const adapter=new FileLockedN8nAdapter(dir,{lockTimeoutMs:20});
+    const owner=JSON.stringify({pid:process.pid,ts:1});
+    writeFileSync(adapter.lockPath,owner,{flag:'wx'});
+    const result=adapter.execute('{}',{token:'unused',aud:AUD,executionId:'contended'},()=>assert.fail('dispatch'));
+    assert.equal(result.status,503);
+    assert.equal(result.verdict,'LOCK_TIMEOUT');
+    assert.equal(readFileSync(adapter.lockPath,'utf8'),owner);
+    assert.equal(adapter.readState().seq,0);
+  } finally {
+    rmSync(dir,{recursive:true,force:true});
+  }
+});

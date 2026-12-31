@@ -57,7 +57,7 @@ export class FileLockedN8nAdapter {
           if (Date.now() > deadline) {
             return { locked: false };
           }
-          sleepMs(5);
+          sleepMs(5 + process.pid % 17);
           continue;
         }
         throw err;
@@ -68,8 +68,24 @@ export class FileLockedN8nAdapter {
       fsyncSync(fd);
       return { locked: true, value: fn() };
     } finally {
-      try { closeSync(fd); } catch { /* ignore */ }
-      try { unlinkSync(this.lockPath); } catch { /* ignore */ }
+      // Keep our exclusive-create handle until release. Windows may briefly
+      // deny deletion while another reader has the file open. Never retry
+      // after a successful unlink, or silently abandon a lock we own.
+      try {
+        const until = Date.now() + Math.min(this.lockTimeoutMs, 1000);
+        for (;;) {
+          try {
+            unlinkSync(this.lockPath);
+            break;
+          } catch (err) {
+            if (process.platform !== 'win32' || !['EPERM','EACCES','EBUSY'].includes(err.code) ||
+                Date.now() >= until) throw err;
+            sleepMs(10);
+          }
+        }
+      } finally {
+        closeSync(fd);
+      }
     }
   }
 
