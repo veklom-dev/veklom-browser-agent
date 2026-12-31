@@ -6,6 +6,7 @@ on:
       - main
       - "feat/api-gov-*"
       - "feat/n8n-*"
+      - recovery/cappo-http-main
   pull_request:
     branches:
       - main
@@ -22,12 +23,9 @@ jobs:
         with:
           node-version: "22"
 
+      - name: Install pinned CLI for the offline version check
+        run: npm install --global --ignore-scripts --no-audit --no-fund @coinbase/coinbase-cli@0.0.15
+
       - name: Run VGS-API-001 security gates
         run: >
-          node --test
-          bridge/test/api-gov-001-auth-failclosed.test.mjs
-          bridge/test/openapi-parity.test.mjs
-          bridge/test/api-gov-004-auth-parity.test.mjs
-          bridge/test/n8n-governance-adapter.test.mjs
-          bridge/test/n8n-conc-001.test.mjs
-          bridge/test/bridge.test.mjs
+          node --test "bridge/test/*.test.mjs"
