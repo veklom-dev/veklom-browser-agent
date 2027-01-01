@@ -1,0 +1,150 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { spawn } from 'node:child_process';
+import {
+  openFenceDb,
+  initResource,
+  issueAuthority,
+  revokeAuthority,
+  advanceEpoch,
+  attemptFencedCommit,
+  verifyDbOracle,
+} from '../src/vepf-fence-002-db.mjs';
+
+const MODULE_URL = new URL('../src/vepf-fence-002-db.mjs', import.meta.url).href;
+
+function spawnCommitWorker(dbPath, req) {
+  return new Promise((resolve, reject) => {
+    const code = `
+      import { openFenceDb, attemptFencedCommit } from ${JSON.stringify(MODULE_URL)};
+      const db = openFenceDb(${JSON.stringify(dbPath)}, { initSchema: false });
+      const out = attemptFencedCommit(db, ${JSON.stringify(req)});
+      db.close();
+      process.stdout.write(JSON.stringify(out));
+    `;
+    const child = spawn(process.execPath, ['--input-type=module', '-e', code], { stdio: ['ignore', 'pipe', 'pipe'] });
+    let stdout = '';
+    let stderr = '';
+    child.stdout.on('data', (d) => { stdout += d; });
+    child.stderr.on('data', (d) => { stderr += d; });
+    child.on('error', reject);
+    child.on('close', (exitCode) => {
+      if (exitCode !== 0) return reject(new Error(`worker exit ${exitCode}: ${stderr}`));
+      resolve(JSON.parse(stdout));
+    });
+  });
+}
+
+test('VEPF-FENCE-002: authorized commit, duplicate replay, wrong holder, stale token, revoked, epoch cutover, rollback', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'vklm-fence002-'));
+  const dbPath = join(dir, 'fence.sqlite');
+  const db = openFenceDb(dbPath);
+  try {
+    initResource(db, 'res-1');
+    const a1 = issueAuthority(db, { authorityId: 'auth-1', resourceId: 'res-1', holderId: 'w1' });
+
+    // Valid commit
+    const ok = attemptFencedCommit(db, {
+      resourceId: 'res-1', authorityId: a1.authorityId, holderId: 'w1',
+      epoch: a1.epoch, fencingToken: a1.fencingToken, nonce: 'n1', payload: { amount: 10 },
+    });
+    assert.equal(ok.status, 200);
+
+    // Duplicate replay (F-04 / F-08)
+    const dup = attemptFencedCommit(db, {
+      resourceId: 'res-1', authorityId: a1.authorityId, holderId: 'w1',
+      epoch: a1.epoch, fencingToken: a1.fencingToken, nonce: 'n1', payload: { amount: 10 },
+    });
+    assert.equal(dup.status, 409);
+    assert.equal(dup.code, 'DUPLICATE_NONCE');
+
+    // Wrong holder (F-02)
+    const wrong = attemptFencedCommit(db, {
+      resourceId: 'res-1', authorityId: a1.authorityId, holderId: 'evil',
+      epoch: a1.epoch, fencingToken: a1.fencingToken, nonce: 'n2', payload: { amount: 99 },
+    });
+    assert.equal(wrong.status, 403);
+
+    // New authority advances high_water_token -> old token rejected (F-03)
+    const a2 = issueAuthority(db, { authorityId: 'auth-2', resourceId: 'res-1', holderId: 'w2' });
+    const staleTok = attemptFencedCommit(db, {
+      resourceId: 'res-1', authorityId: a1.authorityId, holderId: 'w1',
+      epoch: a1.epoch, fencingToken: a1.fencingToken, nonce: 'n3', payload: { amount: 5 },
+    });
+    assert.equal(staleTok.status, 409);
+    assert.equal(staleTok.code, 'STALE_FENCING_TOKEN');
+
+    // Forced transaction rollback leaves zero false receipt (F-05)
+    const rb = attemptFencedCommit(db, {
+      resourceId: 'res-1', authorityId: a2.authorityId, holderId: 'w2',
+      epoch: a2.epoch, fencingToken: a2.fencingToken, nonce: 'n-rb', payload: { amount: 7 }, forceRollback: true,
+    });
+    assert.equal(rb.status, 500);
+    assert.equal(rb.code, 'ROLLED_BACK');
+
+    // Revoked authority denied (F-02)
+    revokeAuthority(db, a2.authorityId);
+    const rev = attemptFencedCommit(db, {
+      resourceId: 'res-1', authorityId: a2.authorityId, holderId: 'w2',
+      epoch: a2.epoch, fencingToken: a2.fencingToken, nonce: 'n4', payload: { amount: 1 },
+    });
+    assert.equal(rev.status, 403);
+    assert.equal(rev.code, 'AUTHORITY_REVOKED');
+
+    // Epoch cutover rejects old epoch (F-03)
+    advanceEpoch(db, 'res-1');
+    const a3 = issueAuthority(db, { authorityId: 'auth-3', resourceId: 'res-1', holderId: 'w3' });
+    const oldEp = attemptFencedCommit(db, {
+      resourceId: 'res-1', authorityId: a3.authorityId, holderId: 'w3',
+      epoch: 1, fencingToken: a3.fencingToken, nonce: 'n5', payload: { amount: 1 },
+    });
+    assert.equal(oldEp.status, 409);
+    assert.equal(oldEp.code, 'STALE_EPOCH');
+
+    const oracle = verifyDbOracle(db, 'res-1');
+    assert.equal(oracle.valid, true);
+    assert.equal(oracle.commitCount, 1);
+  } finally {
+    db.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('VEPF-FENCE-002: 24 concurrent OS processes racing on identical nonce -> exactly 1 commit, 23 rejected, oracle valid', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'vklm-fence002-race-'));
+  const dbPath = join(dir, 'fence.sqlite');
+  const db = openFenceDb(dbPath);
+  try {
+    initResource(db, 'res-race');
+    const auth = issueAuthority(db, { authorityId: 'auth-race', resourceId: 'res-race', holderId: 'w-race' });
+    db.close();
+
+    const results = await Promise.all(
+      Array.from({ length: 24 }, (_, i) =>
+        spawnCommitWorker(dbPath, {
+          resourceId: 'res-race',
+          authorityId: auth.authorityId,
+          holderId: 'w-race',
+          epoch: auth.epoch,
+          fencingToken: auth.fencingToken,
+          nonce: 'shared-race-nonce',
+          payload: { worker: i },
+        })
+      )
+    );
+
+    assert.equal(results.filter((r) => r.status === 200).length, 1);
+    assert.equal(results.filter((r) => r.status === 409).length, 23);
+
+    const checkDb = openFenceDb(dbPath);
+    const oracle = verifyDbOracle(checkDb, 'res-race');
+    checkDb.close();
+    assert.equal(oracle.valid, true);
+    assert.equal(oracle.commitCount, 1);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
