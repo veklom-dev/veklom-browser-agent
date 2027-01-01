@@ -39,10 +39,10 @@ function runTransferredRule(frames) {
       abstained += 1;
       return null;
     }
-    const key = createHash('sha256').update(f).digest('hex');
-    if (memo.has(key)) return memo.get(key);
+    // Exact UTF-16 string identity prevents UTF-8 lone-surrogate aliasing (\uD800, \uD801, \uFFFD).
+    if (memo.has(f)) return memo.get(f);
     const val = expensivePureTransform(f);
-    memo.set(key, val);
+    memo.set(f, val);
     return val;
   });
   return { out, abstained, ms: performance.now() - t0 };
@@ -83,4 +83,12 @@ test('VEPF-XFER-002: abstains cleanly on invalid/missing inputs without fabricat
   assert.equal(xfer.out[2], null);
   assert.equal(xfer.out[3], null);
   assert.equal(xfer.out[0], xfer.out[4]);
+});
+
+test('VEPF-XFER-002: Unicode lone-surrogate regression (U+D800, U+D801, U+FFFD stay distinct)', () => {
+  const inputs = ['\uD800', '\uD801', '\uFFFD'];
+  const base = runNaive(inputs);
+  const xfer = runTransferredRule(inputs);
+  assert.deepEqual(xfer.out, base.out);
+  assert.equal(new Set(xfer.out).size, 3);
 });

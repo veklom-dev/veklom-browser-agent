@@ -53,13 +53,30 @@ test('VEPF-FENCE-002: authorized commit, duplicate replay, wrong holder, stale t
     });
     assert.equal(ok.status, 200);
 
-    // Duplicate replay (F-04 / F-08)
+    // Duplicate replay (F-04 / F-08) with exact payload
     const dup = attemptFencedCommit(db, {
       resourceId: 'res-1', authorityId: a1.authorityId, holderId: 'w1',
       epoch: a1.epoch, fencingToken: a1.fencingToken, nonce: 'n1', payload: { amount: 10 },
     });
     assert.equal(dup.status, 409);
     assert.equal(dup.code, 'DUPLICATE_NONCE');
+
+    // Conflicting payload with same nonce (F-04 / F-08)
+    const conflict = attemptFencedCommit(db, {
+      resourceId: 'res-1', authorityId: a1.authorityId, holderId: 'w1',
+      epoch: a1.epoch, fencingToken: a1.fencingToken, nonce: 'n1', payload: { amount: 999 },
+    });
+    assert.equal(conflict.status, 409);
+    assert.equal(conflict.code, 'IDEMPOTENCY_CONFLICT');
+
+    // Unknown authority cannot probe existing nonce receipt (F-02)
+    const probe = attemptFencedCommit(db, {
+      resourceId: 'res-1', authorityId: 'unknown-auth', holderId: 'evil',
+      epoch: a1.epoch, fencingToken: a1.fencingToken, nonce: 'n1', payload: { amount: 10 },
+    });
+    assert.equal(probe.status, 403);
+    assert.equal(probe.code, 'INVALID_AUTHORITY');
+    assert.equal(probe.existingEntryHash, undefined);
 
     // Wrong holder (F-02)
     const wrong = attemptFencedCommit(db, {
@@ -107,6 +124,12 @@ test('VEPF-FENCE-002: authorized commit, duplicate replay, wrong holder, stale t
     const oracle = verifyDbOracle(db, 'res-1');
     assert.equal(oracle.valid, true);
     assert.equal(oracle.commitCount, 1);
+
+    // Mutating committed authority_id MUST invalidate verifyDbOracle()
+    db.prepare('UPDATE commits SET authority_id = ? WHERE nonce = ?').run(a2.authorityId, 'n1');
+    const tamperedOracle = verifyDbOracle(db, 'res-1');
+    assert.equal(tamperedOracle.valid, false);
+    assert.equal(tamperedOracle.reason, 'HASH_MISMATCH_AT_0');
   } finally {
     db.close();
     rmSync(dir, { recursive: true, force: true });

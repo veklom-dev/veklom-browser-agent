@@ -105,14 +105,8 @@ export function attemptFencedCommit(db, { resourceId, authorityId, holderId, epo
       return { ok: false, status: 404, code: 'RESOURCE_NOT_FOUND' };
     }
 
-    // F-08: Idempotent check for lost-ack duplicate nonce.
-    const existing = db.prepare('SELECT * FROM commits WHERE resource_id = ? AND nonce = ?').get(resourceId, nonce);
-    if (existing) {
-      db.exec('ROLLBACK');
-      return { ok: false, status: 409, code: 'DUPLICATE_NONCE', existingEntryHash: existing.entry_hash };
-    }
-
-    // F-02: Valid, non-revoked authority matching holder & resource.
+    // F-02: Valid, non-revoked authority matching holder & resource (checked BEFORE nonce lookup
+    // so unauthorized callers cannot probe/disclose existing receipts).
     const auth = db.prepare('SELECT * FROM authorities WHERE authority_id = ?').get(authorityId);
     if (!auth || auth.resource_id !== resourceId || auth.holder_id !== holderId) {
       db.exec('ROLLBACK');
@@ -121,6 +115,16 @@ export function attemptFencedCommit(db, { resourceId, authorityId, holderId, epo
     if (auth.revoked !== 0) {
       db.exec('ROLLBACK');
       return { ok: false, status: 403, code: 'AUTHORITY_REVOKED' };
+    }
+
+    // F-04 / F-08: Idempotent check for lost-ack duplicate nonce WITH payload conflict detection.
+    const existing = db.prepare('SELECT * FROM commits WHERE resource_id = ? AND nonce = ?').get(resourceId, nonce);
+    if (existing) {
+      db.exec('ROLLBACK');
+      if (existing.payload_hash !== payloadHash) {
+        return { ok: false, status: 409, code: 'IDEMPOTENCY_CONFLICT' };
+      }
+      return { ok: false, status: 409, code: 'DUPLICATE_NONCE', existingEntryHash: existing.entry_hash };
     }
 
     // F-03: Epoch & strict monotonic fencing token enforced at storage boundary.
@@ -133,10 +137,10 @@ export function attemptFencedCommit(db, { resourceId, authorityId, holderId, epo
       return { ok: false, status: 409, code: 'STALE_FENCING_TOKEN' };
     }
 
-    // F-05: State mutation + evidence receipt in ONE atomic transaction.
+    // F-05: State mutation + evidence receipt bound to authorityId + holderId in ONE atomic transaction.
     const nextVersion = res.version + 1;
     const entryHash = createHash('sha256')
-      .update(JSON.stringify({ resourceId, nextVersion, nonce, payloadHash, prev: res.head_hash, fencingToken, epoch }))
+      .update(JSON.stringify({ resourceId, nextVersion, nonce, payloadHash, prev: res.head_hash, authorityId, holderId, fencingToken, epoch }))
       .digest('hex');
 
     db.prepare('UPDATE resources SET version = ?, head_hash = ? WHERE resource_id = ?').run(nextVersion, entryHash, resourceId);
@@ -168,6 +172,8 @@ export function verifyDbOracle(db, resourceId) {
   for (let i = 0; i < rows.length; i += 1) {
     const r = rows[i];
     if (r.prev_hash !== prev) return { valid: false, reason: `BROKEN_CHAIN_AT_${i}` };
+    const authRow = db.prepare('SELECT holder_id FROM authorities WHERE authority_id = ?').get(r.authority_id);
+    if (!authRow) return { valid: false, reason: `MISSING_AUTHORITY_AT_${i}` };
     const expected = createHash('sha256')
       .update(JSON.stringify({
         resourceId,
@@ -175,6 +181,8 @@ export function verifyDbOracle(db, resourceId) {
         nonce: r.nonce,
         payloadHash: r.payload_hash,
         prev,
+        authorityId: r.authority_id,
+        holderId: authRow.holder_id,
         fencingToken: r.fencing_token,
         epoch: r.epoch,
       }))
