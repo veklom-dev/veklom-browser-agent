@@ -1,0 +1,24 @@
+{
+  "schema": "veklom.four_plane_fence_proof.v1",
+  "timestamp": "2027-01-01T01:58:06.031Z",
+  "node_version": "v22.23.5",
+  "platform": "win32-x64",
+  "scope": "In-process Node.js 4-plane fence model (NOT Ring-0 mprotect/TLB shootdown or real Postgres TCP).",
+  "total_requests": 2000,
+  "baseline_unguarded": {
+    "malicious_accepted": 933,
+    "breach_rate_pct": 46.65,
+    "double_commits": 633
+  },
+  "guarded_4plane_fence": {
+    "malicious_accepted": 0,
+    "breach_rate_pct": 0,
+    "double_commits": 0,
+    "rejected_count": 1089,
+    "committed_count": 911,
+    "p50_ms": 0.0006,
+    "p95_ms": 0.0112,
+    "p99_ms": 0.051,
+    "within_5ms_budget": true
+  }
+}

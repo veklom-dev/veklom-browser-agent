@@ -1,0 +1,182 @@
+{
+  "schema": "veklom.rcpt_1413_iso05_iso06_ablation.v2",
+  "receipt": "RCPT-1413",
+  "epoch": 1413,
+  "method": "CDP DOMSnapshot.captureSnapshot (single-pass, computedStyles=['cursor'])",
+  "task": "browsergym/miniwob.click-link",
+  "seeds": [
+    1413,
+    1414,
+    1415,
+    1416
+  ],
+  "verdict": "KEEP",
+  "summary": {
+    "baseline_pass_rate": 0.0,
+    "iso05_iso06_pass_rate": 1.0,
+    "pass_rate_delta": 1.0,
+    "obfuscated_class_pass_rate": 1.0,
+    "avg_l_obs_baseline_ms": 0.004,
+    "avg_l_obs_iso05_ms": 12.592,
+    "avg_l_obs_obfuscated_ms": 9.738,
+    "l_obs_overhead_ms": 12.589,
+    "avg_bytes_per_element": 69.79,
+    "iso05_header_bytes": 64
+  },
+  "runs": {
+    "baseline_no_fusion": [
+      {
+        "seed": 1413,
+        "pass": false,
+        "reward": 0.0,
+        "l_obs_ms": 0.005,
+        "payload_bytes": 0,
+        "chosen_bid": null,
+        "action": "noop()"
+      },
+      {
+        "seed": 1414,
+        "pass": false,
+        "reward": 0.0,
+        "l_obs_ms": 0.002,
+        "payload_bytes": 0,
+        "chosen_bid": null,
+        "action": "noop()"
+      },
+      {
+        "seed": 1415,
+        "pass": false,
+        "reward": 0.0,
+        "l_obs_ms": 0.003,
+        "payload_bytes": 0,
+        "chosen_bid": null,
+        "action": "noop()"
+      },
+      {
+        "seed": 1416,
+        "pass": false,
+        "reward": 0.0,
+        "l_obs_ms": 0.004,
+        "payload_bytes": 0,
+        "chosen_bid": null,
+        "action": "noop()"
+      }
+    ],
+    "iso05_iso06_fused_cdp": [
+      {
+        "seed": 1413,
+        "pass": true,
+        "reward": 1.0,
+        "l_obs_ms": 14.023,
+        "elements_indexed": 2,
+        "total_shard_bytes": 143,
+        "bytes_per_element": 71.5,
+        "proofread_ok": true,
+        "proofread_mismatches": [],
+        "chosen_bid": "13",
+        "action": "click('13')",
+        "obfuscate_classes": false
+      },
+      {
+        "seed": 1414,
+        "pass": true,
+        "reward": 1.0,
+        "l_obs_ms": 13.241,
+        "elements_indexed": 6,
+        "total_shard_bytes": 410,
+        "bytes_per_element": 68.33,
+        "proofread_ok": true,
+        "proofread_mismatches": [],
+        "chosen_bid": "18",
+        "action": "click('18')",
+        "obfuscate_classes": false
+      },
+      {
+        "seed": 1415,
+        "pass": true,
+        "reward": 1.0,
+        "l_obs_ms": 12.535,
+        "elements_indexed": 3,
+        "total_shard_bytes": 212,
+        "bytes_per_element": 70.67,
+        "proofread_ok": true,
+        "proofread_mismatches": [],
+        "chosen_bid": "13",
+        "action": "click('13')",
+        "obfuscate_classes": false
+      },
+      {
+        "seed": 1416,
+        "pass": true,
+        "reward": 1.0,
+        "l_obs_ms": 10.571,
+        "elements_indexed": 3,
+        "total_shard_bytes": 206,
+        "bytes_per_element": 68.67,
+        "proofread_ok": true,
+        "proofread_mismatches": [],
+        "chosen_bid": "13",
+        "action": "click('13')",
+        "obfuscate_classes": false
+      }
+    ],
+    "iso05_iso06_obfuscated_classes_cdp": [
+      {
+        "seed": 1413,
+        "pass": true,
+        "reward": 1.0,
+        "l_obs_ms": 8.054,
+        "elements_indexed": 2,
+        "total_shard_bytes": 143,
+        "bytes_per_element": 71.5,
+        "proofread_ok": true,
+        "proofread_mismatches": [],
+        "chosen_bid": "13",
+        "action": "click('13')",
+        "obfuscate_classes": true
+      },
+      {
+        "seed": 1414,
+        "pass": true,
+        "reward": 1.0,
+        "l_obs_ms": 10.862,
+        "elements_indexed": 6,
+        "total_shard_bytes": 410,
+        "bytes_per_element": 68.33,
+        "proofread_ok": true,
+        "proofread_mismatches": [],
+        "chosen_bid": "18",
+        "action": "click('18')",
+        "obfuscate_classes": true
+      },
+      {
+        "seed": 1415,
+        "pass": true,
+        "reward": 1.0,
+        "l_obs_ms": 10.709,
+        "elements_indexed": 3,
+        "total_shard_bytes": 212,
+        "bytes_per_element": 70.67,
+        "proofread_ok": true,
+        "proofread_mismatches": [],
+        "chosen_bid": "13",
+        "action": "click('13')",
+        "obfuscate_classes": true
+      },
+      {
+        "seed": 1416,
+        "pass": true,
+        "reward": 1.0,
+        "l_obs_ms": 9.326,
+        "elements_indexed": 3,
+        "total_shard_bytes": 206,
+        "bytes_per_element": 68.67,
+        "proofread_ok": true,
+        "proofread_mismatches": [],
+        "chosen_bid": "13",
+        "action": "click('13')",
+        "obfuscate_classes": true
+      }
+    ]
+  }
+}
