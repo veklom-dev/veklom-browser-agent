@@ -16,8 +16,13 @@ import { createHash, timingSafeEqual } from 'node:crypto';
  *   F-07: Evidence identity never implies permission.
  *   F-08: Duplicate/lost-ack retry returns existing durable receipt, zero re-exec.
  */
+const TRUSTED_ISSUER_SECRETS = new WeakMap();
+
 export function openFenceDb(dbPath, opts = { initSchema: true }) {
   const db = new DatabaseSync(dbPath);
+  if (typeof opts.trustedIssuerSecret === 'string' && opts.trustedIssuerSecret.length >= 16) {
+    TRUSTED_ISSUER_SECRETS.set(db, opts.trustedIssuerSecret);
+  }
   db.exec('PRAGMA busy_timeout = 10000;');
   db.exec('PRAGMA foreign_keys = ON;');
   if (opts.initSchema !== false) {
@@ -77,8 +82,9 @@ function verifyIssuerSecret(provided, expected) {
   return timingSafeEqual(a, b);
 }
 
-export function issueAuthority(db, { authorityId, resourceId, holderId, issuerSecret, expectedIssuerSecret }) {
-  if (expectedIssuerSecret !== undefined && !verifyIssuerSecret(issuerSecret, expectedIssuerSecret)) {
+export function issueAuthority(db, { authorityId, resourceId, holderId, issuerSecret }) {
+  const expected = TRUSTED_ISSUER_SECRETS.get(db) ?? process.env.VEKLOM_ISSUER_SECRET;
+  if (!verifyIssuerSecret(issuerSecret, expected)) {
     throw new Error('UNAUTHORIZED_ISSUER');
   }
   db.exec('BEGIN IMMEDIATE');

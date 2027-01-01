@@ -38,13 +38,15 @@ function spawnCommitWorker(dbPath, req) {
   });
 }
 
+const TEST_ISSUER_SECRET = 'vklm-issuer-test-secret-0123456789';
+
 test('VEPF-FENCE-002: authorized commit, duplicate replay, wrong holder, stale token, revoked, epoch cutover, rollback', () => {
   const dir = mkdtempSync(join(tmpdir(), 'vklm-fence002-'));
   const dbPath = join(dir, 'fence.sqlite');
-  const db = openFenceDb(dbPath);
+  const db = openFenceDb(dbPath, { trustedIssuerSecret: TEST_ISSUER_SECRET });
   try {
     initResource(db, 'res-1');
-    const a1 = issueAuthority(db, { authorityId: 'auth-1', resourceId: 'res-1', holderId: 'w1' });
+    const a1 = issueAuthority(db, { authorityId: 'auth-1', resourceId: 'res-1', holderId: 'w1', issuerSecret: TEST_ISSUER_SECRET });
 
     // Valid commit
     const ok = attemptFencedCommit(db, {
@@ -86,7 +88,7 @@ test('VEPF-FENCE-002: authorized commit, duplicate replay, wrong holder, stale t
     assert.equal(wrong.status, 403);
 
     // New authority advances high_water_token -> old token rejected (F-03)
-    const a2 = issueAuthority(db, { authorityId: 'auth-2', resourceId: 'res-1', holderId: 'w2' });
+    const a2 = issueAuthority(db, { authorityId: 'auth-2', resourceId: 'res-1', holderId: 'w2', issuerSecret: TEST_ISSUER_SECRET });
     const staleTok = attemptFencedCommit(db, {
       resourceId: 'res-1', authorityId: a1.authorityId, holderId: 'w1',
       epoch: a1.epoch, fencingToken: a1.fencingToken, nonce: 'n3', payload: { amount: 5 },
@@ -113,7 +115,7 @@ test('VEPF-FENCE-002: authorized commit, duplicate replay, wrong holder, stale t
 
     // Epoch cutover rejects old epoch (F-03)
     advanceEpoch(db, 'res-1');
-    const a3 = issueAuthority(db, { authorityId: 'auth-3', resourceId: 'res-1', holderId: 'w3' });
+    const a3 = issueAuthority(db, { authorityId: 'auth-3', resourceId: 'res-1', holderId: 'w3', issuerSecret: TEST_ISSUER_SECRET });
     const oldEp = attemptFencedCommit(db, {
       resourceId: 'res-1', authorityId: a3.authorityId, holderId: 'w3',
       epoch: 1, fencingToken: a3.fencingToken, nonce: 'n5', payload: { amount: 1 },
@@ -139,10 +141,10 @@ test('VEPF-FENCE-002: authorized commit, duplicate replay, wrong holder, stale t
 test('VEPF-FENCE-002: 24 concurrent OS processes racing on identical nonce -> exactly 1 commit, 23 rejected, oracle valid', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'vklm-fence002-race-'));
   const dbPath = join(dir, 'fence.sqlite');
-  const db = openFenceDb(dbPath);
+  const db = openFenceDb(dbPath, { trustedIssuerSecret: TEST_ISSUER_SECRET });
   try {
     initResource(db, 'res-race');
-    const auth = issueAuthority(db, { authorityId: 'auth-race', resourceId: 'res-race', holderId: 'w-race' });
+    const auth = issueAuthority(db, { authorityId: 'auth-race', resourceId: 'res-race', holderId: 'w-race', issuerSecret: TEST_ISSUER_SECRET });
     db.close();
 
     const results = await Promise.all(
@@ -172,18 +174,22 @@ test('VEPF-FENCE-002: 24 concurrent OS processes racing on identical nonce -> ex
   }
 });
 
-test('VEPF-FENCE-002: isolated issuer rejects worker self-issuance without valid issuerSecret', () => {
+test('VEPF-FENCE-002: isolated issuer rejects worker self-issuance without valid trusted issuerSecret', () => {
   const dir = mkdtempSync(join(tmpdir(), 'vklm-fence002-issuer-'));
   const dbPath = join(dir, 'fence.sqlite');
-  const db = openFenceDb(dbPath);
-  const ISSUER_SECRET = 'vklm-issuer-test-secret-0123456789';
+  const db = openFenceDb(dbPath, { trustedIssuerSecret: TEST_ISSUER_SECRET });
   try {
     initResource(db, 'res-iso');
     assert.throws(
-      () => issueAuthority(db, { authorityId: 'a-bad', resourceId: 'res-iso', holderId: 'worker', issuerSecret: 'wrong', expectedIssuerSecret: ISSUER_SECRET }),
+      () => issueAuthority(db, { authorityId: 'a-bad', resourceId: 'res-iso', holderId: 'worker', issuerSecret: 'wrong' }),
       /UNAUTHORIZED_ISSUER/
     );
-    const ok = issueAuthority(db, { authorityId: 'a-ok', resourceId: 'res-iso', holderId: 'worker', issuerSecret: ISSUER_SECRET, expectedIssuerSecret: ISSUER_SECRET });
+    // Caller-supplied expectedIssuerSecret is ignored (must come from trusted config).
+    assert.throws(
+      () => issueAuthority(db, { authorityId: 'a-spoof', resourceId: 'res-iso', holderId: 'worker', issuerSecret: 'spoof', expectedIssuerSecret: 'spoof' }),
+      /UNAUTHORIZED_ISSUER/
+    );
+    const ok = issueAuthority(db, { authorityId: 'a-ok', resourceId: 'res-iso', holderId: 'worker', issuerSecret: TEST_ISSUER_SECRET });
     assert.equal(ok.fencingToken, 1);
   } finally {
     db.close();
@@ -194,10 +200,10 @@ test('VEPF-FENCE-002: isolated issuer rejects worker self-issuance without valid
 test('VEPF-FENCE-002: abrupt child-process kill mid-transaction leaves zero partial commit and allows clean recovery', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'vklm-fence002-crash-'));
   const dbPath = join(dir, 'fence.sqlite');
-  const db = openFenceDb(dbPath);
+  const db = openFenceDb(dbPath, { trustedIssuerSecret: TEST_ISSUER_SECRET });
   try {
     initResource(db, 'res-crash');
-    const auth = issueAuthority(db, { authorityId: 'auth-crash', resourceId: 'res-crash', holderId: 'w-crash' });
+    const auth = issueAuthority(db, { authorityId: 'auth-crash', resourceId: 'res-crash', holderId: 'w-crash', issuerSecret: TEST_ISSUER_SECRET });
     db.close();
 
     // Child starts BEGIN IMMEDIATE, writes uncommitted row, then exits abruptly without COMMIT.
