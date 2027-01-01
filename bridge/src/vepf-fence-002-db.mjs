@@ -1,5 +1,5 @@
 import { DatabaseSync } from 'node:sqlite';
-import { createHash } from 'node:crypto';
+import { createHash, timingSafeEqual } from 'node:crypto';
 
 /**
  * VEPF-FENCE-002: Real ACID transactional consequence fencing (F-01..F-08).
@@ -68,7 +68,19 @@ export function initResource(db, resourceId) {
   `).run(resourceId, '0'.repeat(64));
 }
 
-export function issueAuthority(db, { authorityId, resourceId, holderId }) {
+function verifyIssuerSecret(provided, expected) {
+  if (typeof expected !== 'string' || expected.length < 16) return false;
+  if (typeof provided !== 'string' || provided.length === 0) return false;
+  const a = Buffer.from(provided, 'utf8');
+  const b = Buffer.from(expected, 'utf8');
+  if (a.length !== b.length) return false;
+  return timingSafeEqual(a, b);
+}
+
+export function issueAuthority(db, { authorityId, resourceId, holderId, issuerSecret, expectedIssuerSecret }) {
+  if (expectedIssuerSecret !== undefined && !verifyIssuerSecret(issuerSecret, expectedIssuerSecret)) {
+    throw new Error('UNAUTHORIZED_ISSUER');
+  }
   db.exec('BEGIN IMMEDIATE');
   try {
     const res = db.prepare('SELECT epoch, high_water_token FROM resources WHERE resource_id = ?').get(resourceId);

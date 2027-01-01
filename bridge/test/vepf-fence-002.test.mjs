@@ -171,3 +171,68 @@ test('VEPF-FENCE-002: 24 concurrent OS processes racing on identical nonce -> ex
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('VEPF-FENCE-002: isolated issuer rejects worker self-issuance without valid issuerSecret', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'vklm-fence002-issuer-'));
+  const dbPath = join(dir, 'fence.sqlite');
+  const db = openFenceDb(dbPath);
+  const ISSUER_SECRET = 'vklm-issuer-test-secret-0123456789';
+  try {
+    initResource(db, 'res-iso');
+    assert.throws(
+      () => issueAuthority(db, { authorityId: 'a-bad', resourceId: 'res-iso', holderId: 'worker', issuerSecret: 'wrong', expectedIssuerSecret: ISSUER_SECRET }),
+      /UNAUTHORIZED_ISSUER/
+    );
+    const ok = issueAuthority(db, { authorityId: 'a-ok', resourceId: 'res-iso', holderId: 'worker', issuerSecret: ISSUER_SECRET, expectedIssuerSecret: ISSUER_SECRET });
+    assert.equal(ok.fencingToken, 1);
+  } finally {
+    db.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('VEPF-FENCE-002: abrupt child-process kill mid-transaction leaves zero partial commit and allows clean recovery', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'vklm-fence002-crash-'));
+  const dbPath = join(dir, 'fence.sqlite');
+  const db = openFenceDb(dbPath);
+  try {
+    initResource(db, 'res-crash');
+    const auth = issueAuthority(db, { authorityId: 'auth-crash', resourceId: 'res-crash', holderId: 'w-crash' });
+    db.close();
+
+    // Child starts BEGIN IMMEDIATE, writes uncommitted row, then exits abruptly without COMMIT.
+    const crashCode = `
+      import { openFenceDb } from ${JSON.stringify(MODULE_URL)};
+      const db = openFenceDb(${JSON.stringify(dbPath)}, { initSchema: false });
+      db.exec('BEGIN IMMEDIATE');
+      db.prepare("UPDATE resources SET version = 999 WHERE resource_id = 'res-crash'").run();
+      process.exit(99);
+    `;
+    const exitCode = await new Promise((resolve, reject) => {
+      const child = spawn(process.execPath, ['--input-type=module', '-e', crashCode], { stdio: 'ignore' });
+      child.on('error', reject);
+      child.on('close', resolve);
+    });
+    assert.equal(exitCode, 99);
+
+    // Parent reopens DB and confirms SQLite rolled back uncommitted write cleanly.
+    const checkDb = openFenceDb(dbPath, { initSchema: false });
+    const oracleBefore = verifyDbOracle(checkDb, 'res-crash');
+    assert.equal(oracleBefore.valid, true);
+    assert.equal(oracleBefore.commitCount, 0);
+    assert.equal(oracleBefore.resourceVersion, 0);
+
+    // Fresh retry succeeds exactly once.
+    const res = attemptFencedCommit(checkDb, {
+      resourceId: 'res-crash', authorityId: auth.authorityId, holderId: 'w-crash',
+      epoch: auth.epoch, fencingToken: auth.fencingToken, nonce: 'post-crash-1', payload: { ok: true },
+    });
+    assert.equal(res.status, 200);
+    const oracleAfter = verifyDbOracle(checkDb, 'res-crash');
+    assert.equal(oracleAfter.valid, true);
+    assert.equal(oracleAfter.commitCount, 1);
+    checkDb.close();
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
